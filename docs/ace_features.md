@@ -165,8 +165,10 @@ allocations, output/saved-pullback storage and small-case timings. Topology
 preparation is outside these numerical measurements. These reference paths
 allocate; timings are diagnostics, not a performance claim or a regression gate.
 
-For explicit serial chunk training, use `ace_features_chunks(X,layer,ps,neighbors)`
-or `lux_layer(layer; parameters=ps, executor=:chunks)` with a `neighbors` input.
+Use `ace_features_chunks(X,layer,ps,neighbors)` for the serial chunk path.
+Add `executor=:threaded, workers=4` to run the forward and pullback on multiple
+worker slots. Lux exposes the same options on the `neighbors` input to a layer
+created with `lux_layer(layer; parameters=ps, executor=:chunks)`.
 Output axes match `ace_features`. See [site_pullbacks.md](site_pullbacks.md) for
 local callback, capability, geometry, snapshot and batch fallback contracts.
 

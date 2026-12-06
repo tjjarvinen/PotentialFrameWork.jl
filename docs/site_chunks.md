@@ -218,9 +218,13 @@ serial route and `executor=:colored` reference route. Legacy
 `parallel=true` defaults to coloring for calls without an explicit
 `ACEEvaluationState`. Legacy convenience energy-only calls and non-numerical
 parameter paths keep the functional evaluator. The explicit-parameter
-ChainRules rule can use a threaded primal and continues to build an owning
-numerical snapshot for the serial backward. Lux and the numerical derivative
-boundary are documented in [site_pullbacks.md](site_pullbacks.md).
+ChainRules rule uses the requested worker settings and an owning numerical
+snapshot for the backward pass. Lux and the numerical derivative boundary
+are documented in [site_pullbacks.md](site_pullbacks.md).
+
+The threaded ACE calculator merges its bounded force scatter buffers on the
+caller after each wave. Both measured merge policies use the same routes and
+per-destination addition order. See the [ACE closeout measurements](implementation/CPU-ACE-CLOSEOUT.md).
 
 For timed breakdowns, pass a fresh `NeighbourList.ChunkTimings()` as `timings`.
 The ordinary forward route runs without the stage timers. See the

@@ -1,0 +1,146 @@
+
+[96352] signal 2: Interrupt
+in expression starting at /mnt/work/Coding/Potentials/dev/PotentialFrameWork/benchmark/gpu_ace/run.jl:231
+__syscall_cancel_arch_start at /lib64/libc.so.6 (unknown line)
+__internal_syscall_cancel at /lib64/libc.so.6 (unknown line)
+__GI___futex_abstimed_wait_cancelable64 at /lib64/libc.so.6 (unknown line)
+pthread_cond_wait at /lib64/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci4-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+#wait#392 at ./condition.jl:141
+wait at ./condition.jl:136 [inlined]
+wait at ./lock.jl:653
+wait_worker_loop at /var/home/teemu/.julia/packages/GPUToolbox/zzEVO/src/synchronization.jl:157
+julia_wait_worker_loop_21291_gfthunk at /tmp/pfw-closeout-depot/compiled/v1.13/AMDGPU/arpZD_sJlwI.so (unknown line)
+jlcapi_wait_worker_loop_11269 at /tmp/pfw-closeout-depot/compiled/v1.13/AMDGPU/arpZD_sJlwI.so (unknown line)
+start_thread at /lib64/libc.so.6 (unknown line)
+__clone3 at /lib64/libc.so.6 (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+__syscall_cancel_arch_start at /lib64/libc.so.6 (unknown line)
+__internal_syscall_cancel at /lib64/libc.so.6 (unknown line)
+__GI___futex_abstimed_wait_cancelable64 at /lib64/libc.so.6 (unknown line)
+pthread_cond_wait at /lib64/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci4-3/julialang/julia-ci/src/gc-stock.c:3744
+start_thread at /lib64/libc.so.6 (unknown line)
+__clone3 at /lib64/libc.so.6 (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+__syscall_cancel_arch_start at /lib64/libc.so.6 (unknown line)
+__internal_syscall_cancel at /lib64/libc.so.6 (unknown line)
+__GI___futex_abstimed_wait_cancelable64 at /lib64/libc.so.6 (unknown line)
+pthread_cond_wait at /lib64/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci4-3/julialang/julia-ci/src/gc-stock.c:3744
+start_thread at /lib64/libc.so.6 (unknown line)
+__clone3 at /lib64/libc.so.6 (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+__syscall_cancel_arch_start at /lib64/libc.so.6 (unknown line)
+__internal_syscall_cancel at /lib64/libc.so.6 (unknown line)
+__GI___futex_abstimed_wait_cancelable64 at /lib64/libc.so.6 (unknown line)
+pthread_cond_wait at /lib64/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci4-3/julialang/julia-ci/src/gc-stock.c:3744
+start_thread at /lib64/libc.so.6 (unknown line)
+__clone3 at /lib64/libc.so.6 (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+__syscall_cancel_arch_start at /lib64/libc.so.6 (unknown line)
+__internal_syscall_cancel at /lib64/libc.so.6 (unknown line)
+__GI___futex_abstimed_wait_cancelable64 at /lib64/libc.so.6 (unknown line)
+pthread_cond_wait at /lib64/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci4-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_64995.1 at /var/home/teemu/.julia/juliaup/julia-1.13.4+0.x64.linux.gnu/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci4-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci4-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+__syscall_cancel_arch_start at /lib64/libc.so.6 (unknown line)
+__internal_syscall_cancel at /lib64/libc.so.6 (unknown line)
+__GI___futex_abstimed_wait_cancelable64 at /lib64/libc.so.6 (unknown line)
+pthread_cond_wait at /lib64/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci4-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_64995.1 at /var/home/teemu/.julia/juliaup/julia-1.13.4+0.x64.linux.gnu/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci4-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci4-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+__syscall_cancel_arch_start at /lib64/libc.so.6 (unknown line)
+__internal_syscall_cancel at /lib64/libc.so.6 (unknown line)
+__GI___futex_abstimed_wait_cancelable64 at /lib64/libc.so.6 (unknown line)
+pthread_cond_wait at /lib64/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci4-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+#wait#392 at ./condition.jl:141
+wait at ./condition.jl:136 [inlined]
+_trywait at ./asyncevent.jl:186
+profile_printing_listener at ./Base.jl:335
+#start_profile_listener##0 at ./Base.jl:355
+jfptr_YY.start_profile_listenerYY.YY.0_17686.1 at /var/home/teemu/.julia/juliaup/julia-1.13.4+0.x64.linux.gnu/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci4-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci4-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f7392930149) at /usr/lib64/libhsa-runtime64.so.1
+unknown function (ip: 0x7f739292fba6) at /usr/lib64/libhsa-runtime64.so.1
+unknown function (ip: 0x7f728ab04b89) at /usr/lib64/libamdhip64.so
+unknown function (ip: 0x7f728ab13ff1) at /usr/lib64/libamdhip64.so
+unknown function (ip: 0x7f728ab2dd35) at /usr/lib64/libamdhip64.so
+unknown function (ip: 0x7f728ab1a6aa) at /usr/lib64/libamdhip64.so
+unknown function (ip: 0x7f728aae5f64) at /usr/lib64/libamdhip64.so
+unknown function (ip: 0x7f728a8b532c) at /usr/lib64/libamdhip64.so
+unknown function (ip: 0x7f728a8bd182) at /usr/lib64/libamdhip64.so
+macro expansion at /var/home/teemu/.julia/packages/AMDGPU/2ss6K/src/hip/libhip.jl:4738 [inlined]
+#hipMemcpyWithStream##0 at /var/home/teemu/.julia/packages/GPUToolbox/zzEVO/src/ccalls.jl:34 [inlined]
+check at /var/home/teemu/.julia/packages/AMDGPU/2ss6K/src/utils.jl:307 [inlined]
+hipMemcpyWithStream at /var/home/teemu/.julia/packages/GPUToolbox/zzEVO/src/ccalls.jl:33 [inlined]
+memcpy at /var/home/teemu/.julia/packages/AMDGPU/2ss6K/src/hip/HIP.jl:127
+#memcpy!#9 at /var/home/teemu/.julia/packages/AMDGPU/2ss6K/src/runtime/memory/hip.jl:100 [inlined]
+memcpy! at /var/home/teemu/.julia/packages/AMDGPU/2ss6K/src/runtime/memory/hip.jl:91 [inlined]
+#copyto!#49 at /var/home/teemu/.julia/packages/AMDGPU/2ss6K/src/array.jl:266
+copyto! at /var/home/teemu/.julia/packages/AMDGPU/2ss6K/src/array.jl:256 [inlined]
+copyto! at /var/home/teemu/.julia/packages/GPUArrays/zDfQ9/src/host/abstractarray.jl:285 [inlined]
+copyto_axcheck! at ./abstractarray.jl:1186 [inlined]
+Array at ./array.jl:652 [inlined]
+Array at ./boot.jl:677 [inlined]
+#execute_gpu!#517 at /mnt/work/Coding/Potentials/dev/PotentialFrameWork/src/submodules/ACE/gpu.jl:385
+execute_gpu! at /mnt/work/Coding/Potentials/dev/PotentialFrameWork/src/submodules/ACE/gpu.jl:329
+unknown function (ip: 0x7f739f1e2bb6) at (unknown file)
+#calculate_gpu_ace#524 at /mnt/work/Coding/Potentials/dev/PotentialFrameWork/src/submodules/ACE/gpu.jl:499
+calculate_gpu_ace at /mnt/work/Coding/Potentials/dev/PotentialFrameWork/src/submodules/ACE/gpu.jl:491 [inlined]
+#energy_forces_virial#529 at /mnt/work/Coding/Potentials/dev/PotentialFrameWork/src/submodules/ACE/gpu.jl:508
+energy_forces_virial at /mnt/work/Coding/Potentials/dev/PotentialFrameWork/src/submodules/ACE/gpu.jl:508 [inlined]
+#main##23 at /mnt/work/Coding/Potentials/dev/PotentialFrameWork/benchmark/gpu_ace/run.jl:206
+unknown function (ip: 0x7f739f1ef1e9) at (unknown file)
+main at /mnt/work/Coding/Potentials/dev/PotentialFrameWork/benchmark/gpu_ace/run.jl:207
+unknown function (ip: 0x7f73c072cdef) at (unknown file)
+jl_apply at /cache/build/linux-amdci4-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+do_call at /cache/build/linux-amdci4-3/julialang/julia-ci/src/interpreter.c:123
+eval_value at /cache/build/linux-amdci4-3/julialang/julia-ci/src/interpreter.c:243
+eval_stmt_value at /cache/build/linux-amdci4-3/julialang/julia-ci/src/interpreter.c:194 [inlined]
+eval_body at /cache/build/linux-amdci4-3/julialang/julia-ci/src/interpreter.c:679
+jl_interpret_toplevel_thunk at /cache/build/linux-amdci4-3/julialang/julia-ci/src/interpreter.c:884
+jl_toplevel_eval_flex at /cache/build/linux-amdci4-3/julialang/julia-ci/src/toplevel.c:742
+jl_eval_toplevel_stmts at /cache/build/linux-amdci4-3/julialang/julia-ci/src/toplevel.c:585
+jl_toplevel_eval_flex at /cache/build/linux-amdci4-3/julialang/julia-ci/src/toplevel.c:683
+ijl_toplevel_eval at /cache/build/linux-amdci4-3/julialang/julia-ci/src/toplevel.c:754
+ijl_toplevel_eval_in at /cache/build/linux-amdci4-3/julialang/julia-ci/src/toplevel.c:799
+eval at ./boot.jl:489
+include_string at ./loading.jl:3091
+_include at ./loading.jl:3151
+include at ./Base.jl:309
+exec_options at ./client.jl:344
+_start at ./client.jl:577
+jfptr__start_59257.1 at /var/home/teemu/.julia/juliaup/julia-1.13.4+0.x64.linux.gnu/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci4-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+true_main at /cache/build/linux-amdci4-3/julialang/julia-ci/src/jlapi.c:985
+jl_repl_entrypoint at /cache/build/linux-amdci4-3/julialang/julia-ci/src/jlapi.c:1152
+main at /cache/build/linux-amdci4-3/julialang/julia-ci/cli/loader_exe.c:58
+__libc_start_call_main at /lib64/libc.so.6 (unknown line)
+__libc_start_main at /lib64/libc.so.6 (unknown line)
+unknown function (ip: 0x4010b8) at /workspace/srcdir/glibc-2.17/csu/../sysdeps/x86_64/start.S
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 196459112 (Pool: 196456732; Big: 2380); GC: 73

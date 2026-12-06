@@ -93,7 +93,8 @@ end
 
 Add the VJP of the WHOLE site map to rbar[k] (three-vectors, local padded edge
 axis) and pbar (parameter_buffer-compatible tree). Never reset destinations.
-Only requested inputs may be touched/computed. Return nothing. All views/scratch
+Only requested inputs may be touched/computed; pbar is `nothing` when parameter
+derivatives are omitted. Return nothing. All views/scratch
 are borrowed; they must not escape. Buffers, ps, site and bars must not alias.
 The executor validates capabilities before calling; zero fields are `nothing`.
 A gradient-output VJP requires second/mixed products, independently of energy
@@ -105,7 +106,7 @@ function sites_vjp! end
 """Return (energy=SiteInputs(...), gradients=SiteInputs(...), features=SiteInputs(...)).
 Explicit support for each output-to-input combination; no arbitrary-order promise."""
 function site_derivative_capabilities end
-"""Allocate a mutable, model-compatible additive parameter tree, once per pass."""
+"""Allocate a mutable, model-compatible additive parameter tree per worker slot."""
 function parameter_buffer end
 function reset_parameter_buffer! end
 function add_parameter_buffer! end

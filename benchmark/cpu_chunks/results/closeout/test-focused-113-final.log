@@ -1,0 +1,3 @@
+Site chunks: Julia 1.13.4, threads=4
+Test Summary:      | Pass  Total     Time
+Focused ACE chunks | 1697   1697  2m31.1s

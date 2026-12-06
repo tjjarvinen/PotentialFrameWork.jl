@@ -16,6 +16,13 @@ FeatureEnergySiteModel(m::ACEFeatureEnergy)=FeatureEnergySiteModel(FeatureSiteMo
 function head_reverse end
 function feature_energy_product end
 NI.make_scratch(::FeatureEnergySiteModel,capacity,T)=nothing
+NL.site_worker_model(p::FeatureEnergySiteModel)=FeatureEnergySiteModel(NL.site_worker_model(p.features),p.head)
+NL.site_snapshot_model(p::FeatureEnergySiteModel)=FeatureEnergySiteModel(NL.site_snapshot_model(p.features),deepcopy(p.head))
+NL.site_worker_model_bytes(p::FeatureEnergySiteModel)=NL.site_worker_model_bytes(p.features)
+NL.make_reverse_scratch(p::Union{FeatureSiteModel,FeatureEnergySiteModel,ScalarSiteModel},capacity,T,ps,request)=
+    request.parameters ? NI.make_scratch(p,capacity,T,ps) : nothing
+NL.merge_parameter_buffers!(p::Union{FeatureSiteModel,FeatureEnergySiteModel,ScalarSiteModel},dst,src)=
+    NL.merge_native_parameter_buffers!(p,dst,src)
 NI.site_numeric_type(::FeatureEnergySiteModel,T)=promote_type(Float64,T)
 NI.make_site_output(p::FeatureEnergySiteModel,capacity,T,outputs)=NI.make_site_output(p.features,capacity,T,outputs)
 NI.site_derivative_capabilities(::FeatureEnergySiteModel)=(energy=NI.SiteInputs(),gradients=NI.SiteInputs(),features=NI.SiteInputs())
@@ -53,7 +60,7 @@ function NI.site_vjp!(rb,pb,p::FeatureEnergySiteModel,site,ps,bars,scratch;reque
     end
     if !isnothing(bars.features)
         data=feature_local_data(p.features.layer,ps.features,NI.central_species(site),zs,Rs,edges,p.features.basis)
-        fg=feature_local_reverse(p.features.layer,ps.features,NI.central_species(site),data,bars.features;request,gradient=scratch.plain)
+        fg=feature_local_reverse(p.features.layer,ps.features,NI.central_species(site),data,bars.features;request,gradient=isnothing(scratch) ? nothing : scratch.plain)
         if request.displacements
             for (j,k) in enumerate(edges); rb[k]+=fg.displacements[j]; end
         end
@@ -61,7 +68,8 @@ function NI.site_vjp!(rb,pb,p::FeatureEnergySiteModel,site,ps,bars,scratch;reque
     end
     nothing
 end
-"""Evaluate a nonlinear invariant feature head using generic serial site chunks.
+"""Evaluate a nonlinear invariant feature head using generic CPU site chunks. Use
+`executor=:threaded` for threaded forward and reverse.
 Returns numeric E/F/W; optional `outputs=SiteOutputs(true,true,true)` also exports
 original-order model feature values. Energy/force/virial losses differentiate
 into feature parameters, head parameters and positions at fixed cell/topology.

@@ -112,11 +112,33 @@ for f in (PotentialFrameWork.PairPotentials.evaluate_gpu,
 end
 
 
-function rrule(::typeof(PotentialFrameWork.NeighbourList.site_evaluate),X,p,ps,n;input_derivatives=PotentialFrameWork.NeighbourInterface.SiteInputs(),kwargs...)
+# Index the owning (m, channel, atom) cotangent blocks at the point of use.
+# A missing block shares one read-only zero slice across all sites.
+struct BlockSiteCotangents{B} <: AbstractVector{Any}
+    blocks::B
+    atoms::Int
+end
+Base.size(b::BlockSiteCotangents)=(b.atoms,)
+Base.IndexStyle(::Type{<:BlockSiteCotangents})=IndexLinear()
+function Base.getindex(b::BlockSiteCotangents,i::Int)
+    @boundscheck checkbounds(b,i)
+    map(x -> ndims(x)==2 ? x : view(x,:,:,i),b.blocks)
+end
+PotentialFrameWork.NeighbourList.nonzero_bar(b::BlockSiteCotangents)=
+    PotentialFrameWork.NeighbourList.nonzero_bar(b.blocks)
+PotentialFrameWork.NeighbourList.cotangent_numeric_type(b::BlockSiteCotangents)=
+    PotentialFrameWork.NeighbourList.cotangent_numeric_type(b.blocks)
+
+function rrule(::typeof(PotentialFrameWork.NeighbourList.site_evaluate),X,p,ps,n;
+               input_derivatives=PotentialFrameWork.NeighbourInterface.SiteInputs(),timings=nothing,kwargs...)
     NL=PotentialFrameWork.NeighbourList
-    y=NL.site_evaluate(X,p,ps,n;kwargs...)
-    # Save mathematical inputs only: no workgroup, worker scratch or caches.
-    saved=deepcopy((X,p,ps,n)); options=deepcopy((;kwargs...))
+    NL.begin_neighbor_read!(n)
+    y,saved,options=try
+        y=NL.site_evaluate(X,p,ps,n;timings,kwargs...)
+        (y,NL.site_snapshot(X,p,ps,n),deepcopy((;kwargs...)))
+    finally
+        NL.end_neighbor_read!(n)
+    end
     px=ProjectTo(X); pp=ProjectTo(ps)
     feature_templates=isnothing(y.features) ? nothing : [map(b -> (size(b),eltype(b)),h) for h in y.features]
     function pullback(delta)
@@ -135,12 +157,14 @@ function rrule(::typeof(PotentialFrameWork.NeighbourList.site_evaluate),X,p,ps,n
         function cot(key)
             hasproperty(d,key) || return nothing
             v=unthunk(getproperty(d,key))
-            v isa AbstractZero && return nothing
+            (v isa AbstractZero || isnothing(v)) && return nothing
             if key===:features
                 if isnothing(feature_templates)
                     NL.nonzero_bar(v) && throw(ArgumentError("feature cotangent supplied for absent outputs"))
                     return nothing
                 end
+                length(v)==length(feature_templates) || throw(DimensionMismatch("feature atom cotangents"))
+                v isa BlockSiteCotangents && return v
                 return [normalize(v[i],feature_templates[i]) for i in eachindex(feature_templates)]
             end
             v
@@ -160,12 +184,14 @@ function rrule(::typeof(PotentialFrameWork.ACE.ace_features_chunks),X,l,ps,n;kwa
     shapes=map(size,y); types=map(eltype,y)
     function pullback(delta)
         d=unthunk(delta)
-        d isa AbstractZero && return back(ZeroTangent())
-        blocks=map(eachindex(y)) do b
-            v=unthunk(d[b]); v isa AbstractZero ? zeros(types[b],shapes[b]) : v
-        end
-        bars=[Tuple(copy(v[:,:,i]) for v in blocks) for i in 1:N]
-        back((features=bars,))
+        (d isa AbstractZero || isnothing(d)) && return back(ZeroTangent())
+        blocks=map(eachindex(shapes)) do b
+            v=unthunk(d[b]); shape=shapes[b]
+            (v isa AbstractZero || isnothing(v)) && return zeros(types[b],shape[1],shape[2])
+            size(v)==shape || throw(DimensionMismatch("feature block cotangent"))
+            v
+        end |> Tuple
+        back((features=BlockSiteCotangents(blocks,N),))
     end
     y,pullback
 end
@@ -203,16 +229,24 @@ function rrule(config::RuleConfig{>:HasReverseMode},::typeof(AC.calculate),props
         A.acquire_ace_state!(state)
     end
     # Retain exclusivity through forward and snapshot construction. The
-    # separately owned numerical rule supplies the serial backward.
+    # separately owned numerical rule supplies the backward pass.
     y,back=try
         y=AC.calculate(props,sys,c,ps,state;kwargs...)
         state isa A.ACEEvaluationState && (state.active=true)
-        n=NL.prepare_neighbors(sys,c)
         options=(;kwargs...)
+        executor=get(options,:executor,:chunks)
+        threaded=executor===:threaded
+        uses_chunks=threaded || (executor===:chunks && state isa A.ACEEvaluationState)
+        derivative_options=threaded ? (executor=:threaded,
+            workers=get(options,:workers,Threads.nthreads(:default)),groups=get(options,:groups,1)) : NamedTuple()
+        n=uses_chunks && state isa A.ACEEvaluationState && state.layout_valid ?
+            state.chunks.neighbours : NL.prepare_neighbors(sys,c)
         centers=get(options,:centers,nothing)
         outputs=NI.SiteOutputs(NL.wants(AC.Energy,normalized),NL.wants(AC.Forces,normalized)||NL.wants(AC.Virial,normalized),false)
         _,back=rrule(NL.site_evaluate,n.positions,A.ScalarSiteModel(c.model),ps,n;outputs,centers,
-            input_derivatives=NI.SiteInputs(false,true),batch_size=c.executor.batch_size,scatter_capacity=state isa A.ACEEvaluationState ? state.scatter_capacity : 4096)
+            input_derivatives=NI.SiteInputs(false,true),batch_size=c.executor.batch_size,
+            scatter_capacity=state isa A.ACEEvaluationState ? state.scatter_capacity : 4096,
+            derivative_options...)
         y,back
     finally
         if state isa A.ACEEvaluationState

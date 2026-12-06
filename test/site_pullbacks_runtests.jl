@@ -200,6 +200,14 @@ end
     @test PP.parameter_flatten(fourarg)≈PP.parameter_flatten(reference)
     threaded_sys=TestSystem([0.1 1.6 6.2;0.2 0.4 0.1;0.3 0.7 0.5],
                             Matrix(18.0I,3,3),(false,false,false),[:Ti,:Al,:Ti])
+    thread_n=NL.prepare_neighbors(threaded_sys,c;coloring=false)
+    @test length(NL.form_numa_workers(thread_n,1).chunks)>1
+    x=thread_n.positions
+    y,back=rrule(A.ace_evaluate_chunks,x,m,ps,thread_n;executor=:threaded,workers=2)
+    sy,serial_back=rrule(A.ace_evaluate_chunks,x,m,ps,thread_n)
+    @test y.energy≈sy.energy && y.forces≈sy.forces && y.virial≈sy.virial
+    cot=(forces=reshape(cos.(1:9),3,3),virial=reshape(sin.(1:9),3,3))
+    @test back(cot)[2]≈serial_back(cot)[2] atol=1e-10
     thread_state=A.ACEEvaluationState(c)
     try
         function force_loss(p,executor)

@@ -213,6 +213,14 @@ function run_threaded_chunks!(f::F,w,requested,scatter,sums,buffers,assigned,inp
     run_chunk_waves!(f,w.neighbours,w.chunks,plan,pool,pool.storage[2],scratch,buffers,assigned,inputs,timings,inline_merge)
 end
 
+function merge_chunk_routes!(destinations,storage,routes)
+    for run in routes
+        src=storage[run.source_buffer,run.source_slot][1]
+        merge_scatter_run!(destinations,src,run.local_range,run.offset)
+    end
+    nothing
+end
+
 function run_chunk_waves!(f::F,n,chunks,plan,pool,storage,scratch,buffers,assigned,inputs,timings,inline_merge) where F
     for wave in plan.waves
         site_start=chunk_clock(timings)
@@ -231,17 +239,14 @@ function run_chunk_waves!(f::F,n,chunks,plan,pool,storage,scratch,buffers,assign
         if !isempty(buffers.scatter)
             merge_routes=slot -> begin
                 start=chunk_clock(timings)
-                for run in wave.routes[slot]
-                    src=storage[run.source_buffer,run.source_slot][1]
-                    merge_scatter_run!(buffers.scatter,src,run.local_range,run.offset)
-                end
+                merge_chunk_routes!(buffers.scatter,storage,wave.routes[slot])
                 record_chunk_stage!(timings,:merge,slot,start)
             end
             if inline_merge
                 for slot in 1:plan.mergers
                     merge_routes(slot)
                 end
-            elseif isnothing(timings)
+            elseif isnothing(timings) || !timings.trace_merges
                 dispatch_chunk_workers!(merge_routes,pool,plan.mergers)
             else
                 trace=dispatch_measured_merge!(merge_routes,pool,plan.mergers,merge_start)
@@ -272,8 +277,12 @@ mutable struct ChunkTimings
     peak_slots::Int
     merge_waves::Vector{Dict{String,Any}}
     rebuild::Dict{String,Float64}
+    reverse_parameter_bytes::Int
+    reverse_scratch_bytes::Int
+    trace_merges::Bool
 end
-ChunkTimings()=ChunkTimings(UInt64[],UInt64[],UInt64[],UInt64[],0,0,0,0,0,0,Dict{String,Any}[],Dict{String,Float64}())
+ChunkTimings(;trace_merges=true)=
+    ChunkTimings(UInt64[],UInt64[],UInt64[],UInt64[],0,0,0,0,0,0,Dict{String,Any}[],Dict{String,Float64}(),0,0,trace_merges)
 @inline chunk_clock(::Nothing)=UInt64(0)
 @inline chunk_clock(::ChunkTimings)=time_ns()
 @inline record_chunk_stage!(::Nothing,stage,slot,start)=nothing
