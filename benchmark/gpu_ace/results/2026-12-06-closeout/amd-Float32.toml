@@ -1,0 +1,545 @@
+blas_threads = 1
+boundary = "Prepared numeric EFV; synchronized; resident model/input; fresh cells at skin=0; owning=false GPU outputs borrow executor; CPU precision casting excluded"
+commit = "b7fd3e02fc9a4e0c3a6252d002cd19ecb28898fb"
+complete = true
+cpu = "AMD Ryzen 9 9950X 16-Core Processor"
+cpu_target = "znver5"
+dirty = true
+elapsed_seconds = 61.18301701545715
+gpu = "HIPDevice(id=1, name=AMD Radeon RX 6800 XT, gcn_arch=gfx1030)"
+hip_runtime = "7.1.52802"
+julia = "1.13.4"
+kernel_release = "7.3.6-300.fc45.x86_64"
+limitations = ["Public legacy export verification required separately", "Oracle timing is in separate serialized fixtures; thread/SIMD sweeps use audit.jl and separate processes", "Device allocations not measured; host allocations are separate from buffer payloads"]
+omitted = []
+os = "Linux"
+schema = "PotentialFrameWork.GPUACEBenchmark"
+threads = 4
+version = 1
+
+[[cases]]
+angular_channels = 9
+atoms = 3456
+complete_strategy = "staged"
+density_components = 27
+device_batch_size = 3456
+directed_edges = 89856
+model = "tial"
+model_sha256 = "a61a9e57c91cc25663359dd876c47fe9a4c3662ee8d5b4a27a92350c90435f0e"
+position_rounding_max_A = 1.9068939494104598e-6
+precision = "Float32"
+products = 167
+published_invariant_basis_count = 123
+radial_channels = 30
+readout_coordinate_kind = "invariant"
+readout_coordinates = 123
+replication = 12
+requested_strategy = "auto"
+resolved_sha256 = "9f10f5dfacf91cc72e231125e38e60255e4aeec9e108b432efa89628f4f31fb9"
+species_atomic_numbers = [22, 13]
+species_counts = [1728, 1728]
+strategy = "staged"
+structure_sha256 = "c52afba623f446a6de178d7237f48b17626ca0dbb0fec20b1c7231f9e718c2fe"
+
+    [cases.accuracy]
+    absolute_energy_eV = 0.08356100972741842
+    energy_per_atom_eV = 2.4178532907239127e-5
+    force_max_atom_vector_eV_per_A = 1.714576698971144e-5
+    force_max_component_eV_per_A = 1.649340942472266e-5
+    force_rms_component_eV_per_A = 3.651422840857289e-6
+    implementation_energy_abs_eV = 0.25
+    implementation_force_max_component_eV_per_A = 3.958120942115784e-6
+    implementation_virial_max_component_eV = 0.00439453125
+    virial_max_component_eV = 0.0010744843193606357
+    virial_rms_component_eV = 0.0005284170794033236
+
+    [cases.complete_EFV]
+    atoms_per_second = 559251.8065241189
+    device_allocations = "unavailable"
+    host_allocations = 60655
+    host_bytes = 2309360
+    maximum_s = 0.006496536000000001
+    median_s = 0.006179685000000001
+    minimum_s = 0.006164544
+    raw_gc_ns = [0.0, 0.0, 0.0, 0.0, 0.0]
+    raw_seconds = [0.006496536000000001, 0.0062019150000000006, 0.006175825, 0.006179685000000001, 0.006164544]
+    samples = 5
+    std_s = 0.00014198823657437276
+
+    [cases.complete_accuracy]
+    absolute_energy_eV = 0.08356100972741842
+    energy_per_atom_eV = 2.4178532907239127e-5
+    force_max_atom_vector_eV_per_A = 1.714576698971144e-5
+    force_max_component_eV_per_A = 1.649340942472266e-5
+    force_rms_component_eV_per_A = 3.6523373667478064e-6
+    implementation_energy_abs_eV = 0.25
+    implementation_force_max_component_eV_per_A = 3.958120942115784e-6
+    implementation_virial_max_component_eV = 0.00439453125
+    virial_max_component_eV = 0.0010744843193606357
+    virial_rms_component_eV = 0.0005284170794033236
+
+    [cases.independent_oracle]
+
+    [cases.memory]
+    adjoint_bytes = 373248
+    compact_shared_payload_bytes_per_group = 0
+    compiler_register_and_spill_bytes = "unavailable"
+    connectivity_bytes = 746496
+    density_bytes = 373248
+    density_shared_payload_bytes_per_group = 512
+    model_device_array_bytes = 280428
+    model_host_descriptor_bytes = 560928
+    output_force_bytes = 41472
+    weights_bytes = 1336
+
+        [cases.memory.resident_array_payloads]
+        adjoints = 373248
+        connectivity = 746496
+        density = 373248
+        host_model_descriptor = 290620
+        inputs = 69136
+        model_tables = 280428
+        note = "Array payloads; sorting/reduction/skin auxiliary allocations and host object headers are additional"
+        outputs = 179752
+        parameters = 1080
+        selection = 82944
+        sorted_cells = 317952
+        weights = 1336
+
+    [cases.prepared_EFV]
+    atoms_per_second = 693035.1570959901
+    device_allocations = "unavailable"
+    host_allocations = 222
+    host_bytes = 11984
+    maximum_s = 0.005470262
+    median_s = 0.004986760000000001
+    minimum_s = 0.00496651
+    raw_gc_ns = [0.0, 0.0, 0.0, 0.0, 0.0]
+    raw_seconds = [0.005470262, 0.00496651, 0.00497469, 0.004986760000000001, 0.004994060000000001]
+    samples = 5
+    std_s = 0.00021928410369837553
+
+    [cases.synchronized_stage_seconds]
+    density = 0.000469692
+    edges = 0.003743385
+    neighbors = 0.0065302960000000005
+    products = 0.00027048100000000004
+    readout = 3.864e-5
+    reduction = 5.3790000000000005e-5
+
+    [cases.trajectory]
+[[cases]]
+angular_channels = 9
+atoms = 27648
+complete_strategy = "staged"
+density_components = 27
+device_batch_size = 27648
+directed_edges = 718848
+model = "tial"
+model_sha256 = "a61a9e57c91cc25663359dd876c47fe9a4c3662ee8d5b4a27a92350c90435f0e"
+position_rounding_max_A = 3.814554261794001e-6
+precision = "Float32"
+products = 167
+published_invariant_basis_count = 123
+radial_channels = 30
+readout_coordinate_kind = "invariant"
+readout_coordinates = 123
+replication = 24
+requested_strategy = "auto"
+resolved_sha256 = "9f10f5dfacf91cc72e231125e38e60255e4aeec9e108b432efa89628f4f31fb9"
+species_atomic_numbers = [22, 13]
+species_counts = [13824, 13824]
+strategy = "staged"
+structure_sha256 = "5e202ba44c0e0defbc9331169225cc65134b77037997881ee3e35ecdb2f17eec"
+
+    [cases.accuracy]
+    absolute_energy_eV = 0.350124791264534
+    energy_per_atom_eV = 1.2663657091454499e-5
+    force_max_atom_vector_eV_per_A = 3.1525045978456875e-5
+    force_max_component_eV_per_A = 2.81997058740463e-5
+    force_rms_component_eV_per_A = 5.254620546154207e-6
+    implementation_energy_abs_eV = 4.0
+    implementation_force_max_component_eV_per_A = 4.37907874584198e-6
+    implementation_virial_max_component_eV = 0.0703125
+    virial_max_component_eV = 0.008607286610640585
+    virial_rms_component_eV = 0.004864921626243249
+
+    [cases.complete_EFV]
+    atoms_per_second = 1.341290583706395e6
+    device_allocations = "unavailable"
+    host_allocations = 496124
+    host_bytes = 18566704
+    maximum_s = 0.020738793000000002
+    median_s = 0.020612983
+    minimum_s = 0.020336712
+    raw_gc_ns = [0.0, 0.0, 0.0, 0.0, 0.0]
+    raw_seconds = [0.020738793000000002, 0.020703663, 0.020409022000000002, 0.020612983, 0.020336712]
+    samples = 5
+    std_s = 0.00017893071630466383
+
+    [cases.complete_accuracy]
+    absolute_energy_eV = 0.350124791264534
+    energy_per_atom_eV = 1.2663657091454499e-5
+    force_max_atom_vector_eV_per_A = 3.1525045978456875e-5
+    force_max_component_eV_per_A = 2.825931051882169e-5
+    force_rms_component_eV_per_A = 5.254669573335021e-6
+    implementation_energy_abs_eV = 4.0
+    implementation_force_max_component_eV_per_A = 4.377216100692749e-6
+    implementation_virial_max_component_eV = 0.0703125
+    virial_max_component_eV = 0.008607286610640585
+    virial_rms_component_eV = 0.004864921626243249
+
+    [cases.independent_oracle]
+
+    [cases.memory]
+    adjoint_bytes = 2985984
+    compact_shared_payload_bytes_per_group = 0
+    compiler_register_and_spill_bytes = "unavailable"
+    connectivity_bytes = 5971968
+    density_bytes = 2985984
+    density_shared_payload_bytes_per_group = 512
+    model_device_array_bytes = 280428
+    model_host_descriptor_bytes = 560928
+    output_force_bytes = 331776
+    weights_bytes = 1336
+
+        [cases.memory.resident_array_payloads]
+        adjoints = 2985984
+        connectivity = 5971968
+        density = 2985984
+        host_model_descriptor = 290620
+        inputs = 552976
+        model_tables = 280428
+        note = "Array payloads; sorting/reduction/skin auxiliary allocations and host object headers are additional"
+        outputs = 1437736
+        parameters = 1080
+        selection = 663552
+        sorted_cells = 2543616
+        weights = 1336
+
+    [cases.prepared_EFV]
+    atoms_per_second = 2.2767306483865045e6
+    device_allocations = "unavailable"
+    host_allocations = 235
+    host_bytes = 12304
+    maximum_s = 0.012802401000000001
+    median_s = 0.012143729
+    minimum_s = 0.012121199000000001
+    raw_gc_ns = [0.0, 0.0, 0.0, 0.0, 0.0]
+    raw_seconds = [0.012802401000000001, 0.012143729, 0.012327239, 0.012121199000000001, 0.012141709]
+    samples = 5
+    std_s = 0.00028910724113172985
+
+    [cases.synchronized_stage_seconds]
+    density = 0.0032737340000000004
+    edges = 0.005819104
+    neighbors = 0.0007478630000000001
+    products = 0.002384059
+    readout = 3.201e-5
+    reduction = 5.6590000000000005e-5
+
+    [cases.trajectory]
+[[cases]]
+angular_channels = 49
+atoms = 3456
+complete_strategy = "staged"
+density_components = 329
+device_batch_size = 3456
+directed_edges = 200448
+model = "ti"
+model_sha256 = "aa4c9f27bbb17709ce31ab0bd7786b9f363b458f6e0ed2cfcbfe9a7a57834e8b"
+position_rounding_max_A = 1.9068939494104598e-6
+precision = "Float32"
+products = 16444
+published_invariant_basis_count = 1809
+radial_channels = 27
+readout_coordinate_kind = "legacy_PI"
+readout_coordinates = 12539
+replication = 12
+requested_strategy = "auto"
+resolved_sha256 = "7a6ba831d45cd1305c7dae485948ee3ad379a65f2745790edb499eb2ebb9ee3c"
+species_atomic_numbers = [22]
+species_counts = [3456]
+strategy = "staged"
+structure_sha256 = "d56fe4144485e878233af3d5ae5a5646a71b29c61b7e0a3bfcb0446d6903bcf9"
+
+    [cases.accuracy]
+    absolute_energy_eV = 0.5672172512859106
+    energy_per_atom_eV = 0.00016412536206189543
+    force_max_atom_vector_eV_per_A = 2.2733230387351287e-5
+    force_max_component_eV_per_A = 2.2565202446991894e-5
+    force_rms_component_eV_per_A = 4.8088840591017334e-6
+    implementation_energy_abs_eV = 1.0
+    implementation_force_max_component_eV_per_A = 1.266133040189743e-5
+    implementation_virial_max_component_eV = 0.00341796875
+    virial_max_component_eV = 0.05626713390392979
+    virial_rms_component_eV = 0.03220939945039932
+
+    [cases.complete_EFV]
+    atoms_per_second = 16082.352665034767
+    device_allocations = "unavailable"
+    host_allocations = 60652
+    host_bytes = 2321968
+    maximum_s = 0.214960383
+    median_s = 0.214893932
+    minimum_s = 0.214575541
+    raw_gc_ns = [0.0, 0.0, 0.0, 0.0, 0.0]
+    raw_seconds = [0.21494684200000003, 0.21465668200000002, 0.214893932, 0.214575541, 0.214960383]
+    samples = 5
+    std_s = 0.00017805023673250352
+
+    [cases.complete_accuracy]
+    absolute_energy_eV = 0.5672172512859106
+    energy_per_atom_eV = 0.00016412536206189543
+    force_max_atom_vector_eV_per_A = 2.2734689171742477e-5
+    force_max_component_eV_per_A = 2.2565202446991894e-5
+    force_rms_component_eV_per_A = 4.808709908246081e-6
+    implementation_energy_abs_eV = 1.0
+    implementation_force_max_component_eV_per_A = 1.26594677567482e-5
+    implementation_virial_max_component_eV = 0.00341796875
+    virial_max_component_eV = 0.05626713390392979
+    virial_rms_component_eV = 0.03220939945039932
+
+    [cases.independent_oracle]
+
+    [cases.memory]
+    adjoint_bytes = 4548096
+    compact_shared_payload_bytes_per_group = 0
+    compiler_register_and_spill_bytes = "unavailable"
+    connectivity_bytes = 1631232
+    density_bytes = 4548096
+    density_shared_payload_bytes_per_group = 512
+    model_device_array_bytes = 1264146
+    model_host_descriptor_bytes = 2044338
+    output_force_bytes = 41472
+    weights_bytes = 65776
+
+        [cases.memory.resident_array_payloads]
+        adjoints = 4548096
+        connectivity = 1631232
+        density = 4548096
+        host_model_descriptor = 1923630
+        inputs = 69128
+        model_tables = 1264146
+        note = "Array payloads; sorting/reduction/skin auxiliary allocations and host object headers are additional"
+        outputs = 179752
+        parameters = 50236
+        selection = 82944
+        sorted_cells = 317952
+        weights = 65776
+
+    [cases.prepared_EFV]
+    atoms_per_second = 16192.304834831531
+    device_allocations = "unavailable"
+    host_allocations = 222
+    host_bytes = 12512
+    maximum_s = 0.213692867
+    median_s = 0.21343471700000002
+    minimum_s = 0.21340033600000002
+    raw_gc_ns = [0.0, 0.0, 0.0, 0.0, 0.0]
+    raw_seconds = [0.213692867, 0.21343471700000002, 0.21340033600000002, 0.213643888, 0.21341790600000002]
+    samples = 5
+    std_s = 0.00013894776329145315
+
+    [cases.synchronized_stage_seconds]
+    density = 0.016002724
+    edges = 0.155813786
+    neighbors = 0.000627423
+    products = 0.041433246
+    readout = 3.266e-5
+    reduction = 5.397000000000001e-5
+
+    [cases.trajectory]
+[[cases]]
+angular_channels = 49
+atoms = 27648
+complete_strategy = "staged"
+density_components = 329
+device_batch_size = 27648
+directed_edges = 1603584
+model = "ti"
+model_sha256 = "aa4c9f27bbb17709ce31ab0bd7786b9f363b458f6e0ed2cfcbfe9a7a57834e8b"
+position_rounding_max_A = 3.814554261794001e-6
+precision = "Float32"
+products = 16444
+published_invariant_basis_count = 1809
+radial_channels = 27
+readout_coordinate_kind = "legacy_PI"
+readout_coordinates = 12539
+replication = 24
+requested_strategy = "auto"
+resolved_sha256 = "7a6ba831d45cd1305c7dae485948ee3ad379a65f2745790edb499eb2ebb9ee3c"
+species_atomic_numbers = [22]
+species_counts = [27648]
+strategy = "staged"
+structure_sha256 = "4d999329a4c78cf7397054d7c3240dd570ac66d8a06c280cfa59aa9bbd0607c9"
+
+    [cases.accuracy]
+    absolute_energy_eV = 7.480263456702232
+    energy_per_atom_eV = 0.0002705535104420657
+    force_max_atom_vector_eV_per_A = 2.8256025029471536e-5
+    force_max_component_eV_per_A = 2.48155407356343e-5
+    force_rms_component_eV_per_A = 5.540912289992454e-6
+    implementation_energy_abs_eV = 8.0
+    implementation_force_max_component_eV_per_A = 1.3047829270362854e-5
+    implementation_virial_max_component_eV = 0.1484375
+    virial_max_component_eV = 0.42699774084758246
+    virial_rms_component_eV = 0.2461541560759804
+
+    [cases.complete_EFV]
+    atoms_per_second = 36515.07759563608
+    device_allocations = "unavailable"
+    host_allocations = 496121
+    host_bytes = 18579312
+    maximum_s = 0.757774111
+    median_s = 0.757166678
+    minimum_s = 0.749434668
+    raw_gc_ns = [0.0, 0.0, 0.0, 0.0, 0.0]
+    raw_seconds = [0.749434668, 0.757287779, 0.756845548, 0.757166678, 0.757774111]
+    samples = 5
+    std_s = 0.0035192603202819036
+
+    [cases.complete_accuracy]
+    absolute_energy_eV = 7.480263456702232
+    energy_per_atom_eV = 0.0002705535104420657
+    force_max_atom_vector_eV_per_A = 2.8256025029471536e-5
+    force_max_component_eV_per_A = 2.48155407356343e-5
+    force_rms_component_eV_per_A = 5.540862973879156e-6
+    implementation_energy_abs_eV = 8.0
+    implementation_force_max_component_eV_per_A = 1.3047829270362854e-5
+    implementation_virial_max_component_eV = 0.1484375
+    virial_max_component_eV = 0.42699774084758246
+    virial_rms_component_eV = 0.2461541560759804
+
+    [cases.independent_oracle]
+
+    [cases.memory]
+    adjoint_bytes = 36384768
+    compact_shared_payload_bytes_per_group = 0
+    compiler_register_and_spill_bytes = "unavailable"
+    connectivity_bytes = 13049856
+    density_bytes = 36384768
+    density_shared_payload_bytes_per_group = 512
+    model_device_array_bytes = 1264146
+    model_host_descriptor_bytes = 2044338
+    output_force_bytes = 331776
+    weights_bytes = 65776
+
+        [cases.memory.resident_array_payloads]
+        adjoints = 36384768
+        connectivity = 13049856
+        density = 36384768
+        host_model_descriptor = 1923630
+        inputs = 552968
+        model_tables = 1264146
+        note = "Array payloads; sorting/reduction/skin auxiliary allocations and host object headers are additional"
+        outputs = 1437736
+        parameters = 50236
+        selection = 663552
+        sorted_cells = 2543616
+        weights = 65776
+
+    [cases.prepared_EFV]
+    atoms_per_second = 36910.754803895754
+    device_allocations = "unavailable"
+    host_allocations = 235
+    host_bytes = 12832
+    maximum_s = 0.7499279790000001
+    median_s = 0.749049976
+    minimum_s = 0.739204547
+    raw_gc_ns = [0.0, 0.0, 0.0, 0.0, 0.0]
+    raw_seconds = [0.739204547, 0.749049976, 0.7495603190000001, 0.7490484460000001, 0.7499279790000001]
+    samples = 5
+    std_s = 0.004573133143804299
+
+    [cases.synchronized_stage_seconds]
+    density = 0.13112858600000002
+    edges = 0.226493619
+    neighbors = 0.000817653
+    products = 0.389815764
+    readout = 4.4511e-5
+    reduction = 7.461100000000001e-5
+
+    [cases.trajectory]
+
+[options]
+backend = "amd"
+batch-size = "0"
+data = "/tmp/pfw-closeout-public"
+models = "tial,ti"
+output = "benchmark/gpu_ace/results/2026-12-06-closeout/amd-Float32.toml"
+parallel = "true"
+precision = "Float32"
+preset = "full"
+samples = "5"
+seconds = "60"
+sizes = "12,24"
+spacing = "3.4"
+strategy = "auto"
+trajectory = "false"
+
+[source_files_sha256]
+"Project.toml" = "33a6426b36e674445da502a3389bc8b13fdfc2cbcfea3f06b4b9b94afec2cea4"
+"benchmark/gpu_ace/audit.jl" = "843bb7ba4fbbff4a6b243bd68dac00e87973330d90794b130c04b000c2b95629"
+"benchmark/gpu_ace/run.jl" = "04171a383a669ae7d80e15ec5cab56f765a612ea371d89790b19ba1ca9fab907"
+"benchmark/gpu_ace/suite.jl" = "3e0be5bf1d9ce2ec9684c9c63777d5570c734d2aa161e2ab5c753d92f652bacf"
+"benchmark/gpu_ace/workloads.jl" = "21e1ca1e1b11871bcb604d012a7f0f387ce026463550e6ba0cd21f1b40ea5b25"
+"ext/PotentialFrameWorkACEfitExt.jl" = "17763e04a45766a2f0cb4c4dfc651b76e88325c36cab81ffa6b7987dd0182ad1"
+"ext/PotentialFrameWorkAMDGPUExt.jl" = "17a604e74c714b1c79496b823348729416f8497c94c9c4cd60591087e6543176"
+"ext/PotentialFrameWorkChainRulesCoreExt.jl" = "37d4718384c887b8f1d245f7fae84aa253008c216fa403167cf20cd9d93baebd"
+"ext/PotentialFrameWorkForwardDiffExt.jl" = "7c3e5148700b9d7dab7be76bb5c85ff21a2f5750932f0e0fe6ad9d5c20608b65"
+"ext/PotentialFrameWorkLuxCoreExt.jl" = "00f678684f76b9d79d26cedf9b1b58d3d7ed7cac61d5b7d94a923e7d67f58588"
+"ext/PotentialFrameWorkNeighbourListsExt.jl" = "80480cb9b26a6c90c3412d5c1aa380e27d6ac4ddfb56d8456bc7364dba4c37c0"
+"ext/PotentialFrameWorkSpheriCartExt.jl" = "7f70af38b8773b33a643d4116830f51c61a580d8c91b8c14758d5de83c3a2d58"
+"ext/PotentialFrameWorkUnicodePlotsExt.jl" = "18b44d753fdc02c23a749a3cfb8219770a1f436845ff6d9460c25a72880d16a5"
+"ext/ace_feature_products.jl" = "08508a18b305cdbb31b7d5ab4234ca52526523049888dadd1b0632097badd817"
+"src/PotentialFrameWork.jl" = "6640180f9de4494321f33305869aa0edde18f8efd0198a89ee608f3993cc8b28"
+"src/submodules/ACE/ACE.jl" = "944f8be4276bb9475358686302643e1dc23479b7f03e48228d2d6a942c13ec2e"
+"src/submodules/ACE/adaptation.jl" = "437f2a8394088723e7fe32d09e527521c52d27b63a05b02701e7e26b688f7157"
+"src/submodules/ACE/angular_blocks.jl" = "c1b78378299960d712f06ee1407397593780975c626ec32263c1848512f60f6a"
+"src/submodules/ACE/calculators.jl" = "74dd7231b955bdc894f24aa217aa7297d4143eaafcd67afa76ad7e43d87febf3"
+"src/submodules/ACE/chunks.jl" = "b2dfeaf3562ae53b14571ff74f1d1330c90589e4557ea70bd446f9779124fb10"
+"src/submodules/ACE/cpu.jl" = "705959772afc6de2c8044307718918280a2a7da9f286d805502797c6a316fdfc"
+"src/submodules/ACE/environments.jl" = "ee27e3dbe3161e02bcc15ab62f01b5d5575dffb3c50e5703878b4cdaf4d23b6d"
+"src/submodules/ACE/feature_coupling.jl" = "3e4e9cba5683f6624341ff3ea7b3269ad27aca82d42778f8c4c4fdfa61a0146c"
+"src/submodules/ACE/feature_energy.jl" = "b999c01c8c60383ac6c1369ae650671e67bcaca82a9bc25265e549e07f609f05"
+"src/submodules/ACE/features.jl" = "22ce573ce92d82f06333d65ad7caa7d5511cc82c78b0d47f49cc8139b8d87ce3"
+"src/submodules/ACE/fitting.jl" = "0ff53a102561733228f7f739465405263e2ee0f50f9b2e4ad07cb969fbe1e80a"
+"src/submodules/ACE/gpu.jl" = "23beacb93e5439e5e69871f5cc9e4b772caab5710e8f317f35a65a0ef6851163"
+"src/submodules/ACE/interface.jl" = "56deb06b51e6d58b4674b00c76358f386e2863a1669d66f939f8cd7b8873d919"
+"src/submodules/ACE/interface_persistence.jl" = "7a5c0cbf0715c4b5806d6d8ae697dadf4778f004d23cc521c8f03b2d3fa5b500"
+"src/submodules/ACE/legacy_radial.jl" = "284159fe76b610795fff199f17799e69d8315d1146c85c090e2c88780b7530fa"
+"src/submodules/ACE/persistence.jl" = "d62477a11daf4e587bb478c0223774b885984c1baf78368bc17b054e4927b753"
+"src/submodules/ACE/precision.jl" = "3a6c238a2175199e2880b4adda0b0b28c5bfe83441aebd6c00a16eead0bfac86"
+"src/submodules/ACE/projection.jl" = "85b6030cd4a0d31d333948b766b2b66c7d70a2e52d8dd545f1a93ab4d78a426a"
+"src/submodules/ACE/radials.jl" = "81e7b74f2dc6462a61a3676f9253c9deb47f07ac5d16a1c70c99a35187c11361"
+"src/submodules/ACE/resolved.jl" = "c31ad3261e4050870c65fa54bf7c8affce56fff2f8af2247e1fe9eef7a96c110"
+"src/submodules/ACE/serial.jl" = "fd4e7bd4bc2e7ac4926eafde25b4e573e1e93b956bb5bab10e4fdbf23a6b79be"
+"src/submodules/ACE/site_pullbacks.jl" = "0f632dc7fa6f2c4eeb4c1baf5b65e7d57d0f777ced01295ceafe82e22dcfec69"
+"src/submodules/NeighbourInterface/NeighbourInterface.jl" = "0809c70c05b0ad2ccf5e1d3a2e15d51037235a9f313611dd93ff485f78054b15"
+"src/submodules/NeighbourList/NeighbourList.jl" = "941ee6d02a1c7d7954f6b3dd054099d12418d3be2b43b51f2c5c8aa41b42b573"
+"src/submodules/NeighbourList/benchmarks.jl" = "ac66ae155cc09620be8a764cf953807b860604c19bc0c636db8e4d3df633244b"
+"src/submodules/NeighbourList/chunk_threads.jl" = "2addf7ef4e344e42d2209744148223470f6a2b6715a931ec7ca8338cdb60dc3f"
+"src/submodules/NeighbourList/chunks.jl" = "13bf459cba785b2a9067451667a62d618ea61277e4fe07cac1569b624a967f89"
+"src/submodules/NeighbourList/environments.jl" = "a7a4e219cd32366aee5aa6e50590460a7fffc62b682f99ae5ac950ea3118cad2"
+"src/submodules/NeighbourList/execution.jl" = "83788ccdcacce75c60affb0b72141bcd33634a3aaef6845f204075a0848e87f2"
+"src/submodules/NeighbourList/geometry.jl" = "da50fcad0bb9f7aede71bde4e6cc6857642c9187a7866a8314adb3692506f75f"
+"src/submodules/NeighbourList/gpu.jl" = "7d04940f070b2ee89a823b5a2e46e3ab507ffbb19870d9968d137c91af924ac6"
+"src/submodules/NeighbourList/interface.jl" = "56cb791adca2af5a299ba6f9a8e1673bab64b1f7dc2244451908264d8b5c6513"
+"src/submodules/NeighbourList/pullbacks.jl" = "1fa914c4973b21b55af85ad405ff2f01a80f4c0c8ad4a73354609ff65d0f6bad"
+"src/submodules/NeighbourList/storage.jl" = "58b7838fd5146962a5a6002fc851bd21ac99a2dfe90737c2ed9938063efbcc3a"
+"src/submodules/PairPotentials/PairPotentials.jl" = "aad6c185c13b6aba4ec4c5af91a4ecf3d74bbd4846d22e065e396c53c9dd90e7"
+"src/submodules/PairPotentials/calculators.jl" = "9f2f0406af1b68ed327505ceb3ce5568b9a3c59351f5f25f3e5ea0d73d12bf46"
+"src/submodules/PairPotentials/evaluation.jl" = "ec2713fcc7d7be724aa47584088bd5305186f0a9a9759f225a5bf2c3719545ca"
+"src/submodules/PairPotentials/gpu.jl" = "a2cef7a13ff616c1c17971af8e0889130426d1d394f787c3b723e6a1d0e02ea6"
+"src/submodules/PairPotentials/lennard_jones.jl" = "98e68d864ae61b1af523d11f9dd328050439d10a7cb8a705cbc905d2264ba916"
+"src/submodules/PairPotentials/models.jl" = "e6f04b79b0299c7c336793b1ebfacb3abf0f4736d89eaa485b85a8733e3e7ed9"
+"src/submodules/PairPotentials/numerical.jl" = "b7882e7a8e689e035f2ada6c7d7d56cc76ce849dfa92aaa6f2db7a34016f10e7"
+"src/submodules/PairPotentials/parameters.jl" = "8724fa7617928ca70b8453376636944be1ce970ac349ba9ab78a33941e423174"
+
+[versions]
+AMDGPU = "2.10.0"
+AcceleratedKernels = "0.5.13"
+BenchmarkTools = "1.8.0"
+KernelAbstractions = "0.10.8"
+SIMD = "3.8.2"

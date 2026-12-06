@@ -16,6 +16,10 @@ struct ScalarSiteModel{M,B}
 end
 ScalarSiteModel(m::ResolvedModel)=ScalarSiteModel(m,angular_basis(m,eltype(m.reference)))
 NI.make_scratch(::ScalarSiteModel,capacity,T)=nothing
+NL.site_worker_model(p::ScalarSiteModel)=isnothing(p.basis) ? ScalarSiteModel(p.model) :
+    ScalarSiteModel(p.model,deepcopy(p.basis))
+NL.site_snapshot_model(p::ScalarSiteModel)=ScalarSiteModel(deepcopy(p.model),nothing)
+NL.site_worker_model_bytes(p::ScalarSiteModel)=Base.summarysize(p.basis)
 NI.make_site_output(::ScalarSiteModel,capacity,T,outputs)=NL.SiteOutput(capacity,T)
 NI.site_derivative_capabilities(::ScalarSiteModel)=(energy=NI.SiteInputs(),gradients=NI.SiteInputs(),features=NI.SiteInputs(false,false))
 function local_geometry(site,::Type{T}) where T
@@ -69,6 +73,10 @@ NI.output_energy(o::FeatureSiteOutput)=o.energy
 NI.output_gradient(o::FeatureSiteOutput,k)=o.gradients[k]
 NI.output_features(o::FeatureSiteOutput)=o.features
 NI.make_scratch(::FeatureSiteModel,capacity,T)=nothing
+NL.site_worker_model(p::FeatureSiteModel)=isnothing(p.basis) ? FeatureSiteModel(p.layer) :
+    FeatureSiteModel(p.layer,deepcopy(p.basis))
+NL.site_snapshot_model(p::FeatureSiteModel)=FeatureSiteModel(deepcopy(p.layer),nothing)
+NL.site_worker_model_bytes(p::FeatureSiteModel)=Base.summarysize(p.basis)
 NI.make_scratch(::FeatureSiteModel,capacity,T,ps)=SiteParameterScratch(parameter_zeros(ps,T),nothing)
 NI.site_numeric_type(::FeatureSiteModel,T)=promote_type(Float64,T)
 function NI.make_site_output(p::FeatureSiteModel,capacity,T,outputs)
@@ -91,8 +99,9 @@ function NI.evaluate_site!(out,p::FeatureSiteModel,site,ps,scratch,outputs::NI.S
 end
 function NI.site_vjp!(rb,pb,p::FeatureSiteModel,site,ps,bars,scratch;request=NI.SiteInputs())
     isnothing(bars.features) && return nothing
-    data,h=feature_site_forward(p,site,ps,eltype(eltype(rb)))
-    g=feature_local_reverse(p.layer,ps,NI.central_species(site),data,bars.features;request,gradient=scratch.plain)
+    edges,Rs,zs=local_geometry(site,eltype(eltype(rb)))
+    data=feature_local_data(p.layer,ps,NI.central_species(site),zs,Rs,edges,p.basis)
+    g=feature_local_reverse(p.layer,ps,NI.central_species(site),data,bars.features;request,gradient=isnothing(scratch) ? nothing : scratch.plain)
     if request.displacements
         for (j,k) in enumerate(data.edges); rb[k]+=g.displacements[j]; end
     end
@@ -103,10 +112,14 @@ function stack_feature_sites(h,l,N)
     map(eachindex(l.irreps)) do b
         s=l.irreps[b]
         isempty(h) && return zeros(2s.L+1,s.channels,N)
-        cat(map(v -> v[b],h)...;dims=3)
+        block=Array{eltype(first(h)[b])}(undef,2s.L+1,s.channels,N)
+        for i in 1:N; view(block,:,:,i).=h[i][b]; end
+        block
     end |> Tuple
 end
-"""Chunk feature training path. Public axes match ace_features: (m,channel,atom)."""
+"""Chunk feature training path with owning (m,channel,atom) blocks.
+Use `executor=:threaded` to opt in to threaded forward and reverse passes.
+"""
 function ace_features_chunks(X,l,ps,n;kwargs...)
     y=NL.site_evaluate(X,FeatureSiteModel(l),ps,n;outputs=NI.SiteOutputs(false,false,true),kwargs...)
     stack_feature_sites(y.features,l,size(X,2))

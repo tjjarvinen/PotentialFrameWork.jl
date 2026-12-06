@@ -1,0 +1,584 @@
+[[records]]
+VV_distance_A = 2.896336346357252
+VV_image = [0, 0, 0]
+VV_neighbor = 2
+atoms = 128
+cell = [13.735999999999999, 0.0, 0.0, 0.31279999999999997, 13.532, 0.0, -0.14959999999999998, 0.23120000000000002, 13.6816]
+composition = [42, 42, 44]
+directed_neighbors = 7334
+face_heights_A = [13.73145162018379, 13.53006829469225, 13.681600000000001]
+fixture = "bcc-128"
+fixture_sha256 = "7a64821023b2a9be221656ad97c735493b69abf397981dc6c168e561b65062da"
+geometry_sha256 = "ff7c425703e42ca3fc532116b2738af99efa27450c995e9e11add162472b41bb"
+minimum_distance_A = 2.8778884752032527
+seed = "analytic sin/cos v1; no RNG"
+
+    [records.checks.ET_conversion]
+    energy_per_atom_eV = 2.2737367544323206e-13
+    force_component_eV_per_A = 1.1435297153639112e-14
+    passed = true
+    thresholds = [2.2000000000000002e-10, 2.0822299141722568e-9, 2.1397266554524034e-8]
+    virial_component_eV = 1.0800249583553523e-12
+
+    [records.checks.dag_prepared]
+    energy_per_atom_eV = 9.094947017729282e-13
+    force_component_eV_per_A = 2.8580471322925405e-12
+    passed = true
+    thresholds = [2.2000000000000002e-10, 2.08222991418837e-9, 2.139726655467124e-8]
+    virial_component_eV = 1.1958434242842486e-11
+
+    [records.checks.dag_public]
+    energy_per_atom_eV = 6.821210263296962e-13
+    force_component_eV_per_A = 2.8582136657462343e-12
+    passed = true
+    thresholds = [2.2000000000000002e-10, 2.08222991418837e-9, 2.139726655467124e-8]
+    virial_component_eV = 1.2079226507921703e-11
+
+    [records.checks.optimized_prepared]
+    energy_per_atom_eV = 9.094947017729282e-13
+    force_component_eV_per_A = 2.8611002456102597e-12
+    passed = true
+    thresholds = [2.2000000000000002e-10, 2.08222991418837e-9, 2.139726655467124e-8]
+    virial_component_eV = 1.2214229627716122e-11
+
+    [records.checks.optimized_public]
+    energy_per_atom_eV = 6.821210263296962e-13
+    force_component_eV_per_A = 2.860933712156566e-12
+    passed = true
+    thresholds = [2.2000000000000002e-10, 2.08222991418837e-9, 2.139726655467124e-8]
+    virial_component_eV = 1.2157386208855314e-11
+
+    [records.checks.spline_approximation]
+    energy_per_atom_eV = 9.094947017729282e-13
+    force_component_eV_per_A = 7.448247352215276e-9
+    passed = true
+    thresholds = [2.2e-6, 2.0822299141722567e-5, 0.00021397266554524036]
+    virial_component_eV = 2.29116565719778e-8
+
+    [records.setup]
+    dag_calculator_s = 0.000508162
+    dag_executor_s = 0.000432632
+    optimized_calculator_s = 0.479524444
+    optimized_executor_s = 0.049123937
+
+    [records.timings.dag_prepared]
+    allocations = 1
+    bytes = 32
+    gc_ns = [0.0, 0.0, 0.0]
+    max_ns = 1.001732e7
+    median_ns = 9.803599e6
+    min_ns = 9.786969e6
+    raw_ns = [1.001732e7, 9.803599e6, 9.786969e6]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.00989899
+
+    [records.timings.dag_public]
+    allocations = 4759
+    bytes = 624536
+    gc_ns = [0.0, 0.0, 0.0]
+    max_ns = 1.0677483e7
+    median_ns = 1.0358332e7
+    min_ns = 1.0338111e7
+    raw_ns = [1.0677483e7, 1.0358332e7, 1.0338111e7]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.010546082
+
+    [records.timings.et_polynomial_public]
+    allocations = 124137
+    bytes = 205728064
+    gc_ns = [0.0, 1.897718e6, 4.452658e6]
+    max_ns = 1.59753951e8
+    median_ns = 1.58008824e8
+    min_ns = 1.49149099e8
+    raw_ns = [1.58008824e8, 1.59753951e8, 1.49149099e8]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.172602073
+
+    [records.timings.optimized_prepared]
+    allocations = 1
+    bytes = 32
+    gc_ns = [0.0, 0.0, 0.0]
+    max_ns = 1.4628939e7
+    median_ns = 1.3860586e7
+    min_ns = 1.3551164e7
+    raw_ns = [1.3860586e7, 1.3551164e7, 1.4628939e7]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.013913416
+
+    [records.timings.optimized_public]
+    allocations = 4759
+    bytes = 624536
+    gc_ns = [0.0, 0.0, 0.0]
+    max_ns = 1.4361158e7
+    median_ns = 1.4026356e7
+    min_ns = 1.4025996e7
+    raw_ns = [1.4361158e7, 1.4026356e7, 1.4025996e7]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.026774778
+
+    [records.timings.polynomial_public]
+    allocations = 183925
+    bytes = 64313216
+    gc_ns = [0.0, 0.0, 0.0]
+    max_ns = 2.487936e7
+    median_ns = 2.1055645e7
+    min_ns = 1.9417348e7
+    raw_ns = [1.9417348e7, 2.1055645e7, 2.487936e7]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.06471755
+
+    [records.timings.spline_public]
+    allocations = 111353
+    bytes = 31862176
+    gc_ns = [0.0, 0.0, 0.0]
+    max_ns = 1.267336e7
+    median_ns = 1.2657001e7
+    min_ns = 1.2503101e7
+    raw_ns = [1.2657001e7, 1.267336e7, 1.2503101e7]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.01262165
+[[records]]
+VV_distance_A = 2.896336346357252
+VV_image = [0, 0, 0]
+VV_neighbor = 2
+atoms = 3456
+cell = [41.208, 0.0, 0.0, 0.9383999999999999, 40.596, 0.0, -0.4487999999999999, 0.6936, 41.044799999999995]
+composition = [1151, 1151, 1154]
+directed_neighbors = 197952
+face_heights_A = [41.19435486055137, 40.59020488407674, 41.044799999999995]
+fixture = "bcc-3456"
+fixture_sha256 = "27357325a5aa5271b2778b850640dba2c07b29d9c1a34882808d667ecff08c8d"
+geometry_sha256 = "5426e0f29eb821da3d17069408b9d6714e8679d2339ff72977a74e2bfe5c9939"
+minimum_distance_A = 2.856459306220133
+seed = "analytic sin/cos v1; no RNG"
+
+    [records.checks.ET_conversion]
+    energy_per_atom_eV = 2.6947991163642317e-13
+    force_component_eV_per_A = 1.6431300764452317e-14
+    passed = true
+    thresholds = [2.2000000000000002e-10, 2.0640783130288826e-9, 1.569614516003535e-7]
+    virial_component_eV = 8.822098607197404e-11
+
+    [records.checks.dag_prepared]
+    energy_per_atom_eV = 2.6947991163642317e-13
+    force_component_eV_per_A = 3.2192304377787195e-12
+    passed = true
+    thresholds = [2.2000000000000002e-10, 2.0640783130128014e-9, 1.5696145159564706e-7]
+    virial_component_eV = 1.0550138540565968e-10
+
+    [records.checks.dag_public]
+    energy_per_atom_eV = 2.6947991163642317e-13
+    force_component_eV_per_A = 3.2184255260858663e-12
+    passed = true
+    thresholds = [2.2000000000000002e-10, 2.0640783130128014e-9, 1.5696145159564706e-7]
+    virial_component_eV = 1.0095391189679503e-10
+
+    [records.checks.optimized_prepared]
+    energy_per_atom_eV = 2.6947991163642317e-13
+    force_component_eV_per_A = 3.2181757259053256e-12
+    passed = true
+    thresholds = [2.2000000000000002e-10, 2.0640783130128014e-9, 1.5696145159564706e-7]
+    virial_component_eV = 1.000444171950221e-10
+
+    [records.checks.optimized_public]
+    energy_per_atom_eV = 2.6947991163642317e-13
+    force_component_eV_per_A = 3.217995314663824e-12
+    passed = true
+    thresholds = [2.2000000000000002e-10, 2.0640783130128014e-9, 1.5696145159564706e-7]
+    virial_component_eV = 1.0186340659856796e-10
+
+    [records.checks.spline_approximation]
+    energy_per_atom_eV = 0.0
+    force_component_eV_per_A = 8.220215619303417e-9
+    passed = true
+    thresholds = [2.2e-6, 2.0640783130288827e-5, 0.001569614516003535]
+    virial_component_eV = 4.531447075351025e-7
+
+    [records.setup]
+    dag_calculator_s = 0.000519972
+    dag_executor_s = 0.000525672
+    optimized_calculator_s = 0.000552823
+    optimized_executor_s = 0.000461011
+
+    [records.timings.dag_prepared]
+    allocations = 1
+    bytes = 32
+    gc_ns = [0.0, 0.0, 0.0]
+    max_ns = 2.57284233e8
+    median_ns = 2.57030771e8
+    min_ns = 2.56955001e8
+    raw_ns = [2.56955001e8, 2.57284233e8, 2.57030771e8]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.257536293
+
+    [records.timings.dag_public]
+    allocations = 168679
+    bytes = 16771816
+    gc_ns = [0.0, 0.0, 0.0]
+    max_ns = 2.78316907e8
+    median_ns = 2.78109706e8
+    min_ns = 2.77360623e8
+    raw_ns = [2.78316907e8, 2.77360623e8, 2.78109706e8]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.278340317
+
+    [records.timings.et_polynomial_public]
+    allocations = 5031637
+    bytes = 5577696408
+    gc_ns = [4.30474637e8, 6.87882491e8, 7.00920036e8]
+    max_ns = 6.766934907e9
+    median_ns = 6.687433459e9
+    min_ns = 6.470672039e9
+    raw_ns = [6.470672039e9, 6.687433459e9, 6.766934907e9]
+    samples = 3
+    undersampled = true
+    warmup_s = 6.525314228
+
+    [records.timings.optimized_prepared]
+    allocations = 1
+    bytes = 32
+    gc_ns = [0.0, 0.0, 0.0]
+    max_ns = 3.68137768e8
+    median_ns = 3.59654883e8
+    min_ns = 3.59349282e8
+    raw_ns = [3.59349282e8, 3.68137768e8, 3.59654883e8]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.360396047
+
+    [records.timings.optimized_public]
+    allocations = 168679
+    bytes = 16771816
+    gc_ns = [0.0, 0.0, 0.0]
+    max_ns = 3.75069765e8
+    median_ns = 3.74643283e8
+    min_ns = 3.74626624e8
+    raw_ns = [3.74643283e8, 3.74626624e8, 3.75069765e8]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.38382428
+
+    [records.timings.polynomial_public]
+    allocations = 5478182
+    bytes = 1743957008
+    gc_ns = [4.719605e7, 5.5618613e7, 5.9829628e7]
+    max_ns = 6.09246235e8
+    median_ns = 5.73355301e8
+    min_ns = 5.67901319e8
+    raw_ns = [6.09246235e8, 5.67901319e8, 5.73355301e8]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.57059118
+
+    [records.timings.spline_public]
+    allocations = 3519398
+    bytes = 868071440
+    gc_ns = [1.1555417e7, 2.713923e7, 3.9884e7]
+    max_ns = 3.76661462e8
+    median_ns = 3.59510642e8
+    min_ns = 3.57705436e8
+    raw_ns = [3.57705436e8, 3.59510642e8, 3.76661462e8]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.626189563
+[[records]]
+VV_distance_A = 3.148243761252187
+VV_image = [0, 0, 0]
+VV_neighbor = 2
+atoms = 150
+cell = [16.16, 0.0, 0.0, 8.398697348592673, 13.787124428248262, 0.0, -0.17244407789193575, 0.2665044840148098, 15.770794759935216]
+composition = [49, 49, 52]
+directed_neighbors = 5700
+face_heights_A = [13.798675146155015, 13.785156303696333, 15.770794759935214]
+fixture = "hcp-150"
+fixture_sha256 = "dac11d0f64aefd377954a333a48bc6325cd146cce5a61b702ccb5e31a7d5f642"
+geometry_sha256 = "83d4dd7121f8dd1f8597833981383a9da99df6d11e95e3ed04240ede6234af70"
+minimum_distance_A = 3.119090706760977
+seed = "analytic sin/cos v1; no RNG"
+
+    [records.checks.ET_conversion]
+    energy_per_atom_eV = 1.940255363782247e-13
+    force_component_eV_per_A = 8.215650382226158e-15
+    passed = true
+    thresholds = [2.2000000000000002e-10, 2.0780876854261144e-9, 2.275727231379675e-8]
+    virial_component_eV = 2.2026824808563106e-12
+
+    [records.checks.dag_prepared]
+    energy_per_atom_eV = 1.940255363782247e-13
+    force_component_eV_per_A = 2.3742674493121285e-12
+    passed = true
+    thresholds = [2.2000000000000002e-10, 2.0780876854319208e-9, 2.2757272313652694e-8]
+    virial_component_eV = 1.0089706847793423e-11
+
+    [records.checks.dag_public]
+    energy_per_atom_eV = 1.940255363782247e-13
+    force_component_eV_per_A = 2.3743229604633598e-12
+    passed = true
+    thresholds = [2.2000000000000002e-10, 2.0780876854319208e-9, 2.2757272313652694e-8]
+    virial_component_eV = 1.000444171950221e-11
+
+    [records.checks.optimized_prepared]
+    energy_per_atom_eV = 1.940255363782247e-13
+    force_component_eV_per_A = 2.3763491174833007e-12
+    passed = true
+    thresholds = [2.2000000000000002e-10, 2.0780876854319208e-9, 2.2757272313652694e-8]
+    virial_component_eV = 9.86233317235019e-12
+
+    [records.checks.optimized_public]
+    energy_per_atom_eV = 1.940255363782247e-13
+    force_component_eV_per_A = 2.3763491174833007e-12
+    passed = true
+    thresholds = [2.2000000000000002e-10, 2.0780876854319208e-9, 2.2757272313652694e-8]
+    virial_component_eV = 9.919176591210999e-12
+
+    [records.checks.spline_approximation]
+    energy_per_atom_eV = 3.880510727564494e-13
+    force_component_eV_per_A = 2.093265907832098e-9
+    passed = true
+    thresholds = [2.2e-6, 2.0780876854261148e-5, 0.0002275727231379675]
+    virial_component_eV = 1.4465717512734955e-8
+
+    [records.setup]
+    dag_calculator_s = 0.000584282
+    dag_executor_s = 0.000584582
+    optimized_calculator_s = 0.000635533
+    optimized_executor_s = 0.000610582
+
+    [records.timings.dag_prepared]
+    allocations = 1
+    bytes = 32
+    gc_ns = [0.0, 0.0, 0.0]
+    max_ns = 8.635605e6
+    median_ns = 8.415204e6
+    min_ns = 8.407344e6
+    raw_ns = [8.635605e6, 8.415204e6, 8.407344e6]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.008496214
+
+    [records.timings.dag_public]
+    allocations = 5015
+    bytes = 612136
+    gc_ns = [0.0, 0.0, 0.0]
+    max_ns = 9.275777e6
+    median_ns = 9.048947e6
+    min_ns = 8.999676e6
+    raw_ns = [9.275777e6, 9.048947e6, 8.999676e6]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.009156547
+
+    [records.timings.et_polynomial_public]
+    allocations = 99027
+    bytes = 171382064
+    gc_ns = [0.0, 0.0, 2.055949e6]
+    max_ns = 1.23281955e8
+    median_ns = 1.16430867e8
+    min_ns = 1.14885241e8
+    raw_ns = [1.14885241e8, 1.23281955e8, 1.16430867e8]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.115191643
+
+    [records.timings.optimized_prepared]
+    allocations = 1
+    bytes = 32
+    gc_ns = [0.0, 0.0, 0.0]
+    max_ns = 1.2909831e7
+    median_ns = 1.2729401e7
+    min_ns = 1.270828e7
+    raw_ns = [1.2909831e7, 1.2729401e7, 1.270828e7]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.012999412
+
+    [records.timings.optimized_public]
+    allocations = 5015
+    bytes = 612136
+    gc_ns = [0.0, 0.0, 0.0]
+    max_ns = 1.3614094e7
+    median_ns = 1.3329394e7
+    min_ns = 1.3311133e7
+    raw_ns = [1.3614094e7, 1.3329394e7, 1.3311133e7]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.013634124
+
+    [records.timings.polynomial_public]
+    allocations = 148917
+    bytes = 56039424
+    gc_ns = [0.0, 0.0, 0.0]
+    max_ns = 1.8593195e7
+    median_ns = 1.725294e7
+    min_ns = 1.6933807e7
+    raw_ns = [1.725294e7, 1.6933807e7, 1.8593195e7]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.020107251
+
+    [records.timings.spline_public]
+    allocations = 92817
+    bytes = 30839424
+    gc_ns = [0.0, 0.0, 0.0]
+    max_ns = 1.2355619e7
+    median_ns = 1.1860488e7
+    min_ns = 1.1749437e7
+    raw_ns = [1.2355619e7, 1.1860488e7, 1.1749437e7]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.012089778
+[[records]]
+VV_distance_A = 2.8213065704029763
+VV_image = [0, 0, 0]
+VV_neighbor = 49
+atoms = 240
+cell = [18.584, 0.0, 0.0, 9.658501950881574, 15.855193092485502, 0.0, -0.15675, 0.24225000000000002, 14.3355]
+composition = [78, 79, 83]
+directed_neighbors = 13272
+face_heights_A = [15.868476418078265, 15.852929749250785, 14.3355]
+fixture = "omega-240"
+fixture_sha256 = "2327e398c8dc5d989f84bb492c1f18e65d6997a8afb62f2e4180e74e6821e05b"
+geometry_sha256 = "d723432754d6cbfca2d031dc0d9f3689ca996d55866f2cf7e89707cb63d27611"
+minimum_distance_A = 2.6034634637054364
+seed = "analytic sin/cos v1; no RNG"
+
+    [records.checks.ET_conversion]
+    energy_per_atom_eV = 2.4253192047278086e-13
+    force_component_eV_per_A = 1.5112910922709943e-14
+    passed = true
+    thresholds = [2.2000000000000002e-10, 2.042649305188501e-9, 3.1225453483043447e-8]
+    virial_component_eV = 1.4779288903810084e-12
+
+    [records.checks.dag_prepared]
+    energy_per_atom_eV = 2.4253192047278086e-13
+    force_component_eV_per_A = 2.8351522518565986e-12
+    passed = true
+    thresholds = [2.2000000000000002e-10, 2.042649305173625e-9, 3.1225453483306033e-8]
+    virial_component_eV = 2.0122570276726037e-11
+
+    [records.checks.dag_public]
+    energy_per_atom_eV = 4.850638409455617e-13
+    force_component_eV_per_A = 2.835408990931043e-12
+    passed = true
+    thresholds = [2.2000000000000002e-10, 2.042649305173625e-9, 3.1225453483306033e-8]
+    virial_component_eV = 2.0691004465334117e-11
+
+    [records.checks.optimized_prepared]
+    energy_per_atom_eV = 2.4253192047278086e-13
+    force_component_eV_per_A = 2.8361236970031456e-12
+    passed = true
+    thresholds = [2.2000000000000002e-10, 2.042649305173625e-9, 3.1225453483306033e-8]
+    virial_component_eV = 2.0236257114447653e-11
+
+    [records.checks.optimized_public]
+    energy_per_atom_eV = 4.850638409455617e-13
+    force_component_eV_per_A = 2.835575524384737e-12
+    passed = true
+    thresholds = [2.2000000000000002e-10, 2.042649305173625e-9, 3.1225453483306033e-8]
+    virial_component_eV = 2.0236257114447653e-11
+
+    [records.checks.spline_approximation]
+    energy_per_atom_eV = 7.275957614183426e-13
+    force_component_eV_per_A = 4.344940046641099e-9
+    passed = true
+    thresholds = [2.2e-6, 2.042649305188501e-5, 0.0003122545348304345]
+    virial_component_eV = 4.645083784282633e-8
+
+    [records.setup]
+    dag_calculator_s = 0.000477042
+    dag_executor_s = 0.000444162
+    optimized_calculator_s = 0.000549193
+    optimized_executor_s = 0.000459622
+
+    [records.timings.dag_prepared]
+    allocations = 1
+    bytes = 32
+    gc_ns = [0.0, 0.0, 0.0]
+    max_ns = 1.8140843e7
+    median_ns = 1.7903282e7
+    min_ns = 1.7900152e7
+    raw_ns = [1.8140843e7, 1.7903282e7, 1.7900152e7]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.017983802
+
+    [records.timings.dag_public]
+    allocations = 8809
+    bytes = 1106904
+    gc_ns = [0.0, 0.0, 0.0]
+    max_ns = 2.0030321e7
+    median_ns = 1.9739879e7
+    min_ns = 1.9719229e7
+    raw_ns = [2.0030321e7, 1.9719229e7, 1.9739879e7]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.019395668
+
+    [records.timings.et_polynomial_public]
+    allocations = 224409
+    bytes = 376711424
+    gc_ns = [1.838107e6, 0.0, 1.1837367e7]
+    max_ns = 2.80300985e8
+    median_ns = 2.77763795e8
+    min_ns = 2.73463938e8
+    raw_ns = [2.73463938e8, 2.80300985e8, 2.77763795e8]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.288030566
+
+    [records.timings.optimized_prepared]
+    allocations = 1
+    bytes = 32
+    gc_ns = [0.0, 0.0, 0.0]
+    max_ns = 2.48889e7
+    median_ns = 2.4815439e7
+    min_ns = 2.473698e7
+    raw_ns = [2.48889e7, 2.4815439e7, 2.473698e7]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.025018311
+
+    [records.timings.optimized_public]
+    allocations = 8809
+    bytes = 1106904
+    gc_ns = [0.0, 0.0, 0.0]
+    max_ns = 2.6532937e7
+    median_ns = 2.6176715e7
+    min_ns = 2.6156035e7
+    raw_ns = [2.6532937e7, 2.6156035e7, 2.6176715e7]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.026474776
+
+    [records.timings.polynomial_public]
+    allocations = 333603
+    bytes = 117802944
+    gc_ns = [0.0, 0.0, 0.0]
+    max_ns = 4.0268991e7
+    median_ns = 4.0012721e7
+    min_ns = 3.5679884e7
+    raw_ns = [3.5679884e7, 4.0268991e7, 4.0012721e7]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.036843978
+
+    [records.timings.spline_public]
+    allocations = 202323
+    bytes = 59081280
+    gc_ns = [0.0, 0.0, 0.0]
+    max_ns = 2.3823106e7
+    median_ns = 2.3143223e7
+    min_ns = 2.2779291e7
+    raw_ns = [2.3823106e7, 2.2779291e7, 2.3143223e7]
+    samples = 3
+    undersampled = true
+    warmup_s = 0.023643535

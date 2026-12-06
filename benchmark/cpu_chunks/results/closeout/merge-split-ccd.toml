@@ -1,0 +1,1290 @@
+affinity = "pid 28's current affinity list: 0-3,8-11"
+blas_threads = 1
+cpu = "AMD Ryzen 9 9950X 16-Core Processor"
+cpu_topology = """# The following is the parsable format, which can be fed to other\n# programs. Each different item in every column has an unique ID\n# starting usually from zero.\n# CPU,Core,Socket,L1d:L1i:L2:L3\n0,0,0,0:0:0:0\n1,1,0,1:1:1:0\n2,2,0,2:2:2:0\n3,3,0,3:3:3:0\n4,4,0,4:4:4:0\n5,5,0,5:5:5:0\n6,6,0,6:6:6:0\n7,7,0,7:7:7:0\n8,8,0,8:8:8:1\n9,9,0,9:9:9:1\n10,10,0,10:10:10:1\n11,11,0,11:11:11:1\n12,12,0,12:12:12:1\n13,13,0,13:13:13:1\n14,14,0,14:14:14:1\n15,15,0,15:15:15:1\n16,0,0,0:0:0:0\n17,1,0,1:1:1:0\n18,2,0,2:2:2:0\n19,3,0,3:3:3:0\n20,4,0,4:4:4:0\n21,5,0,5:5:5:0\n22,6,0,6:6:6:0\n23,7,0,7:7:7:0\n24,8,0,8:8:8:1\n25,9,0,9:9:9:1\n26,10,0,10:10:10:1\n27,11,0,11:11:11:1\n28,12,0,12:12:12:1\n29,13,0,13:13:13:1\n30,14,0,14:14:14:1\n31,15,0,15:15:15:1\n"""
+fixture_sha256 = "bf3ad85fb44b85e48a9581d42e6b4721f2a74d60e490936ee207dc8de83f72c5"
+grids = [12, 24]
+harness_sha256 = "8dd32f01432fd42bc7c52aca80af2a98051f58e04be611a3e2083d74c5de7a5f"
+julia = "1.13.4"
+mode = "merge"
+samples = 10
+starting_revision = "b7fd3e02fc9a4e0c3a6252d002cd19ecb28898fb"
+threading_harness_sha256 = "27e73e145f11d8225463228e058756a55815dbc892751367dc0a0c12f918456d"
+threads = 8
+working_tree = """ M benchmark/cpu_chunks/merge_rebuild.jl\n M benchmark/cpu_chunks/threading.jl\n M benchmark/gpu_ace/README.md\n M benchmark/gpu_ace/run.jl\n M docs/ace_features.md\n M docs/site_pullbacks.md\n M ext/PotentialFrameWorkChainRulesCoreExt.jl\n M ext/PotentialFrameWorkLuxCoreExt.jl\n M src/submodules/ACE/feature_energy.jl\n M src/submodules/ACE/site_pullbacks.jl\n M src/submodules/NeighbourInterface/NeighbourInterface.jl\n M src/submodules/NeighbourList/chunk_threads.jl\n M src/submodules/NeighbourList/pullbacks.jl\n M test/feature_energy_runtests.jl\n M test/site_pullbacks_runtests.jl\n?? benchmark/cpu_chunks/closeout.jl\n?? benchmark/cpu_chunks/results/closeout/\n?? benchmark/gpu_ace/results/2026-12-06-closeout/\n?? docs/implementation/CPU-ACE-CLOSEOUT.md\n?? docs/implementation/CPU-ACE-Threaded-Pullbacks-and-Closeout-Codex-Instructions.md\n"""
+workloads_sha256 = "21e1ca1e1b11871bcb604d012a7f0f387ce026463550e6ba0cd21f1b40ea5b25"
+
+[[cases]]
+active_edges = 200448
+atoms = 3456
+batch_size = 1
+cutoff_A = 6.000000000000002
+force_source_bytes_per_wave = [295248, 295488, 297312, 109104]
+groups = 1
+model = "benchmark/cpu_ace/results/2026-11-10/models/ti-resolved.toml"
+model_sha256 = "7a6ba831d45cd1305c7dae485948ee3ad379a65f2745790edb499eb2ebb9ee3c"
+name = "Ti bcc"
+precision = "Float64"
+product_algorithm = "auto"
+route_counts_per_wave = [4277, 4243, 4284, 1588]
+scatter_capacity = 4096
+scatter_workspace_bytes = 373248
+width = 4
+
+    [[cases.inline]]
+    bytes = 2581520
+    frame = 1
+    gc_s = 0.0
+    seconds = 0.203876589
+    [[cases.inline]]
+    bytes = 2581520
+    frame = 2
+    gc_s = 0.0
+    seconds = 0.209967583
+    [[cases.inline]]
+    bytes = 2581520
+    frame = 3
+    gc_s = 0.0
+    seconds = 0.209863552
+    [[cases.inline]]
+    bytes = 2581520
+    frame = 1
+    gc_s = 0.0
+    seconds = 0.209741052
+    [[cases.inline]]
+    bytes = 2581520
+    frame = 2
+    gc_s = 0.0
+    seconds = 0.206308068
+    [[cases.inline]]
+    bytes = 2581520
+    frame = 3
+    gc_s = 0.0
+    seconds = 0.202325363
+    [[cases.inline]]
+    bytes = 2581520
+    frame = 1
+    gc_s = 0.0
+    seconds = 0.212782953
+    [[cases.inline]]
+    bytes = 2581520
+    frame = 2
+    gc_s = 0.0
+    seconds = 0.208832349
+    [[cases.inline]]
+    bytes = 2581520
+    frame = 3
+    gc_s = 0.0
+    seconds = 0.209313591
+    [[cases.inline]]
+    bytes = 2581520
+    frame = 1
+    gc_s = 0.0
+    seconds = 0.201233239
+
+    [cases.paired]
+    difference_range_s = [-0.056437127000000004, -0.019792978000000017]
+    inline_minus_workers_s = [-0.02927270300000001, -0.020880060999999978, -0.02786862799999998, -0.041678191999999975, -0.03660003199999998, -0.026344532000000004, -0.019792978000000017, -0.024195592999999987, -0.056437127000000004, -0.028065467999999982]
+    inline_over_workers = [0.8744465284501056, 0.9095504695729103, 0.8827730095269392, 0.8342283138835627, 0.8493256009165607, 0.8847923028958403, 0.9148967052828867, 0.8961687049529881, 0.7876313282434857, 0.877603025471923]
+    median_difference_s = -0.02796704799999998
+    median_ratio = 0.8801880174994311
+
+    [[cases.synchronized_merge.inline]]
+    frame = 1
+    merge_wave_ns = [39470, 65560, 63840, 26120]
+    peak_active_slots = 64
+    seconds = 0.00019499
+    slot_capacity = 243
+    [[cases.synchronized_merge.inline]]
+    frame = 2
+    merge_wave_ns = [35240, 67401, 37740, 25441]
+    peak_active_slots = 64
+    seconds = 0.000165822
+    slot_capacity = 243
+    [[cases.synchronized_merge.inline]]
+    frame = 3
+    merge_wave_ns = [36691, 34890, 34420, 25020]
+    peak_active_slots = 64
+    seconds = 0.00013102100000000002
+    slot_capacity = 243
+    [[cases.synchronized_merge.inline]]
+    frame = 1
+    merge_wave_ns = [34350, 63740, 63250, 13910]
+    peak_active_slots = 64
+    seconds = 0.00017525
+    slot_capacity = 243
+    [[cases.synchronized_merge.inline]]
+    frame = 2
+    merge_wave_ns = [34540, 35260, 44330, 14280]
+    peak_active_slots = 64
+    seconds = 0.00012841
+    slot_capacity = 243
+    [[cases.synchronized_merge.inline]]
+    frame = 3
+    merge_wave_ns = [37741, 64771, 34351, 25670]
+    peak_active_slots = 64
+    seconds = 0.000162533
+    slot_capacity = 243
+    [[cases.synchronized_merge.inline]]
+    frame = 1
+    merge_wave_ns = [64640, 35840, 64821, 14240]
+    peak_active_slots = 64
+    seconds = 0.00017954100000000002
+    slot_capacity = 243
+    [[cases.synchronized_merge.inline]]
+    frame = 2
+    merge_wave_ns = [35770, 37860, 36851, 15000]
+    peak_active_slots = 64
+    seconds = 0.00012548100000000001
+    slot_capacity = 243
+    [[cases.synchronized_merge.inline]]
+    frame = 3
+    merge_wave_ns = [65971, 66600, 35970, 25600]
+    peak_active_slots = 64
+    seconds = 0.00019414100000000002
+    slot_capacity = 243
+    [[cases.synchronized_merge.inline]]
+    frame = 1
+    merge_wave_ns = [66360, 36190, 65390, 25100]
+    peak_active_slots = 64
+    seconds = 0.00019304
+    slot_capacity = 243
+
+    [cases.synchronized_merge.paired]
+    difference_range_s = [-0.03534526600000001, -0.017387994]
+    inline_minus_workers_s = [-0.020826762000000002, -0.033654578, -0.030760369000000003, -0.023916413000000004, -0.028422261000000004, -0.017387994, -0.017683189000000002, -0.03534526600000001, -0.030374228000000003, -0.026504793000000002]
+    inline_over_workers = [0.00927563030902467, 0.004903017113931237, 0.004241343623579257, 0.0072743006574515, 0.004497617586640958, 0.00926086151145205, 0.010051151195813854, 0.003537591131080493, 0.006351042150793194, 0.007230549385787229]
+    median_difference_s = -0.027463527
+    median_ratio = 0.0067907957682902115
+
+    [[cases.synchronized_merge.workers]]
+    frame = 1
+    merge_wave_ns = [8546863, 2920292, 5749722, 3804875]
+    peak_active_slots = 64
+    seconds = 0.021021752
+    slot_capacity = 243
+    [[cases.synchronized_merge.workers]]
+    frame = 2
+    merge_wave_ns = [16583084, 3216502, 3873605, 10147209]
+    peak_active_slots = 64
+    seconds = 0.0338204
+    slot_capacity = 243
+    [[cases.synchronized_merge.workers]]
+    frame = 3
+    merge_wave_ns = [5822313, 10782372, 5739102, 8547603]
+    peak_active_slots = 64
+    seconds = 0.03089139
+    slot_capacity = 243
+    [[cases.synchronized_merge.workers]]
+    frame = 1
+    merge_wave_ns = [5957993, 5637311, 5821093, 6675266]
+    peak_active_slots = 64
+    seconds = 0.024091663000000003
+    slot_capacity = 243
+    [[cases.synchronized_merge.workers]]
+    frame = 2
+    merge_wave_ns = [8554984, 3033801, 5626872, 11335014]
+    peak_active_slots = 64
+    seconds = 0.028550671000000003
+    slot_capacity = 243
+    [[cases.synchronized_merge.workers]]
+    frame = 3
+    merge_wave_ns = [2920611, 5946673, 5757692, 2925551]
+    peak_active_slots = 64
+    seconds = 0.017550527
+    slot_capacity = 243
+    [[cases.synchronized_merge.workers]]
+    frame = 1
+    merge_wave_ns = [3563854, 5727572, 5650722, 2920582]
+    peak_active_slots = 64
+    seconds = 0.01786273
+    slot_capacity = 243
+    [[cases.synchronized_merge.workers]]
+    frame = 2
+    merge_wave_ns = [7121038, 6438545, 8551333, 13359831]
+    peak_active_slots = 64
+    seconds = 0.035470747000000004
+    slot_capacity = 243
+    [[cases.synchronized_merge.workers]]
+    frame = 3
+    merge_wave_ns = [5735723, 5830042, 5737243, 13265361]
+    peak_active_slots = 64
+    seconds = 0.030568369
+    slot_capacity = 243
+    [[cases.synchronized_merge.workers]]
+    frame = 1
+    merge_wave_ns = [8539263, 5348551, 5842162, 6967857]
+    peak_active_slots = 64
+    seconds = 0.026697833
+    slot_capacity = 243
+
+    [[cases.synthetic_scatter]]
+    destination_bytes = 82944
+    inline_s = [7.937100000000001e-5, 9.170100000000001e-5, 7.833e-5, 9.231e-5, 7.9351e-5, 9.175000000000001e-5, 7.882000000000001e-5, 9.361e-5, 7.851100000000001e-5, 9.169000000000001e-5]
+    peak_scatter_bytes = 373248
+    route_counts_per_wave = [4277, 4243, 4284, 1588]
+    source_bytes_per_wave = [295248, 295488, 297312, 109104]
+    width = 3
+    workers_s = [0.023920502000000003, 0.035136706000000004, 0.019706906, 0.028120479, 0.018787693, 0.035383957, 0.043316988, 0.02592024, 0.029948846, 0.026049411]
+
+        [cases.synthetic_scatter.paired]
+        difference_range_s = [-0.043238168, -0.018708342000000003]
+        inline_minus_workers_s = [-0.023841131, -0.035045005000000004, -0.019628576, -0.028028169, -0.018708342000000003, -0.035292207, -0.043238168, -0.02582663, -0.029870335, -0.025957721000000003]
+        inline_over_workers = [0.0033181159826829723, 0.002609834854752748, 0.0039747487505141605, 0.0032826610101485115, 0.00422356273332761, 0.0025929830290037943, 0.0018196094336014315, 0.003611463474103635, 0.002621503346072166, 0.003519849258779786]
+        median_difference_s = -0.026992945
+        median_ratio = 0.003300388496415742
+    [[cases.synthetic_scatter]]
+    destination_bytes = 442368
+    inline_s = [9.942000000000001e-5, 0.00010578000000000001, 9.568100000000001e-5, 0.00010746, 9.939100000000001e-5, 0.000111131, 0.00010158, 0.00011104000000000001, 0.00010068, 0.000108431]
+    peak_scatter_bytes = 1990656
+    route_counts_per_wave = [4277, 4243, 4284, 1588]
+    source_bytes_per_wave = [1574656, 1575936, 1585664, 581888]
+    width = 16
+    workers_s = [0.028766211000000003, 0.04381426, 0.035193746000000005, 0.036213100000000005, 0.01556361, 0.030801439000000003, 0.045237545000000004, 0.030545909000000003, 0.028530241, 0.033964501]
+
+        [cases.synthetic_scatter.paired]
+        difference_range_s = [-0.04513596500000001, -0.015464219]
+        inline_minus_workers_s = [-0.028666791000000004, -0.04370848, -0.035098065000000005, -0.03610564000000001, -0.015464219, -0.030690308000000003, -0.04513596500000001, -0.030434869000000003, -0.028429561000000002, -0.03385607]
+        inline_over_workers = [0.003456138175444795, 0.002414282473331742, 0.002718693258739777, 0.002967434436709367, 0.006386114789563605, 0.003607980782975756, 0.002245479943706052, 0.0036351840110569306, 0.0035288871201613753, 0.00319248028993566]
+        median_difference_s = -0.032273189
+        median_ratio = 0.0033243092326902274
+    [[cases.synthetic_scatter]]
+    destination_bytes = 1769472
+    inline_s = [0.000278581, 0.00027909100000000003, 0.000269501, 0.000273601, 0.000268341, 0.000274131, 0.000268131, 0.00027290100000000004, 0.000271461, 0.00027960100000000004]
+    peak_scatter_bytes = 7962624
+    route_counts_per_wave = [4277, 4243, 4284, 1588]
+    source_bytes_per_wave = [6298624, 6303744, 6342656, 2327552]
+    width = 64
+    workers_s = [0.019822397000000002, 0.020801271, 0.029132782000000003, 0.022740419, 0.025658479, 0.037768557, 0.033867961, 0.016679644, 0.046309979, 0.043497238]
+
+        [cases.synthetic_scatter.paired]
+        difference_range_s = [-0.046038518, -0.016406743]
+        inline_minus_workers_s = [-0.019543816000000002, -0.02052218, -0.028863281000000005, -0.022466818000000003, -0.025390138000000003, -0.037494426000000004, -0.033599830000000004, -0.016406743, -0.046038518, -0.043217637]
+        inline_over_workers = [0.01405385029873027, 0.013417016681336444, 0.009250781473599054, 0.01203148455619925, 0.010458180315364758, 0.0072581803959309325, 0.007916951362971039, 0.01636132042146703, 0.005861825158676924, 0.0064280173375606065]
+        median_difference_s = -0.027126709500000006
+        median_ratio = 0.009854480894481906
+
+    [[cases.workers]]
+    bytes = 2585872
+    frame = 1
+    gc_s = 0.0
+    seconds = 0.233149292
+    [[cases.workers]]
+    bytes = 2585872
+    frame = 2
+    gc_s = 0.0
+    seconds = 0.230847644
+    [[cases.workers]]
+    bytes = 2585872
+    frame = 3
+    gc_s = 0.007415928
+    seconds = 0.23773218
+    [[cases.workers]]
+    bytes = 2585872
+    frame = 1
+    gc_s = 0.0
+    seconds = 0.251419244
+    [[cases.workers]]
+    bytes = 2585872
+    frame = 2
+    gc_s = 0.0
+    seconds = 0.2429081
+    [[cases.workers]]
+    bytes = 2585872
+    frame = 3
+    gc_s = 0.0
+    seconds = 0.228669895
+    [[cases.workers]]
+    bytes = 2585872
+    frame = 1
+    gc_s = 0.0
+    seconds = 0.232575931
+    [[cases.workers]]
+    bytes = 2585872
+    frame = 2
+    gc_s = 0.0
+    seconds = 0.233027942
+    [[cases.workers]]
+    bytes = 2585872
+    frame = 3
+    gc_s = 0.0
+    seconds = 0.265750718
+    [[cases.workers]]
+    bytes = 2585872
+    frame = 1
+    gc_s = 0.0
+    seconds = 0.229298707
+[[cases]]
+active_edges = 200448
+atoms = 3456
+batch_size = 1
+cutoff_A = 6.000000000000002
+force_source_bytes_per_wave = [295248, 295488, 297312, 109104]
+groups = 1
+model = "benchmark/cpu_ace/results/2026-11-10/models/tialv-resolved.toml"
+model_sha256 = "c41366f1b39c28181cafa14f27a8e4534ef0c80ac72af6926d75e6080d0fcdf7"
+name = "Ti–Al–V bcc"
+precision = "Float64"
+product_algorithm = "auto"
+route_counts_per_wave = [4277, 4243, 4284, 1588]
+scatter_capacity = 4096
+scatter_workspace_bytes = 373248
+width = 4
+
+    [[cases.inline]]
+    bytes = 5331472
+    frame = 1
+    gc_s = 0.0
+    seconds = 0.469968399
+    [[cases.inline]]
+    bytes = 5331472
+    frame = 2
+    gc_s = 0.0
+    seconds = 0.47284483
+    [[cases.inline]]
+    bytes = 5331472
+    frame = 3
+    gc_s = 0.0
+    seconds = 0.474608467
+    [[cases.inline]]
+    bytes = 5331472
+    frame = 1
+    gc_s = 0.004002095
+    seconds = 0.476364854
+    [[cases.inline]]
+    bytes = 5331472
+    frame = 2
+    gc_s = 0.0
+    seconds = 0.457967673
+    [[cases.inline]]
+    bytes = 5331472
+    frame = 3
+    gc_s = 0.0
+    seconds = 0.480046368
+    [[cases.inline]]
+    bytes = 5331472
+    frame = 1
+    gc_s = 0.0
+    seconds = 0.467382979
+    [[cases.inline]]
+    bytes = 5331472
+    frame = 2
+    gc_s = 0.0028394
+    seconds = 0.482505578
+    [[cases.inline]]
+    bytes = 5331472
+    frame = 3
+    gc_s = 0.0
+    seconds = 0.438923129
+    [[cases.inline]]
+    bytes = 5331472
+    frame = 1
+    gc_s = 0.0
+    seconds = 0.479677567
+
+    [cases.paired]
+    difference_range_s = [-0.047501393999999975, 0.053484327]
+    inline_minus_workers_s = [-0.037664865999999964, -0.047501393999999975, -0.01573058100000002, 0.053484327, -0.011914915999999998, -0.02046199900000001, -0.033260269000000064, -0.0015112549999999891, -0.044119960999999985, 0.014101165000000027]
+    inline_over_workers = [0.925802998745561, 0.9087119463751504, 0.9679189714460594, 1.1264762115660152, 0.9746427803904009, 0.9591175685580496, 0.9335649304512341, 0.9968776809049532, 0.908662473569387, 1.030287542365603]
+    median_difference_s = -0.018096290000000015
+    median_ratio = 0.9635182700020546
+
+    [[cases.synchronized_merge.inline]]
+    frame = 1
+    merge_wave_ns = [42980, 69721, 66421, 29270]
+    peak_active_slots = 64
+    seconds = 0.000208392
+    slot_capacity = 243
+    [[cases.synchronized_merge.inline]]
+    frame = 2
+    merge_wave_ns = [43630, 43840, 43800, 28380]
+    peak_active_slots = 64
+    seconds = 0.00015965
+    slot_capacity = 243
+    [[cases.synchronized_merge.inline]]
+    frame = 3
+    merge_wave_ns = [71771, 72871, 48060, 19230]
+    peak_active_slots = 64
+    seconds = 0.00021193200000000002
+    slot_capacity = 243
+    [[cases.synchronized_merge.inline]]
+    frame = 1
+    merge_wave_ns = [71511, 71981, 45760, 19380]
+    peak_active_slots = 64
+    seconds = 0.00020863200000000002
+    slot_capacity = 243
+    [[cases.synchronized_merge.inline]]
+    frame = 2
+    merge_wave_ns = [68371, 68960, 43390, 17000]
+    peak_active_slots = 64
+    seconds = 0.000197721
+    slot_capacity = 243
+    [[cases.synchronized_merge.inline]]
+    frame = 3
+    merge_wave_ns = [69660, 72441, 44680, 29560]
+    peak_active_slots = 64
+    seconds = 0.00021634100000000002
+    slot_capacity = 243
+    [[cases.synchronized_merge.inline]]
+    frame = 1
+    merge_wave_ns = [69580, 42800, 47070, 27250]
+    peak_active_slots = 64
+    seconds = 0.0001867
+    slot_capacity = 243
+    [[cases.synchronized_merge.inline]]
+    frame = 2
+    merge_wave_ns = [42880, 71811, 45420, 31640]
+    peak_active_slots = 64
+    seconds = 0.00019175100000000001
+    slot_capacity = 243
+    [[cases.synchronized_merge.inline]]
+    frame = 3
+    merge_wave_ns = [69511, 72751, 74330, 28870]
+    peak_active_slots = 64
+    seconds = 0.000245462
+    slot_capacity = 243
+    [[cases.synchronized_merge.inline]]
+    frame = 1
+    merge_wave_ns = [45500, 70951, 46770, 28500]
+    peak_active_slots = 64
+    seconds = 0.000191721
+    slot_capacity = 243
+
+    [cases.synchronized_merge.paired]
+    difference_range_s = [-0.076097814, -0.021242851]
+    inline_minus_workers_s = [-0.076097814, -0.030491937, -0.060358223, -0.021242851, -0.036940484, -0.056684889, -0.029343793, -0.040097335000000005, -0.029006361000000005, -0.035413716000000005]
+    inline_over_workers = [0.0027309967422571107, 0.005208539446913466, 0.0034989509272347085, 0.009725761151338582, 0.005323924513853053, 0.00380204434948067, 0.0063222784665328815, 0.004759378259412487, 0.008391340259374602, 0.005384598986946852]
+    median_difference_s = -0.036177100000000004
+    median_ratio = 0.0052662319803832595
+
+    [[cases.synchronized_merge.workers]]
+    frame = 1
+    merge_wave_ns = [16900885, 11365025, 36682092, 11358204]
+    peak_active_slots = 64
+    seconds = 0.076306206
+    slot_capacity = 243
+    [[cases.synchronized_merge.workers]]
+    frame = 2
+    merge_wave_ns = [9563907, 5849162, 9512286, 5726232]
+    peak_active_slots = 64
+    seconds = 0.030651587
+    slot_capacity = 243
+    [[cases.synchronized_merge.workers]]
+    frame = 3
+    merge_wave_ns = [15106078, 17006586, 17002436, 11455055]
+    peak_active_slots = 64
+    seconds = 0.060570155
+    slot_capacity = 243
+    [[cases.synchronized_merge.workers]]
+    frame = 1
+    merge_wave_ns = [3053962, 5648611, 7095238, 5653672]
+    peak_active_slots = 64
+    seconds = 0.021451483
+    slot_capacity = 243
+    [[cases.synchronized_merge.workers]]
+    frame = 2
+    merge_wave_ns = [8397253, 6137924, 11250344, 11352684]
+    peak_active_slots = 64
+    seconds = 0.037138205
+    slot_capacity = 243
+    [[cases.synchronized_merge.workers]]
+    frame = 3
+    merge_wave_ns = [11369984, 8649203, 16973716, 19908327]
+    peak_active_slots = 64
+    seconds = 0.056901230000000004
+    slot_capacity = 243
+    [[cases.synchronized_merge.workers]]
+    frame = 1
+    merge_wave_ns = [6396704, 8875934, 8532453, 5725402]
+    peak_active_slots = 64
+    seconds = 0.029530493
+    slot_capacity = 243
+    [[cases.synchronized_merge.workers]]
+    frame = 2
+    merge_wave_ns = [3266083, 14396895, 7876721, 14749387]
+    peak_active_slots = 64
+    seconds = 0.040289086
+    slot_capacity = 243
+    [[cases.synchronized_merge.workers]]
+    frame = 3
+    merge_wave_ns = [6200734, 11523104, 3095642, 8432343]
+    peak_active_slots = 64
+    seconds = 0.029251823000000003
+    slot_capacity = 243
+    [[cases.synchronized_merge.workers]]
+    frame = 1
+    merge_wave_ns = [17222696, 5741552, 6826597, 5814592]
+    peak_active_slots = 64
+    seconds = 0.035605437000000004
+    slot_capacity = 243
+
+    [[cases.synthetic_scatter]]
+    destination_bytes = 82944
+    inline_s = [7.997100000000001e-5, 9.290100000000001e-5, 7.858000000000001e-5, 9.238100000000001e-5, 7.76e-5, 9.5031e-5, 7.813e-5, 9.4011e-5, 8.16e-5, 9.343e-5]
+    peak_scatter_bytes = 373248
+    route_counts_per_wave = [4277, 4243, 4284, 1588]
+    source_bytes_per_wave = [295248, 295488, 297312, 109104]
+    width = 3
+    workers_s = [0.041000698, 0.029999226, 0.045460756000000005, 0.024365804, 0.022807008, 0.031823213, 0.039030971000000005, 0.036751872000000005, 0.024784746, 0.037364565]
+
+        [cases.synthetic_scatter.paired]
+        difference_range_s = [-0.045382176, -0.022729408]
+        inline_minus_workers_s = [-0.040920727000000004, -0.029906325, -0.045382176, -0.024273423000000002, -0.022729408, -0.031728182, -0.038952841, -0.03665786100000001, -0.024703146, -0.037271135000000004]
+        inline_over_workers = [0.0019504789894064733, 0.003096779896921341, 0.0017285238283322873, 0.003791420139470875, 0.0034024629622614244, 0.0029862163823621453, 0.0020017436922079132, 0.0025579921479918083, 0.0032923476399556407, 0.0025004974633051394]
+        median_difference_s = -0.034193021500000004
+        median_ratio = 0.002772104265176977
+    [[cases.synthetic_scatter]]
+    destination_bytes = 442368
+    inline_s = [9.8411e-5, 0.00010732100000000001, 9.727000000000001e-5, 0.00010603000000000001, 9.6371e-5, 0.00010594100000000001, 9.561e-5, 0.00010677000000000001, 9.99e-5, 0.000108751]
+    peak_scatter_bytes = 1990656
+    route_counts_per_wave = [4277, 4243, 4284, 1588]
+    source_bytes_per_wave = [1574656, 1575936, 1585664, 581888]
+    width = 16
+    workers_s = [0.022272356, 0.033009728, 0.025519229, 0.02332342, 0.025638449, 0.02595371, 0.014304106, 0.037719186, 0.034965386, 0.021974885000000003]
+
+        [cases.synthetic_scatter.paired]
+        difference_range_s = [-0.037612416, -0.014208496000000001]
+        inline_minus_workers_s = [-0.022173945, -0.032902407, -0.025421959, -0.02321739, -0.025542078, -0.025847769000000003, -0.014208496000000001, -0.037612416, -0.034865486, -0.021866134000000002]
+        inline_over_workers = [0.004418526715359614, 0.0032511931028332015, 0.0038116355317788014, 0.004546074289276616, 0.0037588467227483223, 0.0040819212359234965, 0.006684094762720578, 0.0028306549351303605, 0.0028571113157452345, 0.004948876865567214]
+        median_difference_s = -0.025482018500000002
+        median_ratio = 0.0039467783838511485
+    [[cases.synthetic_scatter]]
+    destination_bytes = 1769472
+    inline_s = [0.000268031, 0.00027949100000000004, 0.00026872100000000003, 0.000288461, 0.000270671, 0.00027228100000000003, 0.00027080100000000004, 0.000271831, 0.000267841, 0.00027331100000000004]
+    peak_scatter_bytes = 7962624
+    route_counts_per_wave = [4277, 4243, 4284, 1588]
+    source_bytes_per_wave = [6298624, 6303744, 6342656, 2327552]
+    width = 64
+    workers_s = [0.030333507000000003, 0.038475970000000005, 0.022113586, 0.050739036, 0.017554778, 0.03348586, 0.028973302000000003, 0.034022732, 0.018334871000000003, 0.019180665]
+
+        [cases.synthetic_scatter.paired]
+        difference_range_s = [-0.050450575000000004, -0.017284107]
+        inline_minus_workers_s = [-0.030065476000000004, -0.038196479000000005, -0.021844865, -0.050450575000000004, -0.017284107, -0.033213579, -0.028702501000000002, -0.033750901, -0.01806703, -0.018907354]
+        inline_over_workers = [0.008836136223879422, 0.007264040386766078, 0.012151850902879345, 0.005685188815964103, 0.015418651264060416, 0.008131223149114283, 0.009346570163110853, 0.007989687600631248, 0.014608283854301454, 0.014249297404443488]
+        median_difference_s = -0.029383988500000003
+        median_ratio = 0.009091353193495137
+
+    [[cases.workers]]
+    bytes = 5335824
+    frame = 1
+    gc_s = 0.0
+    seconds = 0.507633265
+    [[cases.workers]]
+    bytes = 5335824
+    frame = 2
+    gc_s = 0.0
+    seconds = 0.520346224
+    [[cases.workers]]
+    bytes = 5335824
+    frame = 3
+    gc_s = 0.0
+    seconds = 0.490339048
+    [[cases.workers]]
+    bytes = 5335824
+    frame = 1
+    gc_s = 0.0
+    seconds = 0.422880527
+    [[cases.workers]]
+    bytes = 5335824
+    frame = 2
+    gc_s = 0.0
+    seconds = 0.469882589
+    [[cases.workers]]
+    bytes = 5335824
+    frame = 3
+    gc_s = 0.0
+    seconds = 0.500508367
+    [[cases.workers]]
+    bytes = 5335824
+    frame = 1
+    gc_s = 0.0
+    seconds = 0.500643248
+    [[cases.workers]]
+    bytes = 5335824
+    frame = 2
+    gc_s = 0.0
+    seconds = 0.484016833
+    [[cases.workers]]
+    bytes = 5335824
+    frame = 3
+    gc_s = 0.0
+    seconds = 0.48304309
+    [[cases.workers]]
+    bytes = 5335824
+    frame = 1
+    gc_s = 0.0
+    seconds = 0.465576402
+[[cases]]
+active_edges = 1603584
+atoms = 27648
+batch_size = 1
+cutoff_A = 6.000000000000002
+force_source_bytes_per_wave = [252984, 249336, 239976, 246192, 252480, 251280, 252168, 244200, 248112, 252864, 254520, 260256, 252216, 248832, 253248, 256968, 253824, 256080, 245376, 250368, 258336, 256440, 257952, 248448, 250944, 253824, 251784, 252696, 244536, 239856, 247032, 249120, 221928, 182856, 104472, 63792, 3840]
+groups = 1
+model = "benchmark/cpu_ace/results/2026-11-10/models/ti-resolved.toml"
+model_sha256 = "7a6ba831d45cd1305c7dae485948ee3ad379a65f2745790edb499eb2ebb9ee3c"
+name = "Ti bcc"
+precision = "Float64"
+product_algorithm = "auto"
+route_counts_per_wave = [3779, 3719, 3723, 3696, 3679, 3733, 3730, 3652, 3649, 3658, 3681, 3629, 3598, 3676, 3619, 3653, 3609, 3591, 3546, 3572, 3651, 3633, 3602, 3645, 3681, 3663, 3735, 3702, 3625, 3615, 3692, 3736, 3314, 2774, 1624, 991, 57]
+scatter_capacity = 4096
+scatter_workspace_bytes = 279552
+width = 4
+
+    [[cases.inline]]
+    bytes = 16956728
+    frame = 1
+    gc_s = 0.008700443
+    seconds = 1.622951462
+    [[cases.inline]]
+    bytes = 16956728
+    frame = 2
+    gc_s = 0.0
+    seconds = 1.646602983
+    [[cases.inline]]
+    bytes = 16956728
+    frame = 3
+    gc_s = 0.0
+    seconds = 1.611290727
+    [[cases.inline]]
+    bytes = 16956728
+    frame = 1
+    gc_s = 0.0
+    seconds = 1.586176989
+    [[cases.inline]]
+    bytes = 16956728
+    frame = 2
+    gc_s = 0.005815263
+    seconds = 1.647322707
+    [[cases.inline]]
+    bytes = 16956728
+    frame = 3
+    gc_s = 0.0
+    seconds = 1.592878565
+    [[cases.inline]]
+    bytes = 16956728
+    frame = 1
+    gc_s = 0.0
+    seconds = 1.592072792
+    [[cases.inline]]
+    bytes = 16956728
+    frame = 2
+    gc_s = 0.0
+    seconds = 1.589774934
+    [[cases.inline]]
+    bytes = 16956728
+    frame = 3
+    gc_s = 0.0
+    seconds = 1.597368823
+    [[cases.inline]]
+    bytes = 16956728
+    frame = 1
+    gc_s = 0.005547092
+    seconds = 1.619361028
+
+    [cases.paired]
+    difference_range_s = [-0.33013100799999995, -0.20544843499999987]
+    inline_minus_workers_s = [-0.27210167399999996, -0.23148481700000012, -0.28769178299999987, -0.303620325, -0.2533467199999999, -0.27096867, -0.33013100799999995, -0.24601650200000003, -0.20544843499999987, -0.31340391300000014]
+    inline_over_workers = [0.8564147522668726, 0.8767444115232524, 0.8485021418127754, 0.8393370957029522, 0.8667065843217775, 0.8546186270464382, 0.8282538989882342, 0.8659888606213108, 0.8860403437518014, 0.8378468553771226]
+    median_difference_s = -0.271535172
+    median_ratio = 0.8555166896566554
+
+    [[cases.synchronized_merge.inline]]
+    frame = 1
+    merge_wave_ns = [31681, 49240, 28350, 27691, 27710, 28360, 28630, 27750, 28330, 48601, 27790, 29260, 28530, 28480, 50380, 29220, 27540, 28100, 46890, 28350, 27390, 28030, 28200, 47750, 27451, 28240, 46271, 48210, 42640, 47020, 29150, 28910, 26140, 20520, 22320, 12520, 1300]
+    peak_active_slots = 64
+    seconds = 0.001162945
+    slot_capacity = 182
+    [[cases.synchronized_merge.inline]]
+    frame = 2
+    merge_wave_ns = [53630, 55460, 51320, 53260, 31410, 36290, 50370, 36950, 50480, 34550, 32501, 55201, 29950, 53550, 29070, 48250, 50341, 28570, 49290, 29180, 47541, 48240, 47380, 29620, 47460, 27880, 46411, 29700, 25860, 48270, 28340, 46360, 43411, 36530, 22801, 7910, 1380]
+    peak_active_slots = 64
+    seconds = 0.001444717
+    slot_capacity = 182
+    [[cases.synchronized_merge.inline]]
+    frame = 3
+    merge_wave_ns = [58020, 29310, 26620, 36990, 33860, 28990, 49820, 37070, 28041, 48830, 45531, 28951, 28430, 46900, 28470, 26000, 25580, 26590, 46251, 27730, 25970, 28410, 46620, 29090, 31890, 29640, 27900, 29120, 26540, 27290, 29070, 27220, 24900, 35930, 22170, 13230, 1730]
+    peak_active_slots = 64
+    seconds = 0.0011647040000000001
+    slot_capacity = 182
+    [[cases.synchronized_merge.inline]]
+    frame = 1
+    merge_wave_ns = [33410, 36541, 28560, 48490, 48950, 29361, 35790, 27750, 28950, 35640, 29480, 49110, 47120, 28000, 28971, 25420, 46180, 35110, 30100, 29340, 26910, 27170, 27800, 26750, 28870, 30110, 28910, 30301, 45890, 30360, 28610, 48550, 26821, 35860, 13670, 7890, 1310]
+    peak_active_slots = 64
+    seconds = 0.001168055
+    slot_capacity = 182
+    [[cases.synchronized_merge.inline]]
+    frame = 2
+    merge_wave_ns = [43050, 49460, 29790, 27340, 49540, 30870, 29070, 27940, 29610, 48470, 28640, 48860, 26330, 35350, 51520, 28780, 29610, 28560, 47590, 29350, 46611, 31910, 28370, 27460, 47591, 47380, 29200, 27490, 27650, 29701, 28760, 28900, 24470, 20330, 22160, 12520, 6730]
+    peak_active_slots = 64
+    seconds = 0.0012069630000000001
+    slot_capacity = 182
+    [[cases.synchronized_merge.inline]]
+    frame = 3
+    merge_wave_ns = [30710, 30620, 27480, 28560, 43040, 28020, 29200, 27270, 47501, 28270, 27270, 28150, 27920, 47331, 26500, 26710, 27910, 28710, 28371, 28470, 26900, 47430, 30420, 27450, 27540, 27550, 26240, 28450, 45451, 30650, 32940, 52150, 43120, 20520, 22380, 8200, 1560]
+    peak_active_slots = 64
+    seconds = 0.001116964
+    slot_capacity = 182
+    [[cases.synchronized_merge.inline]]
+    frame = 1
+    merge_wave_ns = [50791, 28550, 47350, 27290, 28170, 29490, 48910, 27840, 48600, 47511, 27041, 49741, 27610, 26990, 28080, 27890, 47500, 28110, 47820, 29270, 26840, 25370, 26480, 28201, 47430, 27700, 26161, 65410, 46810, 48760, 48181, 51430, 25920, 20790, 22040, 12400, 1850]
+    peak_active_slots = 64
+    seconds = 0.001276327
+    slot_capacity = 182
+    [[cases.synchronized_merge.inline]]
+    frame = 2
+    merge_wave_ns = [29550, 28911, 25490, 50180, 47520, 27651, 28450, 30910, 50430, 29350, 29130, 28910, 29460, 27930, 28570, 27980, 47630, 28020, 51200, 29980, 27870, 28430, 46551, 27560, 47260, 28080, 45241, 45340, 27580, 48550, 47691, 26540, 25240, 37360, 23051, 12331, 2020]
+    peak_active_slots = 64
+    seconds = 0.001223947
+    slot_capacity = 182
+    [[cases.synchronized_merge.inline]]
+    frame = 3
+    merge_wave_ns = [54030, 32410, 47231, 29830, 29720, 28440, 27910, 28290, 30610, 46780, 27611, 28980, 31620, 47940, 48101, 28870, 47920, 33010, 49280, 50180, 48560, 27000, 29020, 48140, 46980, 53070, 48741, 29380, 27940, 49301, 50910, 30140, 27810, 21550, 22290, 8860, 1520]
+    peak_active_slots = 64
+    seconds = 0.0013199750000000001
+    slot_capacity = 182
+    [[cases.synchronized_merge.inline]]
+    frame = 1
+    merge_wave_ns = [50880, 51200, 48070, 52580, 42490, 30310, 29340, 26900, 28531, 47100, 28250, 29800, 29250, 28480, 48370, 26430, 27900, 27140, 28411, 29620, 51650, 28640, 52891, 48600, 28981, 28970, 28210, 28030, 45610, 28881, 29851, 28050, 25530, 35461, 22870, 13531, 1620]
+    peak_active_slots = 64
+    seconds = 0.0012384280000000002
+    slot_capacity = 182
+
+    [cases.synchronized_merge.paired]
+    difference_range_s = [-0.34438909300000003, -0.222841172]
+    inline_minus_workers_s = [-0.312867819, -0.256869053, -0.251273651, -0.315576004, -0.33055988000000003, -0.34438909300000003, -0.32945455, -0.270347611, -0.222841172, -0.31371867400000003]
+    inline_over_workers = [0.003703283669366865, 0.005592876446346627, 0.004613815519436419, 0.0036876934762018693, 0.0036379856078625674, 0.0032328347864535407, 0.003859110499682798, 0.004506904217119821, 0.005888509305316858, 0.003932052943514828]
+    median_difference_s = -0.3132932465
+    median_ratio = 0.003895581721598813
+
+    [[cases.synchronized_merge.workers]]
+    frame = 1
+    merge_wave_ns = [8541123, 5722942, 5777992, 11343474, 9925679, 13331991, 11902886, 11054563, 7853230, 26494132, 4747908, 5754973, 3201883, 3190162, 11464214, 8532083, 7534019, 637892, 5740522, 8078662, 12931660, 16983345, 2918792, 8550993, 5730072, 5157461, 2923641, 6676065, 8638773, 8534554, 11368774, 8537973, 3098822, 8543133, 11114243, 5834482, 15657651]
+    peak_active_slots = 64
+    seconds = 0.314030764
+    slot_capacity = 182
+    [[cases.synchronized_merge.workers]]
+    frame = 2
+    merge_wave_ns = [14167025, 3056302, 17952520, 5263151, 5743622, 5737253, 8547653, 5847192, 5723432, 7261118, 3165682, 5957603, 5827583, 5839062, 5829752, 2922951, 9608917, 8108751, 6685756, 8439713, 5749212, 3063782, 9975269, 14264736, 6497845, 5737523, 8544313, 6609426, 5865682, 5735462, 2922521, 3052561, 5735303, 14097804, 2917872, 8536223, 7323198]
+    peak_active_slots = 64
+    seconds = 0.25831377
+    slot_capacity = 182
+    [[cases.synchronized_merge.workers]]
+    frame = 3
+    merge_wave_ns = [3056272, 3068612, 3047751, 5734622, 3150842, 6302344, 8538003, 19000653, 3617594, 5453021, 2924271, 6008693, 23369800, 5726552, 6316254, 3071322, 3658294, 8550853, 10633721, 8550783, 7065808, 11451775, 5735793, 2923942, 8544023, 3208763, 4541748, 8549583, 5824272, 4707808, 6769957, 7535529, 5832842, 5731312, 2937111, 7067147, 14230685]
+    peak_active_slots = 64
+    seconds = 0.252438355
+    slot_capacity = 182
+    [[cases.synchronized_merge.workers]]
+    frame = 1
+    merge_wave_ns = [9271886, 5741923, 5733023, 4246447, 5836543, 11276783, 13715814, 3440214, 11079473, 8882225, 5732632, 3178263, 8706853, 7912271, 8543643, 10362520, 11354534, 12438538, 6272704, 23756912, 5723202, 6776736, 2923471, 14152025, 7930310, 2922231, 14273275, 9673258, 2936822, 12021046, 8534393, 4236786, 7997641, 5743753, 15557590, 5646412, 12211907]
+    peak_active_slots = 64
+    seconds = 0.316744059
+    slot_capacity = 182
+    [[cases.synchronized_merge.workers]]
+    frame = 2
+    merge_wave_ns = [6109823, 3050351, 8823124, 13091491, 8904764, 5716932, 2927912, 11522255, 22858508, 6024873, 5238060, 9744878, 2922811, 13327761, 12183468, 7741820, 3648325, 9400216, 8439412, 3053422, 15291519, 2919651, 8546094, 14166105, 5844392, 2948192, 11451334, 5737152, 9063515, 2924762, 14176294, 5870712, 15832881, 15309790, 8461313, 14076825, 14416106]
+    peak_active_slots = 64
+    seconds = 0.33176684300000003
+    slot_capacity = 182
+    [[cases.synchronized_merge.workers]]
+    frame = 3
+    merge_wave_ns = [8358313, 6961217, 5746112, 5626112, 3049822, 5727602, 5639272, 3405943, 12488269, 5853712, 5733792, 3169132, 9822478, 19772566, 22564897, 5707372, 8525323, 11460085, 9294105, 11243113, 9374567, 13403052, 12474749, 6606155, 11355184, 8768675, 5731932, 19792417, 8540543, 5829943, 8542893, 14871877, 9930538, 28202289, 5735272, 5738462, 458272]
+    peak_active_slots = 64
+    seconds = 0.34550605700000003
+    slot_capacity = 182
+    [[cases.synchronized_merge.workers]]
+    frame = 1
+    merge_wave_ns = [5733392, 7303509, 5732882, 5736272, 3253592, 4358377, 5690392, 5724232, 3051641, 7900611, 10196619, 5474531, 5410941, 9771978, 9264566, 4198346, 14500796, 20692750, 10045399, 11360594, 11252283, 8525103, 2919222, 10249569, 11361684, 11511405, 5842012, 3149672, 9879368, 6916717, 17198896, 8553783, 19806276, 25526719, 11261764, 5652102, 5722882]
+    peak_active_slots = 64
+    seconds = 0.33073087700000003
+    slot_capacity = 182
+    [[cases.synchronized_merge.workers]]
+    frame = 2
+    merge_wave_ns = [18036369, 4648008, 5147350, 9252275, 5747402, 5740592, 2921771, 4993069, 14169895, 5832682, 5736922, 5732532, 16984096, 8823874, 11366294, 5871773, 3274473, 5841012, 9814568, 5817432, 5720642, 3201013, 6764806, 5633861, 6112794, 5725622, 3351953, 22019066, 5742552, 11342484, 5734693, 4375767, 5741012, 2921851, 5626512, 5902753, 9901788]
+    peak_active_slots = 64
+    seconds = 0.271571558
+    slot_capacity = 182
+    [[cases.synchronized_merge.workers]]
+    frame = 3
+    merge_wave_ns = [1370825, 8535653, 5732773, 13201581, 5749822, 5736062, 6255604, 8777964, 5733132, 5720032, 8544333, 8155141, 3192152, 3166083, 5841753, 5737652, 8910585, 5845313, 2922631, 14065734, 5840112, 11370264, 4053496, 2929731, 8544123, 5628682, 3039902, 3754485, 13765103, 2924191, 3273743, 2928402, 5734682, 2925241, 5725182, 4964359, 3564624]
+    peak_active_slots = 64
+    seconds = 0.224161147
+    slot_capacity = 182
+    [[cases.synchronized_merge.workers]]
+    frame = 1
+    merge_wave_ns = [8527723, 11374544, 5714752, 4009696, 8548133, 2920111, 15683691, 2930931, 5722483, 9670118, 7108107, 19791227, 3052792, 7617509, 5732453, 2923481, 5848593, 19802237, 2310809, 5743862, 11357804, 13285152, 2927201, 5728992, 14178335, 3030342, 5834742, 3936475, 8170442, 14277885, 18953954, 8533273, 14682587, 17074076, 3857375, 5656522, 8438693]
+    peak_active_slots = 64
+    seconds = 0.31495710200000004
+    slot_capacity = 182
+
+    [[cases.synthetic_scatter]]
+    destination_bytes = 663552
+    inline_s = [0.000569122, 0.000623073, 0.000682892, 0.000610693, 0.0005655720000000001, 0.0006159430000000001, 0.0005707920000000001, 0.000602393, 0.000598482, 0.0006315530000000001]
+    peak_scatter_bytes = 279552
+    route_counts_per_wave = [3779, 3719, 3723, 3696, 3679, 3733, 3730, 3652, 3649, 3658, 3681, 3629, 3598, 3676, 3619, 3653, 3609, 3591, 3546, 3572, 3651, 3633, 3602, 3645, 3681, 3663, 3735, 3702, 3625, 3615, 3692, 3736, 3314, 2774, 1624, 991, 57]
+    source_bytes_per_wave = [252984, 249336, 239976, 246192, 252480, 251280, 252168, 244200, 248112, 252864, 254520, 260256, 252216, 248832, 253248, 256968, 253824, 256080, 245376, 250368, 258336, 256440, 257952, 248448, 250944, 253824, 251784, 252696, 244536, 239856, 247032, 249120, 221928, 182856, 104472, 63792, 3840]
+    width = 3
+    workers_s = [0.250934571, 0.23120362500000002, 0.23568090200000003, 0.277704375, 0.23210391800000002, 0.27741633400000004, 0.269180962, 0.285077593, 0.25590435, 0.26944755200000003]
+
+        [cases.synthetic_scatter.paired]
+        difference_range_s = [-0.28447520000000004, -0.23058055200000002]
+        inline_minus_workers_s = [-0.250365449, -0.23058055200000002, -0.23499801000000003, -0.277093682, -0.23153834600000003, -0.27680039100000003, -0.26861017000000004, -0.28447520000000004, -0.255305868, -0.268815999]
+        inline_over_workers = [0.002268009536238831, 0.002694910168471623, 0.0028975279464943664, 0.00219907590580811, 0.002436718883823409, 0.0022202838279882973, 0.0021204768560118305, 0.0021130843489337303, 0.0023386941253636367, 0.0023438810087983283]
+        median_difference_s = -0.26195801900000004
+        median_ratio = 0.0023033518308012337
+    [[cases.synthetic_scatter]]
+    destination_bytes = 3538944
+    inline_s = [0.0008532240000000001, 0.000875323, 0.000828783, 0.000852813, 0.0008227530000000001, 0.000902043, 0.0008248340000000001, 0.0009037130000000001, 0.000866704, 0.0008608040000000001]
+    peak_scatter_bytes = 1490944
+    route_counts_per_wave = [3779, 3719, 3723, 3696, 3679, 3733, 3730, 3652, 3649, 3658, 3681, 3629, 3598, 3676, 3619, 3653, 3609, 3591, 3546, 3572, 3651, 3633, 3602, 3645, 3681, 3663, 3735, 3702, 3625, 3615, 3692, 3736, 3314, 2774, 1624, 991, 57]
+    source_bytes_per_wave = [1349248, 1329792, 1279872, 1313024, 1346560, 1340160, 1344896, 1302400, 1323264, 1348608, 1357440, 1388032, 1345152, 1327104, 1350656, 1370496, 1353728, 1365760, 1308672, 1335296, 1377792, 1367680, 1375744, 1325056, 1338368, 1353728, 1342848, 1347712, 1304192, 1279232, 1317504, 1328640, 1183616, 975232, 557184, 340224, 20480]
+    width = 16
+    workers_s = [0.265414547, 0.285251364, 0.26749765600000003, 0.24385873400000002, 0.266773133, 0.294154309, 0.2817869, 0.24206975800000002, 0.245037468, 0.289877932]
+
+        [cases.synthetic_scatter.paired]
+        difference_range_s = [-0.293252266, -0.24116604500000002]
+        inline_minus_workers_s = [-0.264561323, -0.284376041, -0.26666887300000003, -0.243005921, -0.26595038, -0.293252266, -0.280962066, -0.24116604500000002, -0.244170764, -0.289017128]
+        inline_over_workers = [0.0032146843857808597, 0.003068602329277556, 0.0030982813546597955, 0.003497159958191204, 0.0030840924299524574, 0.003066563950963574, 0.0029271552368119315, 0.003733275099981717, 0.0035370264273217188, 0.0029695396060711514]
+        median_difference_s = -0.2663096265
+        median_ratio = 0.0030911868923061267
+    [[cases.synthetic_scatter]]
+    destination_bytes = 14155776
+    inline_s = [0.0026096300000000004, 0.002778551, 0.0026568800000000004, 0.002773221, 0.0026559400000000003, 0.0027675100000000004, 0.00264635, 0.002788741, 0.002688321, 0.002814951]
+    peak_scatter_bytes = 5963776
+    route_counts_per_wave = [3779, 3719, 3723, 3696, 3679, 3733, 3730, 3652, 3649, 3658, 3681, 3629, 3598, 3676, 3619, 3653, 3609, 3591, 3546, 3572, 3651, 3633, 3602, 3645, 3681, 3663, 3735, 3702, 3625, 3615, 3692, 3736, 3314, 2774, 1624, 991, 57]
+    source_bytes_per_wave = [5396992, 5319168, 5119488, 5252096, 5386240, 5360640, 5379584, 5209600, 5293056, 5394432, 5429760, 5552128, 5380608, 5308416, 5402624, 5481984, 5414912, 5463040, 5234688, 5341184, 5511168, 5470720, 5502976, 5300224, 5353472, 5414912, 5371392, 5390848, 5216768, 5116928, 5270016, 5314560, 4734464, 3900928, 2228736, 1360896, 81920]
+    width = 64
+    workers_s = [0.22559904300000003, 0.213161025, 0.23638666500000002, 0.291845399, 0.257652687, 0.25119883200000004, 0.24518845900000003, 0.260709059, 0.254177734, 0.24080019200000002]
+
+        [cases.synthetic_scatter.paired]
+        difference_range_s = [-0.289072178, -0.210382474]
+        inline_minus_workers_s = [-0.22298941300000003, -0.210382474, -0.23372978500000002, -0.289072178, -0.25499674699999997, -0.24843132200000004, -0.24254210900000003, -0.25792031800000004, -0.251489413, -0.23798524100000001]
+        inline_over_workers = [0.011567557935075107, 0.013034986109679292, 0.011239551097351452, 0.009502363270081911, 0.010308217744300102, 0.011017208869824682, 0.010793126278427321, 0.010696755266950658, 0.010576540115036198, 0.01168998652625659]
+        median_difference_s = -0.24548671550000004
+        median_ratio = 0.010905167574126
+
+    [[cases.workers]]
+    bytes = 16996984
+    frame = 1
+    gc_s = 0.0
+    seconds = 1.895053136
+    [[cases.workers]]
+    bytes = 16996984
+    frame = 2
+    gc_s = 0.0
+    seconds = 1.8780878
+    [[cases.workers]]
+    bytes = 16996984
+    frame = 3
+    gc_s = 0.0
+    seconds = 1.89898251
+    [[cases.workers]]
+    bytes = 16996984
+    frame = 1
+    gc_s = 0.0
+    seconds = 1.889797314
+    [[cases.workers]]
+    bytes = 16996984
+    frame = 2
+    gc_s = 0.0
+    seconds = 1.900669427
+    [[cases.workers]]
+    bytes = 16996984
+    frame = 3
+    gc_s = 0.0
+    seconds = 1.863847235
+    [[cases.workers]]
+    bytes = 16996984
+    frame = 1
+    gc_s = 0.0
+    seconds = 1.9222038
+    [[cases.workers]]
+    bytes = 16996984
+    frame = 2
+    gc_s = 0.0
+    seconds = 1.835791436
+    [[cases.workers]]
+    bytes = 16996984
+    frame = 3
+    gc_s = 0.0
+    seconds = 1.802817258
+    [[cases.workers]]
+    bytes = 16996984
+    frame = 1
+    gc_s = 0.0
+    seconds = 1.932764941
+[[cases]]
+active_edges = 1603584
+atoms = 27648
+batch_size = 1
+cutoff_A = 6.000000000000002
+force_source_bytes_per_wave = [252984, 249336, 239976, 246192, 252480, 251280, 252168, 244200, 248112, 252864, 254520, 260256, 252216, 248832, 253248, 256968, 253824, 256080, 245376, 250368, 258336, 256440, 257952, 248448, 250944, 253824, 251784, 252696, 244536, 239856, 247032, 249120, 221928, 182856, 104472, 63792, 3840]
+groups = 1
+model = "benchmark/cpu_ace/results/2026-11-10/models/tialv-resolved.toml"
+model_sha256 = "c41366f1b39c28181cafa14f27a8e4534ef0c80ac72af6926d75e6080d0fcdf7"
+name = "Ti–Al–V bcc"
+precision = "Float64"
+product_algorithm = "auto"
+route_counts_per_wave = [3779, 3719, 3723, 3696, 3679, 3733, 3730, 3652, 3649, 3658, 3681, 3629, 3598, 3676, 3619, 3653, 3609, 3591, 3546, 3572, 3651, 3633, 3602, 3645, 3681, 3663, 3735, 3702, 3625, 3615, 3692, 3736, 3314, 2774, 1624, 991, 57]
+scatter_capacity = 4096
+scatter_workspace_bytes = 279552
+width = 4
+
+    [[cases.inline]]
+    bytes = 19706680
+    frame = 1
+    gc_s = 0.0
+    seconds = 3.718226753
+    [[cases.inline]]
+    bytes = 19706680
+    frame = 2
+    gc_s = 0.0
+    seconds = 3.844685281
+    [[cases.inline]]
+    bytes = 19706680
+    frame = 3
+    gc_s = 0.0
+    seconds = 3.801950906
+    [[cases.inline]]
+    bytes = 19706680
+    frame = 1
+    gc_s = 0.011357474
+    seconds = 3.756144729
+    [[cases.inline]]
+    bytes = 19706680
+    frame = 2
+    gc_s = 0.0
+    seconds = 3.836068709
+    [[cases.inline]]
+    bytes = 19706680
+    frame = 3
+    gc_s = 0.0
+    seconds = 3.798719003
+    [[cases.inline]]
+    bytes = 19706680
+    frame = 1
+    gc_s = 0.0
+    seconds = 3.807071816
+    [[cases.inline]]
+    bytes = 19706680
+    frame = 2
+    gc_s = 0.0
+    seconds = 3.848079355
+    [[cases.inline]]
+    bytes = 19706680
+    frame = 3
+    gc_s = 0.0
+    seconds = 3.608947969
+    [[cases.inline]]
+    bytes = 19706680
+    frame = 1
+    gc_s = 0.0
+    seconds = 3.833027656
+
+    [cases.paired]
+    difference_range_s = [-0.4860767920000004, -0.246370953]
+    inline_minus_workers_s = [-0.377870771, -0.27528023599999996, -0.30012543099999967, -0.4234562789999998, -0.2792573090000001, -0.3667456310000001, -0.33867907100000005, -0.246370953, -0.4860767920000004, -0.34196458399999985]
+    inline_over_workers = [0.9077485902652547, 0.933183849509389, 0.9268357274844152, 0.8986849993122598, 0.9321421175920065, 0.9119556488353082, 0.9183069411956204, 0.9398280759401024, 0.8813006464260545, 0.9180921629689065]
+    median_difference_s = -0.34032182749999995
+    median_ratio = 0.9181995520822634
+
+    [[cases.synchronized_merge.inline]]
+    frame = 1
+    merge_wave_ns = [59870, 56740, 56530, 56360, 57460, 37680, 57790, 55950, 57780, 54901, 38010, 42430, 56441, 60791, 44250, 56780, 42120, 59590, 57531, 58440, 43670, 41311, 40780, 54460, 56370, 54360, 53711, 60150, 54630, 56411, 57370, 39620, 51430, 40250, 24690, 13410, 1800]
+    peak_active_slots = 64
+    seconds = 0.0018118670000000002
+    slot_capacity = 182
+    [[cases.synchronized_merge.inline]]
+    frame = 2
+    merge_wave_ns = [40400, 57860, 57391, 57760, 59950, 41830, 42290, 59990, 42090, 58490, 40130, 41761, 39940, 41280, 60210, 39820, 55201, 41260, 42441, 46701, 58610, 54810, 59760, 53730, 39490, 41310, 56860, 57480, 53181, 54400, 39390, 44561, 36000, 51080, 27200, 13970, 1080]
+    peak_active_slots = 64
+    seconds = 0.0017097070000000002
+    slot_capacity = 182
+    [[cases.synchronized_merge.inline]]
+    frame = 3
+    merge_wave_ns = [41050, 59400, 57140, 59350, 57010, 41140, 59580, 57150, 39391, 40510, 54961, 41460, 57201, 41090, 62780, 55690, 58800, 56270, 60030, 61020, 38370, 40220, 42680, 55500, 58340, 55300, 56100, 57311, 53741, 42140, 54970, 54410, 39020, 42610, 26600, 12530, 1590]
+    peak_active_slots = 64
+    seconds = 0.001792455
+    slot_capacity = 182
+    [[cases.synchronized_merge.inline]]
+    frame = 1
+    merge_wave_ns = [57930, 56310, 57320, 58440, 39940, 38170, 41980, 55160, 41131, 57540, 55931, 59161, 55061, 55860, 42570, 40660, 57461, 40950, 56121, 60690, 39480, 37790, 58010, 57711, 61710, 59581, 59280, 41361, 40401, 56361, 56010, 39440, 36691, 28460, 27040, 13130, 1540]
+    peak_active_slots = 64
+    seconds = 0.001742382
+    slot_capacity = 182
+    [[cases.synchronized_merge.inline]]
+    frame = 2
+    merge_wave_ns = [57280, 44420, 58190, 40661, 39380, 38611, 59021, 60860, 39560, 59210, 38371, 41320, 40740, 58860, 42351, 40860, 37951, 38950, 80451, 58621, 62310, 57070, 36750, 39790, 59061, 60360, 55910, 59921, 40290, 59471, 41570, 59791, 57680, 40950, 19770, 11180, 1630]
+    peak_active_slots = 64
+    seconds = 0.0017391720000000002
+    slot_capacity = 182
+    [[cases.synchronized_merge.inline]]
+    frame = 3
+    merge_wave_ns = [55770, 57820, 56370, 42250, 57280, 39361, 57620, 54910, 40041, 38480, 38450, 41730, 39820, 62811, 38620, 35830, 39360, 55830, 58471, 41250, 40270, 40690, 58580, 55371, 66610, 38940, 57700, 42390, 58300, 55381, 56630, 54420, 50191, 42620, 26191, 13700, 1040]
+    peak_active_slots = 64
+    seconds = 0.001711098
+    slot_capacity = 182
+    [[cases.synchronized_merge.inline]]
+    frame = 1
+    merge_wave_ns = [47111, 41480, 55910, 57390, 40241, 36830, 57480, 60400, 44710, 42090, 38670, 40101, 57320, 42290, 36680, 59500, 38360, 41090, 58410, 57420, 39310, 55890, 41430, 55161, 61210, 40360, 42111, 61510, 56181, 55560, 41530, 40100, 52561, 43040, 17630, 12890, 2230]
+    peak_active_slots = 64
+    seconds = 0.0016721870000000001
+    slot_capacity = 182
+    [[cases.synchronized_merge.inline]]
+    frame = 2
+    merge_wave_ns = [40800, 40390, 39610, 57960, 58540, 41140, 41580, 38160, 56300, 38460, 51480, 43500, 58681, 59830, 60320, 60600, 60841, 44430, 58460, 41580, 42550, 38240, 57310, 35420, 40560, 37320, 63751, 56351, 55461, 62160, 57150, 56041, 52510, 29070, 25790, 9130, 1480]
+    peak_active_slots = 64
+    seconds = 0.001712956
+    slot_capacity = 182
+    [[cases.synchronized_merge.inline]]
+    frame = 3
+    merge_wave_ns = [58591, 41981, 39220, 39081, 53660, 38610, 57350, 57800, 56050, 38010, 63250, 59970, 40660, 45531, 59981, 41480, 57391, 59190, 59120, 42790, 54951, 38460, 39871, 54420, 54390, 37170, 51460, 56960, 54880, 62730, 59740, 40881, 51500, 42981, 25951, 12850, 2520]
+    peak_active_slots = 64
+    seconds = 0.0017514310000000001
+    slot_capacity = 182
+    [[cases.synchronized_merge.inline]]
+    frame = 1
+    merge_wave_ns = [57380, 61830, 55840, 60831, 41091, 55681, 40851, 56490, 59391, 41370, 40690, 43620, 60260, 40210, 57480, 60721, 39550, 38590, 59370, 40561, 59620, 57470, 56310, 55060, 42630, 42110, 55210, 56510, 39430, 56890, 59390, 57090, 35260, 44510, 28300, 8760, 1730]
+    peak_active_slots = 64
+    seconds = 0.0017680870000000002
+    slot_capacity = 182
+
+    [cases.synchronized_merge.paired]
+    difference_range_s = [-0.31987755100000004, -0.258942171]
+    inline_minus_workers_s = [-0.264392144, -0.300894023, -0.285668039, -0.29089618400000006, -0.282958909, -0.258942171, -0.309718759, -0.31987755100000004, -0.291441533, -0.28039019600000004]
+    inline_over_workers = [0.006806309916945617, 0.005649986535195717, 0.006235482918219712, 0.0059540409311601115, 0.006108829374231013, 0.006564651986006744, 0.005370056584753752, 0.005326512949587781, 0.005973646079719703, 0.00626629486542488]
+    median_difference_s = -0.28828211150000005
+    median_ratio = 0.006041237726975358
+
+    [[cases.synchronized_merge.workers]]
+    frame = 1
+    merge_wave_ns = [3022462, 2927752, 5795233, 2926151, 5733142, 6361105, 3169732, 11638194, 8549003, 14190865, 4914868, 5833343, 3207802, 15367889, 16991826, 3148832, 2926491, 4707709, 3032502, 4551008, 15732450, 17004516, 8545153, 7711220, 5740502, 14191895, 8441933, 8541903, 2926051, 8546763, 2955742, 6198475, 2938101, 8266962, 9551937, 6870047, 3044452]
+    peak_active_slots = 64
+    seconds = 0.266204011
+    slot_capacity = 182
+    [[cases.synchronized_merge.workers]]
+    frame = 2
+    merge_wave_ns = [11353054, 1791797, 11263093, 3120112, 9290776, 5723302, 5739043, 5730772, 3468663, 31039900, 5720782, 8534133, 3101642, 5840993, 5650242, 19801726, 9682518, 14261195, 2929371, 2926772, 7503689, 5738933, 9551437, 8536843, 5845623, 8538713, 3112492, 5726072, 8558173, 9425217, 6363234, 3038391, 5749193, 5642831, 3164062, 22133755, 17005186]
+    peak_active_slots = 64
+    seconds = 0.30260373
+    slot_capacity = 182
+    [[cases.synchronized_merge.workers]]
+    frame = 3
+    merge_wave_ns = [11353144, 10060949, 5742473, 14162645, 5732382, 3049132, 12436099, 3513873, 15039918, 3035791, 12434739, 11554355, 3085812, 9803088, 5739342, 9405876, 5840412, 8545493, 5730482, 2946512, 8079511, 5626702, 9500147, 8820314, 4737488, 2923702, 13930984, 6675956, 5743702, 5754153, 2931801, 18046870, 5732222, 5906223, 7167268, 11936996, 4733938]
+    peak_active_slots = 64
+    seconds = 0.287460494
+    slot_capacity = 182
+    [[cases.synchronized_merge.workers]]
+    frame = 1
+    merge_wave_ns = [5746222, 10522661, 3415393, 2922241, 2925401, 11460175, 10495791, 8430113, 7045517, 5920693, 6347445, 2927372, 14171765, 5739332, 3088542, 2925041, 5833903, 7344239, 7483539, 6872497, 2921932, 6529575, 14141745, 5745262, 16884485, 12394318, 16992056, 11372164, 14178265, 5623632, 8296202, 5636692, 5740012, 5674962, 5711602, 14218205, 8959575]
+    peak_active_slots = 64
+    seconds = 0.29263856600000004
+    slot_capacity = 182
+    [[cases.synchronized_merge.workers]]
+    frame = 2
+    merge_wave_ns = [7342558, 5724812, 3013362, 21665184, 4731858, 23921522, 5843072, 17110716, 8853224, 6259524, 3160022, 8783214, 14925147, 2928441, 8827374, 2927362, 8546473, 3042382, 6372765, 7166368, 11166154, 5744392, 8557003, 5733182, 5739822, 2923892, 8544723, 10263280, 6073224, 5734132, 5785692, 2847021, 3304433, 17002716, 5476771, 5824313, 2831951]
+    peak_active_slots = 64
+    seconds = 0.284698081
+    slot_capacity = 182
+    [[cases.synchronized_merge.workers]]
+    frame = 3
+    merge_wave_ns = [5714771, 8554373, 8521623, 8538563, 2925741, 4696348, 6079604, 3203513, 3037412, 11475884, 5728633, 11266103, 12636049, 8545373, 2923461, 8538043, 4220576, 8190981, 5727222, 14166225, 5741383, 7110928, 8560433, 5976774, 14173585, 17004465, 5752813, 2923351, 2921812, 6524665, 5664122, 554232, 5402201, 3038382, 5744312, 6759516, 12109797]
+    peak_active_slots = 64
+    seconds = 0.260653269
+    slot_capacity = 182
+    [[cases.synchronized_merge.workers]]
+    frame = 1
+    merge_wave_ns = [5740872, 8461963, 22586338, 9674258, 18241000, 8548653, 8467243, 12391818, 8545573, 9646757, 2932632, 2853211, 11731165, 8992615, 3036091, 16010352, 11363154, 2188778, 8545973, 5744203, 5687402, 5775583, 8541523, 8555683, 8539483, 14182715, 5737992, 8694114, 7648319, 6807766, 3060802, 8543143, 6641846, 3866905, 5873282, 7318839, 10212900]
+    peak_active_slots = 64
+    seconds = 0.311390946
+    slot_capacity = 182
+    [[cases.synchronized_merge.workers]]
+    frame = 2
+    merge_wave_ns = [8284042, 19910718, 7972631, 5752722, 5823493, 6374045, 5728032, 5732092, 6611155, 5826243, 3661435, 3067132, 2930171, 9571847, 20085808, 2922901, 16991725, 3179802, 6929567, 8346132, 5732283, 8556113, 15679671, 8919555, 8550143, 21233182, 5826812, 12304948, 8641183, 2933652, 6945717, 16345133, 3232252, 6825687, 11155303, 14747867, 8259313]
+    peak_active_slots = 64
+    seconds = 0.321590507
+    slot_capacity = 182
+    [[cases.synchronized_merge.workers]]
+    frame = 3
+    merge_wave_ns = [5796922, 2934142, 5834363, 2154668, 8544303, 5734642, 11363114, 7481549, 2926021, 5382881, 3037892, 19915378, 13651463, 10099059, 3036452, 3575903, 8544863, 5955533, 5745573, 5744422, 4236136, 3668544, 11473834, 11452014, 8975755, 8505023, 10337950, 5662992, 20848150, 14193455, 10445430, 5731792, 8549663, 5647162, 8693614, 14089585, 3222722]
+    peak_active_slots = 64
+    seconds = 0.293192964
+    slot_capacity = 182
+    [[cases.synchronized_merge.workers]]
+    frame = 1
+    merge_wave_ns = [8540163, 13667913, 2924401, 5639342, 9696497, 3036412, 8804394, 11824935, 2615290, 5731372, 9086305, 11462334, 11347444, 7194648, 12303628, 3172542, 3220223, 10347450, 3277003, 11470874, 5742353, 6524396, 5652722, 3350533, 5840903, 8539643, 5727962, 8611323, 2934131, 14163054, 5463331, 10204290, 5718963, 11703125, 5713082, 6820217, 14085085]
+    peak_active_slots = 64
+    seconds = 0.282158283
+    slot_capacity = 182
+
+    [[cases.synthetic_scatter]]
+    destination_bytes = 663552
+    inline_s = [0.0005666120000000001, 0.000604492, 0.000564392, 0.0006394230000000001, 0.000578202, 0.000618203, 0.000583252, 0.0006924230000000001, 0.000588112, 0.000618492]
+    peak_scatter_bytes = 279552
+    route_counts_per_wave = [3779, 3719, 3723, 3696, 3679, 3733, 3730, 3652, 3649, 3658, 3681, 3629, 3598, 3676, 3619, 3653, 3609, 3591, 3546, 3572, 3651, 3633, 3602, 3645, 3681, 3663, 3735, 3702, 3625, 3615, 3692, 3736, 3314, 2774, 1624, 991, 57]
+    source_bytes_per_wave = [252984, 249336, 239976, 246192, 252480, 251280, 252168, 244200, 248112, 252864, 254520, 260256, 252216, 248832, 253248, 256968, 253824, 256080, 245376, 250368, 258336, 256440, 257952, 248448, 250944, 253824, 251784, 252696, 244536, 239856, 247032, 249120, 221928, 182856, 104472, 63792, 3840]
+    width = 3
+    workers_s = [0.28749725200000004, 0.28393292000000003, 0.250919441, 0.279788423, 0.236668866, 0.29456452, 0.279408632, 0.27892283900000003, 0.278587939, 0.251230302]
+
+        [cases.synthetic_scatter.paired]
+        difference_range_s = [-0.293946317, -0.236090664]
+        inline_minus_workers_s = [-0.28693064, -0.283328428, -0.250355049, -0.279149, -0.236090664, -0.293946317, -0.27882538, -0.27823041600000004, -0.27799982700000003, -0.25061181]
+        inline_over_workers = [0.0019708431856593884, 0.002128995820562124, 0.0022492956215377506, 0.002285380478376691, 0.0024430843387739896, 0.0020987015000991974, 0.002087451614594355, 0.0024824894314230037, 0.002111046164134191, 0.0024618527107450596]
+        median_difference_s = -0.278527898
+        median_ratio = 0.0021891457210499376
+    [[cases.synthetic_scatter]]
+    destination_bytes = 3538944
+    inline_s = [0.0008456830000000001, 0.0009132540000000001, 0.0008494430000000001, 0.000865334, 0.000827343, 0.000861264, 0.0008230630000000001, 0.0008656540000000001, 0.0008391230000000001, 0.0008829430000000001]
+    peak_scatter_bytes = 1490944
+    route_counts_per_wave = [3779, 3719, 3723, 3696, 3679, 3733, 3730, 3652, 3649, 3658, 3681, 3629, 3598, 3676, 3619, 3653, 3609, 3591, 3546, 3572, 3651, 3633, 3602, 3645, 3681, 3663, 3735, 3702, 3625, 3615, 3692, 3736, 3314, 2774, 1624, 991, 57]
+    source_bytes_per_wave = [1349248, 1329792, 1279872, 1313024, 1346560, 1340160, 1344896, 1302400, 1323264, 1348608, 1357440, 1388032, 1345152, 1327104, 1350656, 1370496, 1353728, 1365760, 1308672, 1335296, 1377792, 1367680, 1375744, 1325056, 1338368, 1353728, 1342848, 1347712, 1304192, 1279232, 1317504, 1328640, 1183616, 975232, 557184, 340224, 20480]
+    width = 16
+    workers_s = [0.288093415, 0.278514938, 0.25854904100000003, 0.289053029, 0.24797039, 0.28032329500000003, 0.274245251, 0.24301425100000001, 0.28217115200000004, 0.254753927]
+
+        [cases.synthetic_scatter.paired]
+        difference_range_s = [-0.288187695, -0.24214859700000002]
+        inline_minus_workers_s = [-0.28724773200000003, -0.277601684, -0.25769959800000003, -0.288187695, -0.247143047, -0.27946203100000006, -0.273422188, -0.24214859700000002, -0.28133202900000004, -0.25387098399999997]
+        inline_over_workers = [0.002935447170842138, 0.0032790126323493647, 0.003285423131776381, 0.0029936859786375046, 0.003336458840912417, 0.0030723953926126615, 0.0030011932640540053, 0.003562153233556661, 0.0029738086053531084, 0.0034658661022328426]
+        median_difference_s = -0.275511936
+        median_ratio = 0.0031757040124810133
+    [[cases.synthetic_scatter]]
+    destination_bytes = 14155776
+    inline_s = [0.00260787, 0.0028421310000000003, 0.0026528600000000004, 0.00281399, 0.002772961, 0.0028354120000000003, 0.0026360700000000003, 0.00276283, 0.0026984, 0.002814701]
+    peak_scatter_bytes = 5963776
+    route_counts_per_wave = [3779, 3719, 3723, 3696, 3679, 3733, 3730, 3652, 3649, 3658, 3681, 3629, 3598, 3676, 3619, 3653, 3609, 3591, 3546, 3572, 3651, 3633, 3602, 3645, 3681, 3663, 3735, 3702, 3625, 3615, 3692, 3736, 3314, 2774, 1624, 991, 57]
+    source_bytes_per_wave = [5396992, 5319168, 5119488, 5252096, 5386240, 5360640, 5379584, 5209600, 5293056, 5394432, 5429760, 5552128, 5380608, 5308416, 5402624, 5481984, 5414912, 5463040, 5234688, 5341184, 5511168, 5470720, 5502976, 5300224, 5353472, 5414912, 5371392, 5390848, 5216768, 5116928, 5270016, 5314560, 4734464, 3900928, 2228736, 1360896, 81920]
+    width = 64
+    workers_s = [0.22355259500000002, 0.225361782, 0.278644989, 0.25541889900000003, 0.22895894600000002, 0.31431182700000004, 0.303700825, 0.298973327, 0.30619485500000004, 0.26879056]
+
+        [cases.synthetic_scatter.paired]
+        difference_range_s = [-0.31147641500000006, -0.220944725]
+        inline_minus_workers_s = [-0.220944725, -0.222519651, -0.27599212900000003, -0.25260490900000004, -0.22618598500000003, -0.31147641500000006, -0.301064755, -0.296210497, -0.30349645500000005, -0.26597585900000004]
+        inline_over_workers = [0.011665576952931366, 0.012611415186626455, 0.009520573147647742, 0.011017156565223467, 0.012111171231544714, 0.00902101593523555, 0.008679824956023745, 0.009241058484123568, 0.008812688900340928, 0.010471725643936305]
+        median_difference_s = -0.27098399400000006
+        median_ratio = 0.009996149395792023
+
+    [[cases.workers]]
+    bytes = 19746936
+    frame = 1
+    gc_s = 0.0
+    seconds = 4.096097524
+    [[cases.workers]]
+    bytes = 19746936
+    frame = 2
+    gc_s = 0.0
+    seconds = 4.119965517
+    [[cases.workers]]
+    bytes = 19746936
+    frame = 3
+    gc_s = 0.0
+    seconds = 4.102076337
+    [[cases.workers]]
+    bytes = 19746936
+    frame = 1
+    gc_s = 0.0
+    seconds = 4.179601008
+    [[cases.workers]]
+    bytes = 19746936
+    frame = 2
+    gc_s = 0.0
+    seconds = 4.115326018
+    [[cases.workers]]
+    bytes = 19746936
+    frame = 3
+    gc_s = 0.0
+    seconds = 4.165464634
+    [[cases.workers]]
+    bytes = 19746936
+    frame = 1
+    gc_s = 0.0049943
+    seconds = 4.145750887
+    [[cases.workers]]
+    bytes = 19746936
+    frame = 2
+    gc_s = 0.0
+    seconds = 4.094450308
+    [[cases.workers]]
+    bytes = 19746936
+    frame = 3
+    gc_s = 0.0
+    seconds = 4.095024761
+    [[cases.workers]]
+    bytes = 19746936
+    frame = 1
+    gc_s = 0.005424021
+    seconds = 4.17499224
+
+[governors]
+0 = "powersave"
+1 = "powersave"
+10 = "powersave"
+11 = "powersave"
+2 = "powersave"
+3 = "powersave"
+8 = "powersave"
+9 = "powersave"
+
+[source_sha256]
+"ext/PotentialFrameWorkACEfitExt.jl" = "17763e04a45766a2f0cb4c4dfc651b76e88325c36cab81ffa6b7987dd0182ad1"
+"ext/PotentialFrameWorkAMDGPUExt.jl" = "17a604e74c714b1c79496b823348729416f8497c94c9c4cd60591087e6543176"
+"ext/PotentialFrameWorkChainRulesCoreExt.jl" = "e702a85773a60998bd79833a73d24cd4c8606463b189e909b016f14fc6fb50aa"
+"ext/PotentialFrameWorkForwardDiffExt.jl" = "7c3e5148700b9d7dab7be76bb5c85ff21a2f5750932f0e0fe6ad9d5c20608b65"
+"ext/PotentialFrameWorkLuxCoreExt.jl" = "00f678684f76b9d79d26cedf9b1b58d3d7ed7cac61d5b7d94a923e7d67f58588"
+"ext/PotentialFrameWorkNeighbourListsExt.jl" = "80480cb9b26a6c90c3412d5c1aa380e27d6ac4ddfb56d8456bc7364dba4c37c0"
+"ext/PotentialFrameWorkSpheriCartExt.jl" = "7f70af38b8773b33a643d4116830f51c61a580d8c91b8c14758d5de83c3a2d58"
+"ext/PotentialFrameWorkUnicodePlotsExt.jl" = "18b44d753fdc02c23a749a3cfb8219770a1f436845ff6d9460c25a72880d16a5"
+"ext/ace_feature_products.jl" = "08508a18b305cdbb31b7d5ab4234ca52526523049888dadd1b0632097badd817"
+"src/PotentialFrameWork.jl" = "6640180f9de4494321f33305869aa0edde18f8efd0198a89ee608f3993cc8b28"
+"src/submodules/ACE/ACE.jl" = "944f8be4276bb9475358686302643e1dc23479b7f03e48228d2d6a942c13ec2e"
+"src/submodules/ACE/adaptation.jl" = "437f2a8394088723e7fe32d09e527521c52d27b63a05b02701e7e26b688f7157"
+"src/submodules/ACE/angular_blocks.jl" = "c1b78378299960d712f06ee1407397593780975c626ec32263c1848512f60f6a"
+"src/submodules/ACE/calculators.jl" = "74dd7231b955bdc894f24aa217aa7297d4143eaafcd67afa76ad7e43d87febf3"
+"src/submodules/ACE/chunks.jl" = "eeee12dac25ec0c0ae47689f4eb4fc71efc579aeae87210b3781e6d3227b160d"
+"src/submodules/ACE/cpu.jl" = "705959772afc6de2c8044307718918280a2a7da9f286d805502797c6a316fdfc"
+"src/submodules/ACE/environments.jl" = "ee27e3dbe3161e02bcc15ab62f01b5d5575dffb3c50e5703878b4cdaf4d23b6d"
+"src/submodules/ACE/feature_coupling.jl" = "3e4e9cba5683f6624341ff3ea7b3269ad27aca82d42778f8c4c4fdfa61a0146c"
+"src/submodules/ACE/feature_energy.jl" = "b999c01c8c60383ac6c1369ae650671e67bcaca82a9bc25265e549e07f609f05"
+"src/submodules/ACE/features.jl" = "22ce573ce92d82f06333d65ad7caa7d5511cc82c78b0d47f49cc8139b8d87ce3"
+"src/submodules/ACE/fitting.jl" = "0ff53a102561733228f7f739465405263e2ee0f50f9b2e4ad07cb969fbe1e80a"
+"src/submodules/ACE/gpu.jl" = "23beacb93e5439e5e69871f5cc9e4b772caab5710e8f317f35a65a0ef6851163"
+"src/submodules/ACE/interface.jl" = "56deb06b51e6d58b4674b00c76358f386e2863a1669d66f939f8cd7b8873d919"
+"src/submodules/ACE/interface_persistence.jl" = "7a5c0cbf0715c4b5806d6d8ae697dadf4778f004d23cc521c8f03b2d3fa5b500"
+"src/submodules/ACE/legacy_radial.jl" = "284159fe76b610795fff199f17799e69d8315d1146c85c090e2c88780b7530fa"
+"src/submodules/ACE/persistence.jl" = "d62477a11daf4e587bb478c0223774b885984c1baf78368bc17b054e4927b753"
+"src/submodules/ACE/precision.jl" = "3a6c238a2175199e2880b4adda0b0b28c5bfe83441aebd6c00a16eead0bfac86"
+"src/submodules/ACE/projection.jl" = "85b6030cd4a0d31d333948b766b2b66c7d70a2e52d8dd545f1a93ab4d78a426a"
+"src/submodules/ACE/radials.jl" = "81e7b74f2dc6462a61a3676f9253c9deb47f07ac5d16a1c70c99a35187c11361"
+"src/submodules/ACE/resolved.jl" = "c31ad3261e4050870c65fa54bf7c8affce56fff2f8af2247e1fe9eef7a96c110"
+"src/submodules/ACE/serial.jl" = "fd4e7bd4bc2e7ac4926eafde25b4e573e1e93b956bb5bab10e4fdbf23a6b79be"
+"src/submodules/ACE/site_pullbacks.jl" = "0f632dc7fa6f2c4eeb4c1baf5b65e7d57d0f777ced01295ceafe82e22dcfec69"
+"src/submodules/NeighbourInterface/NeighbourInterface.jl" = "0809c70c05b0ad2ccf5e1d3a2e15d51037235a9f313611dd93ff485f78054b15"
+"src/submodules/NeighbourList/NeighbourList.jl" = "941ee6d02a1c7d7954f6b3dd054099d12418d3be2b43b51f2c5c8aa41b42b573"
+"src/submodules/NeighbourList/benchmarks.jl" = "ac66ae155cc09620be8a764cf953807b860604c19bc0c636db8e4d3df633244b"
+"src/submodules/NeighbourList/chunk_threads.jl" = "2addf7ef4e344e42d2209744148223470f6a2b6715a931ec7ca8338cdb60dc3f"
+"src/submodules/NeighbourList/chunks.jl" = "13bf459cba785b2a9067451667a62d618ea61277e4fe07cac1569b624a967f89"
+"src/submodules/NeighbourList/environments.jl" = "a7a4e219cd32366aee5aa6e50590460a7fffc62b682f99ae5ac950ea3118cad2"
+"src/submodules/NeighbourList/execution.jl" = "83788ccdcacce75c60affb0b72141bcd33634a3aaef6845f204075a0848e87f2"
+"src/submodules/NeighbourList/geometry.jl" = "da50fcad0bb9f7aede71bde4e6cc6857642c9187a7866a8314adb3692506f75f"
+"src/submodules/NeighbourList/gpu.jl" = "7d04940f070b2ee89a823b5a2e46e3ab507ffbb19870d9968d137c91af924ac6"
+"src/submodules/NeighbourList/interface.jl" = "56cb791adca2af5a299ba6f9a8e1673bab64b1f7dc2244451908264d8b5c6513"
+"src/submodules/NeighbourList/pullbacks.jl" = "1fa914c4973b21b55af85ad405ff2f01a80f4c0c8ad4a73354609ff65d0f6bad"
+"src/submodules/NeighbourList/storage.jl" = "58b7838fd5146962a5a6002fc851bd21ac99a2dfe90737c2ed9938063efbcc3a"
+"src/submodules/PairPotentials/PairPotentials.jl" = "aad6c185c13b6aba4ec4c5af91a4ecf3d74bbd4846d22e065e396c53c9dd90e7"
+"src/submodules/PairPotentials/calculators.jl" = "9f2f0406af1b68ed327505ceb3ce5568b9a3c59351f5f25f3e5ea0d73d12bf46"
+"src/submodules/PairPotentials/evaluation.jl" = "ec2713fcc7d7be724aa47584088bd5305186f0a9a9759f225a5bf2c3719545ca"
+"src/submodules/PairPotentials/gpu.jl" = "a2cef7a13ff616c1c17971af8e0889130426d1d394f787c3b723e6a1d0e02ea6"
+"src/submodules/PairPotentials/lennard_jones.jl" = "98e68d864ae61b1af523d11f9dd328050439d10a7cb8a705cbc905d2264ba916"
+"src/submodules/PairPotentials/models.jl" = "e6f04b79b0299c7c336793b1ebfacb3abf0f4736d89eaa485b85a8733e3e7ed9"
+"src/submodules/PairPotentials/numerical.jl" = "b7882e7a8e689e035f2ada6c7d7d56cc76ce849dfa92aaa6f2db7a34016f10e7"
+"src/submodules/PairPotentials/parameters.jl" = "8724fa7617928ca70b8453376636944be1ce970ac349ba9ab78a33941e423174"
+
+[versions]
+AcceleratedKernels = "0.5.13"
+AtomsBase = "0.5.3"
+AtomsCalculators = "0.2.3"
+KernelAbstractions = "0.9.48"
+SIMD = "3.8.2"
+SpheriCart = "0.2.4"
+StaticArrays = "1.9.25"
+Unitful = "1.29.0"

@@ -9,7 +9,7 @@ const NL = PotentialFrameWork.NeighbourList
 const ROOT = normpath(joinpath(@__DIR__, "../.."))
 const MODE, OUTPUT = length(ARGS) >= 2 ? ARGS[1:2] : ("", "")
 const SAMPLES = length(ARGS) >= 3 ? parse(Int, ARGS[3]) : (MODE in ("merge","rebuild") ? 10 : 7)
-const GRID = length(ARGS) >= 4 ? parse(Int, ARGS[4]) : 12
+const GRID = length(ARGS) >= 4 ? parse(Int, first(split(ARGS[4],","))) : 12
 const NTHREADS = Threads.nthreads(:default)
 const EFV = (AC.Energy(), AC.Forces(), AC.Virial())
 

@@ -1,0 +1,5 @@
+[ Info: KA CPU kernel validation only
+[ Info: KA CPU arithmetic validation, not AMD hardware validation
+Validation process: Julia 1.13.4, threads=4
+Test Summary:      |  Pass  Total     Time
+PotentialFrameWork | 59227  59227  7m14.1s

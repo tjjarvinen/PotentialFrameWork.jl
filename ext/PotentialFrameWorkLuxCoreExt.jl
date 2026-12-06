@@ -48,12 +48,16 @@ end
 
 function (l::ChunkLayer)(input,ps,st)
     A=PotentialFrameWork.ACE
+    options=(centers=get(input,:centers,nothing),batch_size=get(input,:batch_size,1),
+             scatter_capacity=get(input,:scatter_capacity,4096),executor=get(input,:executor,:chunks),
+             workers=get(input,:workers,Threads.nthreads(:default)),groups=get(input,:groups,1),
+             input_derivatives=get(input,:input_derivatives,PotentialFrameWork.NeighbourInterface.SiteInputs()))
     y=if l.model isa A.ACEFeatureLayer
-        A.ace_features_chunks(input.positions,l.model,ps,input.neighbors;centers=get(input,:centers,nothing),batch_size=get(input,:batch_size,1),scatter_capacity=get(input,:scatter_capacity,4096))
+        A.ace_features_chunks(input.positions,l.model,ps,input.neighbors;options...)
     elseif l.model isa A.ACEFeatureEnergy
-        A.feature_energy_evaluate(input.positions,l.model,ps,input.neighbors;centers=get(input,:centers,nothing),batch_size=get(input,:batch_size,1),scatter_capacity=get(input,:scatter_capacity,4096))
+        A.feature_energy_evaluate(input.positions,l.model,ps,input.neighbors;options...)
     else
-        A.ace_evaluate_chunks(input.positions,l.model,ps,input.neighbors;centers=get(input,:centers,nothing),batch_size=get(input,:batch_size,1),scatter_capacity=get(input,:scatter_capacity,4096))
+        A.ace_evaluate_chunks(input.positions,l.model,ps,input.neighbors;options...)
     end
     y,st
 end

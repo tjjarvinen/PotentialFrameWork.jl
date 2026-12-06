@@ -178,7 +178,7 @@ end
 function chunk_calculator_result(sys,c,state::ACEEvaluationState,parameters;
                                  energy_only=false,simd=true,fused=false,product_algorithm=state.prepared.product_algorithm,
                                  centers=nothing,properties=(AC.Energy(),AC.Forces(),AC.Virial()),parallel=false,
-                                 workers=1,groups=1,reuse_topology=false,timings=nothing,_inline_merge=false,kwargs...)
+                                 workers=1,groups=1,reuse_topology=false,timings=nothing,_inline_merge=true,kwargs...)
     state.prepared.model===c.model || throw(ArgumentError("evaluation state belongs to a different model"))
     acquire_ace_state!(state)
     state.active=true

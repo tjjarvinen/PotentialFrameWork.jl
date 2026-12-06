@@ -1,5 +1,43 @@
 # Implementation status
 
+## Threaded CPU ACE pullbacks and scalar inference closeout (2026-12-06)
+
+Numerical ACE chunk forward and pullback entry points accept
+`executor=:threaded` with optional worker and logical-group controls.
+The serial default remains available. The feature readout rule borrows
+original-order cotangent slices. A worker slot owns its local angular and
+reverse scratch and parameter accumulator. The rule saves an independent
+read-only graph and mathematical inputs, then recomputes local sites on demand.
+
+Threaded scalar ACE now defaults to inline force merging. Ten paired
+public E/F/V observations per model, size and placement show a 6–13%
+benefit at 16 cores. The one-CCD eight-core placement stayed within
+1.1% of the worker policy and split-CCD placement improved by 4–14%.
+The route and scatter replay data are in the closeout report.
+
+The final full suites passed 59,227 assertions each on Julia 1.13.4
+and 1.10.14 with four compute threads. The focused Julia 1.13.4 suite
+passed 1,697. The threaded feature-energy
+stress run passed 197 assertions, including fixed-layout repeats after
+isolating worker accumulator bindings.
+
+The final CPU baseline covers 1, 2, 4, 8 and 16 physical cores at
+3,456 and 27,648 atoms. At the larger size, eight workers gave
+2.28× feature-VJP and 2.87× force/virial-VJP speedup over one worker.
+The 16-core placement was slower than eight in both cases. The report
+separates retained inputs, per-slot scratch, parameter buffers and
+cumulative allocation bytes, and includes the live ACEpotentials and
+ETACE comparison.
+
+The RX 6800 XT passed the standalone AMDGPU scalar ACE and radial pair
+tests and the independent public Ti and Ti–Al–V checks in Float64 and
+Float32. Prepared and owning public benchmarks completed for TiAl, Ti,
+and Ti–Al–V in both precisions and both target sizes. The 27,648-atom
+alloy required separate tested batch settings of 4,096 for Float64 and
+3,456 for Float32 after failed runs with other settings.
+The [closeout report](CPU-ACE-CLOSEOUT.md) records validated scope,
+CPU and GPU measurement boundaries, raw results, and reproduction commands.
+
 ## CPU ACE force-merge benchmark and fresh rebuild reuse (2026-11-23)
 
 Starting revision `3ddd74c8fb90177d31414915ddff285e81c228ae`, with the supplied

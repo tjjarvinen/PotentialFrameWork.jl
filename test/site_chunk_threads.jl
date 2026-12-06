@@ -362,7 +362,12 @@ end
         colored=AC.calculate(props,moved,c,ps,state;executor=:colored,parallel=true)
         @test colored.state===state
         @test_throws ArgumentError AC.calculate(props,moved,c,ps,state;executor=:threaded,reuse_topology=true)
-        threaded=AC.calculate(props,moved,c,ps,state;executor=:threaded,workers=2,_inline_merge=true)
+        threaded=AC.calculate(props,moved,c,ps,state;executor=:threaded,workers=2)
+        dispatched=AC.calculate(props,moved,c,ps,state;executor=:threaded,workers=2,
+                                reuse_topology=true,_inline_merge=false)
+        for name in (:energy,:forces,:virial)
+            @test threaded[name]==dispatched[name]
+        end
         for name in (:energy,:forces,:virial), result in (serial,threaded,colored)
             @test chunk_numeric(result[name])≈chunk_numeric(reference[name]) atol=2e-11 rtol=2e-11
         end

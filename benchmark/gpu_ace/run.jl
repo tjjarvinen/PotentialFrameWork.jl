@@ -7,7 +7,8 @@ const U=A.Unitful
 const AC=A.AC
 function options(args)
     d=Dict("preset"=>"quick","backend"=>"cpu","models"=>"tial,ti,tialv","precision"=>"Float64","strategy"=>"staged",
-           "samples"=>"5","seconds"=>"0.3","output"=>"gpu-ace-report.toml","data"=>"","sizes"=>"","parallel"=>"true","spacing"=>"3.4")
+           "samples"=>"5","seconds"=>"0.3","output"=>"gpu-ace-report.toml","data"=>"","sizes"=>"","parallel"=>"true","spacing"=>"3.4",
+           "batch-size"=>"0","trajectory"=>"true")
     iseven(length(args)) || error("Use --option value pairs")
     for k=1:2:length(args)
         key=replace(args[k],r"^--"=>""); haskey(d,key) || error("unknown option $(args[k])"); d[key]=args[k+1]
@@ -46,7 +47,24 @@ function accuracy(y,ref)
          "force_max_atom_vector_eV_per_A"=>maximum(sqrt.(vec(sum(abs2,fd;dims=1)));init=0.),
          "virial_rms_component_eV"=>sqrt(sum(abs2,wd)/9))
 end
-function trajectory(sys,model,ps,storage,T,strategy,n,samples,seconds)
+function verify_accuracy!(errors,actual,rounded,n)
+    if isnothing(rounded)
+        errors["energy_per_atom_eV"]<=1e-9 || error("Float64 energy check failed")
+        errors["force_max_component_eV_per_A"]<=1e-7 || error("Float64 force check failed")
+        errors["virial_max_component_eV"]<=1e-6 || error("Float64 virial check failed")
+    else
+        energy=actual.energy isa Number ? actual.energy : only(actual.energy)
+        abs(energy-rounded.energy)<=16eps(Float32)*max(abs(rounded.energy),n) || error("Float32 energy implementation check failed")
+        isapprox(actual.forces,rounded.forces;atol=2e-3,rtol=1e-3) || error("Float32 force implementation check failed")
+        isapprox(actual.virial,rounded.virial;atol=2e-2,rtol=1e-3) || error("Float32 virial implementation check failed")
+        errors["implementation_energy_abs_eV"]=abs(energy-rounded.energy)
+        errors["implementation_force_max_component_eV_per_A"]=maximum(abs,actual.forces-rounded.forces;init=0.)
+        errors["implementation_virial_max_component_eV"]=maximum(abs,actual.virial-rounded.virial;init=0.)
+    end
+    nothing
+end
+
+function trajectory(sys,model,ps,storage,T,strategy,n,samples,seconds,batch_size)
     inp=A.ace_inputs(sys,model)
     # Replay exactly the same deterministic sequence; no continuously drifting input.
     shifts=(0.,.025,.075,.16,.4)
@@ -68,7 +86,7 @@ function trajectory(sys,model,ps,storage,T,strategy,n,samples,seconds)
     else
         bundle=A.adapt_model(model,ps;array_type=storage,precision=T)
         skin=min(.6,.5*(minimum(inp.cell[a,a] for a=1:3)/2-A.NI.search_cutoff(model)))
-        ex=A.GPUExecutor(sys,bundle.model,bundle.parameters;strategy,config=NL.GPUConfig(;skin))
+        ex=A.GPUExecutor(sys,bundle.model,bundle.parameters;strategy,batch_size,config=NL.GPUConfig(;skin))
         device_frames=map(storage,Xs)
         replay=()->begin
             for X in device_frames
@@ -100,6 +118,22 @@ function main()
     samples=parse(Int,opts["samples"]); seconds=parse(Float64,opts["seconds"])
     sizes=isempty(opts["sizes"]) ? (opts["preset"]=="quick" ? [4,18] : [4,8,18,24]) : parse.(Int,split(opts["sizes"],','))
     records=Dict[]; omitted=String[]
+    source_files=source_provenance(normpath(joinpath(@__DIR__,"../..")))
+    revision=readchomp(`git rev-parse HEAD`)
+    dirty=!isempty(read(`git status --porcelain`,String))
+    requested_batch=parse(Int,opts["batch-size"])
+    requested_batch>=0 || throw(ArgumentError("batch-size must be nonnegative"))
+    opts["trajectory"] in ("true","false") || throw(ArgumentError("trajectory must be true or false"))
+    function save_report(complete)
+        report=Dict("schema"=>"PotentialFrameWork.GPUACEBenchmark","version"=>1,"options"=>opts,"julia"=>string(VERSION),
+            "cpu"=>Sys.cpu_info()[1].model,"cpu_target"=>Sys.CPU_NAME,"gpu"=>storage===Array ? "omitted: CPU backend selected" : string(AMDGPU.device()),"hip_runtime"=>storage===Array ? "unavailable" : string(AMDGPU.HIP.runtime_version()),"os"=>string(Sys.KERNEL),"threads"=>Threads.nthreads(),"blas_threads"=>BLAS.get_num_threads(),
+            "commit"=>revision,"dirty"=>dirty,"complete"=>complete,"cases"=>records,"omitted"=>omitted,
+            "versions"=>Dict(id.name=>string(pkgversion(mod)) for (id,mod) in Base.loaded_modules if id.name in ("AMDGPU","KernelAbstractions","AcceleratedKernels","SIMD","SpheriCart","BenchmarkTools")),
+            "source_files_sha256"=>source_files,"kernel_release"=>Sys.isunix() ? readchomp(`uname -r`) : "unavailable",
+            "elapsed_seconds"=>time()-start,"boundary"=>"Prepared numeric EFV; synchronized; resident model/input; fresh cells at skin=0; owning=false GPU outputs borrow executor; CPU precision casting excluded",
+            "limitations"=>["Public legacy export verification required separately", "Oracle timing is in separate serialized fixtures; thread/SIMD sweeps use audit.jl and separate processes", "Device allocations not measured; host allocations are separate from buffer payloads"])
+        open(opts["output"],"w") do io; TOML.print(io,report;sorted=true); end
+    end
     for name in split(opts["models"],',')
         path=name=="tial" ? joinpath(@__DIR__,"../../data/ace_ref/resolved_model_v1.toml") : joinpath(opts["data"],name*"-resolved.toml")
         if !isfile(path); push!(omitted,"$name: no independently verified resolved export at $path"); continue; end
@@ -112,6 +146,7 @@ function main()
         for g in (opts["preset"]=="quick" && name!="tial" ? sizes[1:1] : sizes)
             g>=4 || error("periodic single-image workloads need replication >=4")
             sys=structure(g,model.atomic_numbers;spacing=parse(Float64,opts["spacing"])); n=length(sys)
+            batch_size=requested_batch==0 ? n : min(n,requested_batch)
             # Common Float64 reference uses existing CPU mathematical executor.
             ref=A.precision_evaluate(sys,(;model,parameters=ps),(AC.Energy(),AC.Forces(),AC.Virial()))
             source_geometry=A.precision_geometry(sys,Float64)
@@ -124,7 +159,7 @@ function main()
                 prepared(); actual=A.prepared_result(ex)
                 memory=Dict{String,Any}("site_scratch_bytes"=>Base.summarysize(ex.scratch),"outputs_bytes"=>sizeof(ex.force)+sizeof(ex.virials))
             else
-                ex=A.GPUExecutor(sys,bundle.model,bundle.parameters;strategy=Symbol(opts["strategy"]))
+                ex=A.GPUExecutor(sys,bundle.model,bundle.parameters;strategy=Symbol(opts["strategy"]),batch_size)
                 prepared=()->A.execute_gpu!(ex;owning=false)
                 sync=()->NL.KA.synchronize(ex.workspace.backend)
                 actual=A.gpu_result(prepared())
@@ -158,45 +193,41 @@ function main()
                     end
                 end
             end
-            # Implementation precision checks, separate from application sensitivity.
-            if T===Float64
-                errors["energy_per_atom_eV"]<=1e-9 || error("Float64 energy check failed")
-                errors["force_max_component_eV_per_A"]<=1e-7 || error("Float64 force check failed")
-                errors["virial_max_component_eV"]<=1e-6 || error("Float64 virial check failed")
-            end
-            if T===Float32
-                rounded=A.precision_evaluate(sys,A.adapt_model(model,ps;precision=Float32),(AC.Energy(),AC.Forces(),AC.Virial()))
-                actual_energy=actual.energy isa Number ? actual.energy : only(actual.energy)
-                abs(actual_energy-rounded.energy)<=16eps(Float32)*max(abs(rounded.energy),n) || error("Float32 energy implementation check failed")
-                errors["implementation_energy_abs_eV"]=abs(actual_energy-rounded.energy)
-                errors["implementation_virial_max_component_eV"]=maximum(abs,actual.virial-rounded.virial;init=0.)
-                isapprox(actual.forces,rounded.forces;atol=2e-3,rtol=1e-3) || error("Float32 implementation check failed")
-                isapprox(actual.virial,rounded.virial;atol=2e-2,rtol=1e-3) || error("Float32 virial implementation check failed")
-                errors["implementation_force_max_component_eV_per_A"]=maximum(abs,actual.forces-rounded.forces;init=0.)
-            end
+            # Compare both timing boundaries to the same rounded model/input,
+            # separately from application sensitivity to Float32 conversion.
+            rounded=T===Float32 ? A.precision_evaluate(sys,A.adapt_model(model,ps;precision=Float32),
+                                                       (AC.Energy(),AC.Forces(),AC.Virial())) : nothing
+            verify_accuracy!(errors,actual,rounded,n)
             result=measure(prepared,n,samples,seconds,sync)
-            calculator=A.ACECalculator(model,ps;array_type=storage,precision=T,angular_backend=:block)
-            storage===Array || AC.energy_forces_virial(sys,calculator;strategy=Symbol(opts["strategy"]))
-            complete_call=storage===Array ? (()->AC.energy_forces_virial(sys,calculator;parallel=opts["parallel"]=="true")) : (()->AC.energy_forces_virial(sys,calculator))
-            complete=measure(complete_call,n,samples,seconds,sync)
-            sequence=opts["preset"]=="full" && g==first(sizes) ? trajectory(sys,model,ps,storage,T,Symbol(opts["strategy"]),n,samples,seconds) : Dict()
-            push!(records,Dict("model"=>name,"model_sha256"=>model.source_sha256,"resolved_sha256"=>bytes2hex(sha256(read(path))),
-                "atoms"=>n,"replication"=>g,"structure_sha256"=>bytes2hex(sha256(string(source_geometry.positions,source_geometry.cell,model.atomic_numbers))),"position_rounding_max_A"=>maximum(abs,Float64.(T.(source_geometry.positions))-source_geometry.positions;init=0.),"precision"=>string(T),"requested_strategy"=>opts["strategy"],"strategy"=>storage===Array ? "colored CPU" : string(ex.strategy),"density_components"=>length(model.density),"species_atomic_numbers"=>model.atomic_numbers,"species_counts"=>[count(i->Int(AB.atomic_number(AB.species(sys,i)))==z,1:n) for z in model.atomic_numbers],
-                "directed_edges"=>directed_edges,"complete_strategy"=>storage===Array ? "colored CPU" : string(calculator.executor.strategy),
+            case=Dict("model"=>name,"model_sha256"=>model.source_sha256,"resolved_sha256"=>bytes2hex(sha256(read(path))),
+                "atoms"=>n,"replication"=>g,"device_batch_size"=>storage===Array ? 0 : batch_size,"structure_sha256"=>bytes2hex(sha256(string(source_geometry.positions,source_geometry.cell,model.atomic_numbers))),"position_rounding_max_A"=>maximum(abs,Float64.(T.(source_geometry.positions))-source_geometry.positions;init=0.),"precision"=>string(T),"requested_strategy"=>opts["strategy"],"strategy"=>storage===Array ? "colored CPU" : string(ex.strategy),"density_components"=>length(model.density),"species_atomic_numbers"=>model.atomic_numbers,"species_counts"=>[count(i->Int(AB.atomic_number(AB.species(sys,i)))==z,1:n) for z in model.atomic_numbers],
+                "directed_edges"=>directed_edges,
                 "products"=>length(model.products),"readout_coordinates"=>size(model.coupling,1),"readout_coordinate_kind"=>string(model.coordinate_kind),
                 "radial_channels"=>length(model.radial_spec),"angular_channels"=>(model.lmax+1)^2,
-                "published_invariant_basis_count"=>model.source_sha256=="aa4c9f27bbb17709ce31ab0bd7786b9f363b458f6e0ed2cfcbfe9a7a57834e8b" ? 1809 : model.source_sha256=="652218003294aa3a582ace53c86f8c90749e643e9027d4b99a06cadb50d1d277" ? 29703 : size(model.coupling,1),"accuracy"=>errors,"synchronized_stage_seconds"=>stage_report,"prepared_EFV"=>result,"complete_EFV"=>complete,"independent_oracle"=>oracle_timing,"trajectory"=>sequence,"memory"=>memory))
+                "published_invariant_basis_count"=>model.source_sha256=="aa4c9f27bbb17709ce31ab0bd7786b9f363b458f6e0ed2cfcbfe9a7a57834e8b" ? 1809 : model.source_sha256=="652218003294aa3a582ace53c86f8c90749e643e9027d4b99a06cadb50d1d277" ? 29703 : size(model.coupling,1),"accuracy"=>errors,"synchronized_stage_seconds"=>stage_report,"prepared_EFV"=>result,"independent_oracle"=>oracle_timing,"memory"=>memory)
+            push!(records,case)
+            save_report(false)
+            calculator=A.ACECalculator(model,ps;array_type=storage,precision=T,angular_backend=:block)
+            complete_call=storage===Array ? (()->AC.energy_forces_virial(sys,calculator;parallel=opts["parallel"]=="true")) : (()->AC.energy_forces_virial(sys,calculator))
+            public_result=storage===Array ? complete_call() :
+                AC.energy_forces_virial(sys,calculator;strategy=Symbol(opts["strategy"]),batch_size)
+            public_numeric=(energy=U.ustrip(U.u"eV",public_result.energy),
+                forces=reduce(hcat,[U.ustrip.(U.u"eV/Å",v) for v in public_result.forces]),
+                virial=Matrix(U.ustrip.(U.u"eV",public_result.virial)))
+            public_errors=accuracy(public_numeric,ref)
+            verify_accuracy!(public_errors,public_numeric,rounded,n)
+            complete=measure(complete_call,n,samples,seconds,sync)
+            sequence=opts["preset"]=="full" && opts["trajectory"]=="true" && g==first(sizes) ?
+                trajectory(sys,model,ps,storage,T,Symbol(opts["strategy"]),n,samples,seconds,batch_size) : Dict()
+            case["complete_strategy"]=storage===Array ? "colored CPU" : string(calculator.executor.strategy)
+            case["complete_accuracy"]=public_errors
+            case["complete_EFV"]=complete
+            case["trajectory"]=sequence
+            save_report(false)
             println(name," N=",n," ",T," median=",result["median_s"]," s ",errors); flush(stdout)
         end
     end
-    report=Dict("schema"=>"PotentialFrameWork.GPUACEBenchmark","version"=>1,"options"=>opts,"julia"=>string(VERSION),
-        "cpu"=>Sys.cpu_info()[1].model,"cpu_target"=>Sys.CPU_NAME,"gpu"=>storage===Array ? "omitted: CPU backend selected" : string(AMDGPU.device()),"hip_runtime"=>storage===Array ? "unavailable" : string(AMDGPU.HIP.runtime_version()),"os"=>string(Sys.KERNEL),"threads"=>Threads.nthreads(),"blas_threads"=>BLAS.get_num_threads(),
-        "commit"=>strip(read(`git rev-parse HEAD`,String)),"dirty"=>!isempty(read(`git status --porcelain`,String)),"cases"=>records,"omitted"=>omitted,
-        "versions"=>Dict(id.name=>string(pkgversion(mod)) for (id,mod) in Base.loaded_modules if id.name in ("AMDGPU","KernelAbstractions","AcceleratedKernels","SIMD","SpheriCart","BenchmarkTools")),
-        "source_files_sha256"=>source_provenance(normpath(joinpath(@__DIR__,"../.."))),"kernel_release"=>Sys.isunix() ? strip(read(`uname -r`,String)) : "unavailable",
-        "elapsed_seconds"=>time()-start,"boundary"=>"Prepared numeric EFV; synchronized; resident model/input; fresh cells at skin=0; owning=false GPU outputs borrow executor; CPU precision casting excluded", 
-        "limitations"=>["Public legacy export verification required separately", "Oracle timing is in separate serialized fixtures; thread/SIMD sweeps use audit.jl and separate processes", "Device allocations not measured; host allocations are separate from buffer payloads"])
-    open(opts["output"],"w") do io; TOML.print(io,report;sorted=true); end
+    save_report(true)
 end
 if options(ARGS)["backend"]=="amd"
     @eval using AMDGPU

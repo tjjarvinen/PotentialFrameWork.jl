@@ -52,6 +52,13 @@ julia --project=benchmark/gpu_ace/amd -t4 benchmark/gpu_ace/run.jl --preset full
 Options are `--preset quick|full`, `--backend cpu|amd`, `--models tial,ti,tialv`,
 `--data DIR`, `--precision Float32|Float64`, `--strategy auto|staged|baseline|compact`,
 `--samples N`, `--seconds S`, `--sizes 4,8,18`, and `--output FILE`.
+Set `--batch-size N` to cap the number of GPU sites per kernel launch.
+The default `0` uses the full system. Both the prepared executor and the
+public calculator use the chosen batch size. Reports are checkpointed after
+each completed case, with `complete = true` when the campaign finishes.
+Use `--trajectory false` to time just the prepared and public E/F/V calls
+in a full run.
+
 `--spacing` changes the bcc lattice parameter (default 3.4 Å). Ti–Al–V bulk
 labels approximate the alloy atomic fractions; the small oracle cluster includes
 all three elements. Sizes are bcc cell repetitions per axis, giving 2g³ atoms. Default quick uses

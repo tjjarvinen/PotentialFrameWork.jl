@@ -155,4 +155,151 @@ end
     end
 end
 
+# Track tasks in the differentiated head, after the forward has returned.
+const reverse_tasks=Set{Task}()
+const reverse_tasks_lock=ReentrantLock()
+const observe_reverse=Ref(false)
+const fail_reverse=Threads.Atomic{Bool}(false)
+struct ObservedInvariantHead end
+function (::ObservedInvariantHead)(h,ps)
+    if observe_reverse[]
+        lock(reverse_tasks_lock) do
+            push!(reverse_tasks,current_task())
+        end
+        Threads.atomic_xchg!(fail_reverse,false) && error("injected ACE reverse failure")
+    end
+    SmoothInvariantHead()(h,ps)
+end
+
+tangent_tree(x)=x
+tangent_tree(x::NamedTuple)=map(tangent_tree,x)
+tangent_tree(x::Tangent)=tangent_tree(ChainRulesCore.backing(x))
+flatten_tangent(x)=PP.parameter_flatten(tangent_tree(x))
+
+@testset "threaded mixed irreps and independent rule snapshots" begin
+    model,ps,_=composed_fixture(;periodic=true)
+    model=A.ACEFeatureEnergy(model.layer,ObservedInvariantHead())
+    # Distant clusters supply independent chunks; the last cluster crosses the
+    # periodic boundary and the original atom order is deliberately scrambled.
+    X=[9.4 0.1 15.0 1.4 10.6 14.6 0.9 9.0;
+       0.5 0.4 0.9 0.8 1.2 0.4 1.4 0.2;
+       0.3 0.7 0.3 0.2 0.8 0.6 0.9 1.2]
+    H=Matrix(Diagonal([16.,8.,8.]))
+    labels=ChemicalSpecies.([:Si,:O,:Si,:Si,:O,:O,:Si,:Si])
+    system(x)=SiteTrainingSupport.TrainingSystem(x,H,(true,false,false),labels)
+    n=NL.prepare_neighbors(system(X),model;width=4,coloring=false)
+    @test n.p!=collect(axes(X,2))
+    @test any(!iszero,n.environment.shifts)
+    @test length(NL.form_numa_workers(n,1;scatter_capacity=5).chunks)>=2
+    selected=[1,2,3,5,6,7,8]
+    serial=(centers=copy(selected),batch_size=3,scatter_capacity=5)
+    threaded=(;serial...,executor=:threaded,workers=2)
+    bars=(energy=0.1,forces=reshape(cos.(1:24),3,8),virial=reshape(sin.(1:9),3,3),features=nothing)
+    fp=ps.features; layer=model.layer
+    h=A.ace_features_chunks(X,layer,fp,n;serial...)
+    ht,feature_back=rrule(A.ace_features_chunks,X,layer,fp,n;threaded...)
+    @test ht==h
+    @test all(iszero, map(b -> b[:,:,4],ht))
+    inverted=NL.prepare_neighbors(system(-X),model;width=4,coloring=false)
+    hi=A.ace_features_chunks(-X,layer,fp,inverted;threaded...)
+    for b in eachindex(hi)
+        sign=layer.irreps[b].parity===:even ? 1 : -1
+        @test hi[b]≈sign*ht[b] atol=1e-12
+    end
+    arbitrary=map(b -> reshape(sin.(1:length(b)),size(b)),h)
+    _,feature_ref=rrule(A.ace_features_chunks,X,layer,fp,n;serial...)
+    for cot in (arbitrary,(nothing,Thunk(() -> arbitrary[2]),ZeroTangent(),nothing))
+        g=feature_back(cot); ref=feature_ref(cot)
+        @test g[2]≈ref[2] atol=1e-10
+        @test flatten_tangent(g[4])≈flatten_tangent(ref[4]) atol=1e-10
+    end
+    @test feature_back(Thunk(() -> ZeroTangent()))[2] isa AbstractZero
+    allbars=feature_back(arbitrary)
+    feature_loss(x,p)=sum(sum(a.*b) for (a,b) in zip(A.ace_features_chunks(x,layer,p,n;threaded...),arbitrary))
+    xp=reshape(sin.(1:length(X)),size(X)); t=PP.parameter_flatten(fp); v=cos.(1:length(t))
+    @test sum(allbars[2].*xp)≈direction_fd(x -> feature_loss(x,fp),X,xp) rtol=2e-5 atol=1e-9
+    @test dot(flatten_tangent(allbars[4]),v)≈direction_fd(q -> feature_loss(X,PP.parameter_rebuild(fp,q)),t,v) rtol=2e-5 atol=1e-9
+
+    y,back=rrule(A.feature_energy_evaluate,X,model,ps,n;threaded...)
+    reference,reference_back=rrule(A.feature_energy_evaluate,X,model,ps,n;serial...)
+    @test y==A.feature_energy_evaluate(X,model,ps,n;threaded...)
+    @test y.energy≈reference.energy
+    @test y.forces≈reference.forces
+    @test y.virial≈reference.virial
+    expected=reference_back(bars)
+    observe_reverse[]=true
+    first=try
+        fail_reverse[]=true
+        @test_throws ErrorException back(bars)
+        empty!(reverse_tasks)
+        back(bars)
+    finally
+        observe_reverse[]=false
+    end
+    @test length(reverse_tasks)==2
+    @test first[2]≈expected[2] atol=1e-10
+    @test flatten_tangent(first[4])≈flatten_tangent(expected[4]) atol=1e-10
+    for workers in (1,3)
+        _,other=rrule(A.feature_energy_evaluate,X,model,ps,n;merge(threaded,(;workers))...)
+        g=other(bars)
+        @test g[2]≈first[2] atol=1e-10
+        @test flatten_tangent(g[4])≈flatten_tangent(first[4]) atol=1e-10
+    end
+    for cot in ((forces=bars.forces,),(virial=bars.virial,))
+        g=back(cot); ref=reference_back(cot)
+        @test g[2]≈ref[2] atol=1e-10
+        @test flatten_tangent(g[4])≈flatten_tangent(ref[4]) atol=1e-10
+    end
+    loss(x,p)=begin
+        r=A.feature_energy_evaluate(x,model,p,n;threaded...)
+        bars.energy*r.energy+sum(bars.forces.*r.forces)+sum(bars.virial.*r.virial)
+    end
+    @test sum(first[2].*xp)≈direction_fd(x -> loss(x,ps),X,xp) rtol=2e-5 atol=2e-9
+    theta=PP.parameter_flatten(ps); d=sin.(1:length(theta))
+    @test dot(flatten_tangent(first[4]),d)≈direction_fd(q -> loss(X,PP.parameter_rebuild(ps,q)),theta,d) rtol=2e-5 atol=2e-9
+    zg=Zygote.gradient(loss,X,ps)
+    @test zg[1]≈first[2] atol=1e-10
+    @test PP.parameter_flatten(zg[2])≈flatten_tangent(first[4]) atol=1e-10
+
+    lux=PotentialFrameWork.lux_layer(model;parameters=ps)
+    input=(;positions=X,neighbors=n,threaded...)
+    r,_=LuxCore.apply(lux,input,ps,NamedTuple())
+    @test r.energy≈y.energy && r.forces≈y.forces && r.virial≈y.virial
+    lux_gradient=Zygote.gradient(ps) do parameters
+        result,_=LuxCore.apply(lux,input,parameters,NamedTuple())
+        bars.energy*result.energy+sum(bars.forces.*result.forces)+sum(bars.virial.*result.virial)
+    end[1]
+    @test PP.parameter_flatten(lux_gradient)≈flatten_tangent(first[4]) atol=1e-10
+
+    group=NL.form_numa_workers(n,1)
+    NL.refresh_positions!(group,X+1e-4*xp)
+    ps.head.weights .*= 1.1
+    _,back2=rrule(A.feature_energy_evaluate,n.positions,model,ps,n;threaded...)
+    second=back2(bars)
+    _,reference_back2=rrule(A.feature_energy_evaluate,n.positions,model,ps,n;serial...)
+    serial_second=reference_back2(bars)
+    @test first[2]!=second[2]
+    @test second[2]≈serial_second[2] atol=1e-10
+    @test flatten_tangent(second[4])≈flatten_tangent(serial_second[4]) atol=1e-10
+    for _ in 1:32
+        again=back2(bars)
+        @test again[2]==second[2]
+        @test flatten_tangent(again[4])==flatten_tangent(second[4])
+    end
+    moved=copy(X); moved[:,3].+=(-2.,1.,0.)
+    NL.prepare_neighbors!(n,system(moved),layer.cutoff;channels=[1,2,1,1,2,2,1,1],species_count=2,coloring=false)
+    serial.centers .= 4
+    ps.features.custom_radial.shape.rate .+= 0.12
+    ps.head.weights .*= 1.2
+    reverse2=back2(bars)
+    reverse1=back(bars)
+    @test reverse2[2]==second[2]
+    @test flatten_tangent(reverse2[4])≈flatten_tangent(second[4]) rtol=16eps(Float64) atol=16eps(Float64)
+    @test reverse1[2]==first[2]
+    @test flatten_tangent(reverse1[4])≈flatten_tangent(first[4]) rtol=16eps(Float64) atol=16eps(Float64)
+    @test feature_back(arbitrary)[2]==allbars[2]
+    @test y.forces≈reference.forces
+    @test ht==h
+end
+
 end # module FeatureEnergyTests

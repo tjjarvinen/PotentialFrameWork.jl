@@ -1,4 +1,4 @@
-# Serial numerical site derivatives
+# CPU numerical site derivatives
 
 `NeighbourInterface` (NI) declares the local protocol. `NeighbourList` (NL)
 implements parameter buffers, CPU batch fallbacks, chunk reduction and the
@@ -7,7 +7,8 @@ numerical AD boundary. Models implement only local mathematics.
 ```julia
 outputs = NI.SiteOutputs(energy=true, gradients=true, features=false)
 y = NL.site_evaluate(X, prepared, ps, neighbors; outputs, centers=nothing,
-                    scatter_capacity=4096, batch_size=1)
+                    scatter_capacity=4096, batch_size=1,
+                    executor=:threaded, workers=4, groups=1)
 # X: 3×N numeric Å, ps: explicit nested parameters, neighbors: prepare_neighbors
 # y: (energy, forces::3×N, virial::3×3, features)
 ```
@@ -41,7 +42,19 @@ A model author implements:
   axis; features retain the model-defined local block axes. All arguments and
   buffers must be nonaliasing. Borrowed views and scratch cannot escape.
 
-Parameter buffers allocate once per pass, reset to zero, and accumulate serially.
+The default `executor=:chunks` uses one worker on the caller. Opt in with
+`executor=:threaded` for `site_evaluate`, `site_pullback`,
+`ace_features_chunks`, `ace_evaluate_chunks`, and `feature_energy_evaluate`.
+`workers` defaults to Julia's default thread count and is capped by the number
+of chunks. `groups` controls logical ownership independently of workers. A
+prepared model and its explicit parameters must be safe to read concurrently.
+Each slot owns its callback scratch and site outputs, including ACE's angular
+provider. The pass joins its local worker pool on completion or failure.
+
+When requested, parameter buffers allocate once per slot and reset on entry to
+the pass. A slot accumulates across its sites and waves. The caller reduces the
+buffers in ascending slot order after all workers have completed. Changing the
+worker count can change floating-point summation order.
 Default `NI.parameter_buffer(prepared, ps, T)` preserves nested NamedTuple names,
 array shapes and scalar leaves, storing scalars as mutable `Ref`s. Add a standard
 parameter tree with `NI.add_parameter_buffer!(prepared,buffer,tree)`; obtain an
@@ -63,41 +76,47 @@ For each active edge it supplies
 returned displacement bar and scatters minus at i, plus at j. Frobenius matrix
 contraction is used. Repeated images retain separate geometry; self-image
 endpoint position contributions cancel. Selected centers may affect unselected
-neighbors. Force/feature cotangents are permuted exactly once to cell order.
+neighbors. Force bars are indexed in original atom order. The ACE feature
+rule reads atom slices directly from the public blocks as borrowed matrix views.
 Unsupported active combinations fail before model callbacks. Zero cotangents
 never activate an unsupported capability.
 
 The ChainRules rule for `site_evaluate` normalizes zeros/thunks before model
 callbacks and snapshots X, parameters, prepared model tables and neighbor
-metadata, including fixed cell and maps. It saves no workgroup or worker scratch.
-Backward recomputes local intermediates, supports delayed/repeated calls and
-returns owning gradients. Saved input/topology storage scales with the system;
-reusable scatter storage is bounded by chunk capacity. The serial backward
-uses one global parameter accumulator and one final position array. Allocating
-local reference mathematics are distinct from bounded scatter storage.
+metadata, including fixed cell, species channels, directed images, chunk
+footprints, atom maps and selected centers. The snapshot excludes neighbor
+rebuild buffers, worker pools, and ACE angular scratch. Backward recomputes
+local intermediates, supports delayed/repeated calls and returns owning
+gradients after later position refreshes, rebuilds and parameter updates.
+Saved inputs scale with the system. Position cotangents scatter into one final
+array via bounded chunk routes. Allocating local reference mathematics are
+distinct from bounded scatter storage.
 
 The numerical boundary is first reverse order, including local second/mixed
 products for models explicitly declaring gradient-output derivatives. No arbitrary
 nested reverse AD, trainable topology/cell/species, incoming-feature derivatives,
-threaded backward or GPU AD is implied. Feature precision remains Float64 or
+or GPU AD is implied. Scalar ACE and the invariant feature-energy head support
+energy, force and virial cotangents into positions and explicit parameters at
+fixed cell and topology. Feature readouts support cotangents into positions and
+explicit parameters. The appropriate optional ForwardDiff and ChainRulesCore
+extensions supply mixed products and reverse rules. Feature precision remains Float64 or
 promoted arithmetic; scalar precision follows explicit model/input arithmetic.
 
 For Lux, `lux_layer(model; parameters=ps, executor=:chunks)` consumes an input
-with `positions`, `neighbors`, optional `centers`, `batch_size` and
-`scatter_capacity`. State is passed through unchanged. The existing default
-functional Lux routes remain available. Numerical parameters remain authoritative
-on every call; derived inference coefficients do not enter this derivative path.
+with `positions`, `neighbors`, and optional `centers`, `batch_size`,
+`scatter_capacity`, `executor`, `workers`, `groups` and `input_derivatives`.
+Lux passes its state through, and the default functional Lux routes remain
+available. Explicit numerical parameters are authoritative on every call.
 
-`input_derivatives=NI.SiteInputs(displacements=false, parameters=true)` on the
-numerical forward/rrule boundary explicitly suppresses unneeded input derivatives;
-the unitful explicit-parameter calculator rule uses this mode. Ordinary reverse
-AD cannot infer input activity from a callback's captures, so numeric/Lux callers
-can select it when training only parameters.
+Use `input_derivatives=NI.SiteInputs(displacements=false, parameters=true)`
+on the numerical forward/rrule boundary to request only parameter derivatives.
+The unitful explicit-parameter calculator rule uses this mode. Numeric and Lux
+callers can select it when training parameters with fixed positions.
 
 The optional four-argument allocation hook `NI.make_scratch(prepared,capacity,T,ps)`
 is used by backward execution; its default calls the existing three-argument hook.
 ACE uses it for one reusable ordinary and one directional parameter-reverse tree
-per exclusive pass. Custom radial parameter contraction reduces the complete
+per worker slot for the pass. Custom radial parameter contraction reduces the complete
 site's radial contributions before local parameter AD. No full parameter tree is
 allocated/retained for each site in the production chunk adapters. Local geometry,
 angular/radial/product and small head-AD temporaries still allocate; these reference
