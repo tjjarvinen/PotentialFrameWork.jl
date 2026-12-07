@@ -2251,3 +2251,22 @@ root Manifest was preserved. Final `git diff --check` passes and active source,
 examples, tests, extensions and benchmark scripts contain no stale helper-module
 references. Historical generated benchmark/code-inspection artifacts were
 preserved; no new performance or code-generation result is claimed.
+
+## CPU MACE milestone 1 — 8 December 2026
+
+Implemented the native two-layer, Float64 CPU energy calculator for the released
+MACE-OFF23 Small checkpoint. Both layer passes use the complete directed CPU
+chunk graph and publish per-atom fields. The standalone Python exporter verifies
+the checkpoint fingerprint and writes typed numerical weights and reference
+traces. Julia loads those arrays directly. No package dependency was added.
+
+The local checkpoint comparison passed 232 assertions on Julia 1.13.4 and
+1.10.14 with identical numerical results. The largest layer output errors
+were 2.22e-15 for ethanol and 2.66e-15 for perturbed ethanol. Total, interaction
+and energy-difference errors were zero in this run.
+The two-hop vector regression passed all 22 assertions and runs in the standard
+test suite. The full PFW suite passed 59,249 assertions on each Julia version.
+The [milestone report](CPU-MACE-MILESTONE-1.md) gives the checkpoint
+fingerprint, reference software, numerical errors by stage, reproduction
+commands and supported scope. Periodic systems, forces, virials, training,
+AD, GPU and other checkpoints remain deferred.
