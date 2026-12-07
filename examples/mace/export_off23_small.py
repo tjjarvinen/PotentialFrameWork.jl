@@ -231,6 +231,7 @@ def trace(m, fixture, name, positions):
     channels = [m.atomic_numbers.tolist().index(z) for z in ATOMIC_NUMBERS]
     data = dict(
         positions=positions, edge_index=edges, shifts=torch.zeros(edges.shape[1], 3),
+        unit_shifts=torch.zeros(edges.shape[1], 3),
         node_attrs=torch.eye(len(m.atomic_numbers))[channels], batch=torch.zeros(n, dtype=torch.long),
         ptr=torch.tensor([0, n]), cell=torch.zeros(1, 3, 3),
     )
@@ -258,7 +259,8 @@ def trace(m, fixture, name, positions):
             capture(readout, f"readout{i}"),
         ])
     try:
-        out = m(data, compute_force=False, compute_virials=False, compute_stress=False)
+        out = m(data, compute_force=True, compute_virials=True, compute_stress=False,
+                compute_edge_forces=True)
     finally:
         for hook in hooks:
             hook.remove()
@@ -277,6 +279,13 @@ def trace(m, fixture, name, positions):
     fixture.array(prefix + "node_energy", out["node_energy"], ["atom"])
     fixture.array(prefix + "energies", torch.cat([out["interaction_energy"], out["energy"]]),
                   ["interaction_total"])
+    fixture.array(prefix + "forces", out["forces"].T, ["xyz", "atom"])
+    # torch-MACE differentiates a symmetric displacement for its virial. Use
+    # its edge energy gradients to recover the raw tensor in PFW's convention.
+    # Both vectors and their cotangents are in receiver-minus-sender order.
+    virial = -vectors.T @ out["edge_forces"]
+    torch.testing.assert_close((virial + virial.T) / 2, out["virials"][0], atol=2e-12, rtol=2e-12)
+    fixture.array(prefix + "virial", virial, ["displacement_xyz", "gradient_xyz"])
     return out["energy"].item(), out["interaction_energy"].item()
 
 
@@ -297,12 +306,12 @@ def main():
     fixture = Fixture(args.fixture)
     with torch.no_grad():
         metadata = export_model(model, fixture, stored_dtype)
-        fixture.array("ethanol_species", ATOMIC_NUMBERS, ["atom"])
-        moved = np.array(ETHANOL)
-        moved[3, 0] += 0.025
-        base = trace(model, fixture, "ethanol", ETHANOL)
-        perturbed = trace(model, fixture, "perturbed", moved)
-        fixture.array("ethanol_delta", np.array(perturbed) - base, ["total_interaction"])
+    fixture.array("ethanol_species", ATOMIC_NUMBERS, ["atom"])
+    moved = np.array(ETHANOL)
+    moved[3, 0] += 0.025
+    base = trace(model, fixture, "ethanol", ETHANOL)
+    perturbed = trace(model, fixture, "perturbed", moved)
+    fixture.array("ethanol_delta", np.array(perturbed) - base, ["total_interaction"])
     fixture.manifest(dict(**metadata, edge_index_base=0, displacement="receiver_minus_sender",
                           hydroxyl_h_index=3, hydroxyl_h_delta_angstrom=[0.025, 0.0, 0.0]))
     print(metadata)

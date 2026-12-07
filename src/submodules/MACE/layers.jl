@@ -154,7 +154,7 @@ function InteractionScratch(interaction, basis)
         zeros(sum(components, ir), first(ir).channels))
 end
 
-function edge_features!(scratch, interaction, basis, displacement)
+function edge_intermediates!(scratch, interaction, basis, displacement)
     r = norm(displacement)
     r > 0 || throw(DomainError(r, "MACE requires distinct positions on active edges"))
     envelope = radial_basis!(scratch.radial, basis, r)
@@ -163,16 +163,20 @@ function edge_features!(scratch, interaction, basis, displacement)
     for (out, stage) in zip(scratch.mlp, interaction.radial)
         input = dense_stage!(out, stage, input)
     end
-    basis.envelope_at_basis || (input .*= envelope)
-    input
+    r, envelope, input
+end
+
+function lift_sender!(scratch, interaction, sender)
+    for b in eachindex(sender)
+        mul!(scratch.lifted[b], sender[b], transpose(interaction.lift[b]))
+    end
 end
 
 """Accumulate one sender's message into the receiving atom's interaction."""
 function accumulate_edge!(scratch, interaction, basis, sender, displacement)
-    radial = edge_features!(scratch, interaction, basis, displacement)
-    for b in eachindex(sender)
-        mul!(scratch.lifted[b], sender[b], transpose(interaction.lift[b]))
-    end
+    _, envelope, radial = edge_intermediates!(scratch, interaction, basis, displacement)
+    basis.envelope_at_basis || (radial .*= envelope)
+    lift_sender!(scratch, interaction, sender)
     for path in interaction.paths
         input = scratch.lifted[path.input]
         output = scratch.message[path.output]

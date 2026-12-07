@@ -1,5 +1,6 @@
 # julia --project examples/mace/validate_off23_small.jl /path/to/fixture
 using PotentialFrameWork, Unitful, AtomsBase, StaticArrays, Test
+using LinearAlgebra: I, norm
 import AtomsCalculators as AC
 
 length(ARGS) == 1 || error("usage: validate_off23_small.jl FIXTURE_DIRECTORY")
@@ -17,7 +18,7 @@ system(X) = AtomsBase.isolated_system([
 function compare(label, actual, expected; atol, rtol)
     @test size(actual) == size(expected)
     errors = abs.(actual .- expected)
-    max_error = actual isa Number ? errors : maximum(errors; init=0.0)
+    max_error = actual isa Number ? errors : maximum(errors)
     println(rpad(label, 27), max_error)
     @test all(errors .<= atol .+ rtol .* abs.(expected))
 end
@@ -44,7 +45,8 @@ function on_reference_edges(g)
     end
     NL.pack_environment!(n.environment, indices, shifts, length(calc.model.species), Int[])
     gwork = NL.form_numa_workers(n, 1)
-    MC.evaluate_mace(calc.model, gwork, channels, true)
+    trace = MC.evaluate_mace(calc.model, gwork, channels, true)
+    trace, MC.reverse_mace!(calc.model, gwork)
 end
 
 # Features are component-fast within each irrep and channel. Convert each
@@ -92,6 +94,47 @@ function check_trace(result, name, geometry, route)
     compare("total energy (eV)", result.energy, total; atol=2e-11, rtol=0.0)
 end
 
+force_matrix(forces) = reduce(hcat, forces)
+
+function check_gradients(result, name)
+    read(tail, axes) = MC.read_array(fixture, name * "_" * tail, Float64, axes)
+    compare("forces (eV/Å)", force_matrix(result.forces), read("forces", ("xyz", "atom"));
+            atol=2e-11, rtol=2e-11)
+    compare("virial (eV)", result.virial, read("virial", ("displacement_xyz", "gradient_xyz"));
+            atol=2e-11, rtol=2e-11)
+end
+
+numerical(result) = (; forces=[ustrip.(u"eV/Å", f) for f in result.forces], virial=ustrip.(u"eV", result.virial))
+
+function check_finite_differences(geometry, result)
+    X = geometry.X
+    workspace = MC.MACEWorkspace()
+    energy(P) = ustrip(u"eV", AC.potential_energy(system(P), calc; workspace))
+    expected_edges = Set(Tuple(e) for e in eachcol(geometry.edges))
+    rc = calc.model.basis.cutoff
+    function checked_energy(P)
+        @test Set((i,j) for i in axes(P, 2), j in axes(P, 2) if i != j &&
+                  norm(P[:,i]-P[:,j]) < rc) == expected_edges
+        energy(P)
+    end
+    F = force_matrix(result.forces)
+    normal = [1.0 0 0; 0 0 0; 0 0 0]
+    shear = [0.0 1 0; 1 0 0; 0 0 0]
+    for (h, tol) in ((1e-4, 3e-6), (1e-5, 2e-7), (1e-6, 8e-7))
+        finite_force = map(CartesianIndices(X)) do i
+            plus, minus = copy(X), copy(X)
+            plus[i] += h
+            minus[i] -= h
+            -(checked_energy(plus) - checked_energy(minus))/(2h)
+        end
+        compare("force FD h=$h", F, finite_force; atol=tol, rtol=0.0)
+        reference = [sum(result.virial .* A) for A in (normal, shear)]
+        finite_strain = [-(checked_energy((I+h*A)*X) - checked_energy((I-h*A)*X))/(2h)
+                         for A in (normal, shear)]
+        compare("virial FD h=$h", reference, finite_strain; atol=tol, rtol=0.0)
+    end
+end
+
 @testset "OFF23 Small ethanol reference" begin
     println("Julia ", VERSION, ", reference ", fixture.metadata["mace_torch"],
             " / PyTorch ", fixture.metadata["pytorch"], " / e3nn ", fixture.metadata["e3nn"])
@@ -99,23 +142,37 @@ end
     base = reference_geometry("ethanol")
     moved = reference_geometry("perturbed")
     results = map((("ethanol", base), ("perturbed", moved))) do (name, geometry)
-        check_trace(on_reference_edges(geometry), name, geometry, "reference edges")
+        trace, derivatives = on_reference_edges(geometry)
+        check_trace(trace, name, geometry, "reference edges")
+        check_gradients(derivatives, name)
         output = MC.mace_diagnostics(geometry.system, calc; workspace)
         check_trace(output, name, geometry, "PFW graph")
-        normal = AC.calculate(AC.Energy(), geometry.system, calc)
+        normal = AC.energy_forces_virial(geometry.system, calc; workspace)
         @test ustrip(u"eV", normal.energy) == output.energy
-        output
+        gradients = numerical(normal)
+        check_gradients(gradients, name)
+        check_finite_differences(geometry, gradients)
+        @test norm(sum(gradients.forces)) < 2e-11
+        R = [1.0 2 2; 2 1 -2; -2 2 -1] / 3
+        rotated = numerical(AC.energy_forces_virial(system(R*geometry.X), calc))
+        compare("force rotation covariance", force_matrix(rotated.forces), R * force_matrix(gradients.forces);
+                atol=2e-11, rtol=2e-11)
+        compare("virial rotation covariance", rotated.virial, R * gradients.virial * R';
+                atol=2e-11, rtol=2e-11)
+        (; output, normal)
     end
     # Refresh the base layout with moved coordinates so publishing both new
     # feature fields is required. Previous owning traces remain available.
     MC.mace_diagnostics(base.system, calc; workspace)
     refreshed = MC.mace_diagnostics(moved.system, calc; workspace, reuse_topology=true)
     check_trace(refreshed, "perturbed", moved, "refreshed PFW graph")
-    @test refreshed.energy == results[2].energy
-    @test refreshed.features == results[2].features
+    @test refreshed.energy == results[2].output.energy
+    @test refreshed.features == results[2].output.features
+    AC.energy_forces_virial(base.system, calc; workspace)
+    @test AC.energy_forces_virial(moved.system, calc; workspace, reuse_topology=true) == results[2].normal
     total_delta, interaction_delta = MC.read_array(fixture, "ethanol_delta", Float64, ("total_interaction",), (2,))
-    compare("total energy change (eV)", results[2].energy - results[1].energy, total_delta;
+    compare("total energy change (eV)", results[2].output.energy - results[1].output.energy, total_delta;
             atol=3e-12, rtol=1e-10)
-    compare("interaction change (eV)", results[2].interaction_energy - results[1].interaction_energy,
+    compare("interaction change (eV)", results[2].output.interaction_energy - results[1].output.interaction_energy,
             interaction_delta; atol=3e-12, rtol=1e-10)
 end

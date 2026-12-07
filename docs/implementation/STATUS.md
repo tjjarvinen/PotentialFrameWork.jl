@@ -2270,3 +2270,24 @@ The [milestone report](CPU-MACE-MILESTONE-1.md) gives the checkpoint
 fingerprint, reference software, numerical errors by stage, reproduction
 commands and supported scope. Periodic systems, forces, virials, training,
 AD, GPU and other checkpoints remain deferred.
+
+## CPU MACE milestone 2 — 8 December 2026
+
+The serial Float64 MACE calculator now supplies energy, forces and a full
+configurational virial on nonperiodic 3D AtomsBase systems. The combined
+AtomsCalculators request uses one forward and reverse sweep. The shared
+sorted force accumulator is exported in original atom order. Reverse scratch
+is reused within each pass, with site densities and edge intermediates
+recomputed from the current geometry.
+
+The synthetic suite passed 153 assertions and the OFF23 Small reference
+validator passed 631 assertions on Julia 1.10.14 and 1.13.4. The full PFW
+suite passed 59,380 assertions on each version with four Julia threads.
+The two ethanol
+geometries matched the torch-MACE reference within 4.11e-15 eV/Å per force
+component and 6.32e-15 eV per virial entry. Centered differences, rotations, and
+fresh versus reused workspace results passed. The
+[milestone report](CPU-MACE-MILESTONE-2.md) records the reproduction commands,
+dependency versions, error tolerances, and warmed runtime and allocations.
+The MACE scope remains serial, nonperiodic CPU evaluation for the existing
+supported checkpoint and synthetic fixture.
