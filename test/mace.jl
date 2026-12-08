@@ -47,6 +47,59 @@ function two_hop_mace()
                                  (linear([0.0]), linear([1.0])), [0.0], 1.0, 0.0))
 end
 
+@testset "MACE periodic workspace and mixed boundaries" begin
+    M = TestMACE
+    AC = AtomsCalculators
+    NL = PotentialFrameWork.NeighbourList
+    calc = two_hop_mace()
+    ws = M.MACEWorkspace()
+    X = [0.1 1.24; 0.1 0.3; 0.0 0.1]
+    H = [1.45 0 0; 0 4 0; 0 0 4]
+    system(P, cell, pbc) = AtomsBase.atomic_system(
+        [:H => SVector{3}(p)*u"Å" for p in eachcol(P)],
+        ntuple(i -> SVector{3}(cell[:,i])*u"Å", 3), pbc)
+    sys = system(X, H, (true, false, false))
+    open_sys = system(X, H, (false, false, false))
+    AC.Testing.test_energy_forces_virial(sys, calc)
+    @test_throws ArgumentError AC.potential_energy(sys, calc; workspace=ws, reuse_topology=true)
+    open_result = AC.energy_forces_virial(open_sys, calc; workspace=ws)
+    @test_throws ArgumentError AC.potential_energy(sys, calc; workspace=ws, reuse_topology=true)
+    result = AC.energy_forces_virial(sys, calc; workspace=ws)
+    @test result.energy != open_result.energy
+    @test result == AC.calculate((AC.Energy(), AC.Forces(), AC.Virial()), sys, calc)
+    @test result == (; energy=AC.potential_energy(sys, calc; workspace=ws),
+                     forces=AC.forces(sys, calc; workspace=ws),
+                     virial=AC.virial(sys, calc; workspace=ws))
+    env = ws.workgroups.neighbours.environment
+    @test all(s -> s[2] == s[3] == 0, env.shifts[env.active])
+    for i in 1:2
+        indices = env.offsets[1,i]:env.offsets[end,i]-1
+        self_images = [env.shifts[k] for k in indices if env.active[k] && env.neighbours[k] == i]
+        @test sort(self_images) == [SVector(-1,0,0), SVector(1,0,0)]
+        @test count(k -> env.active[k] && env.neighbours[k] != i, indices) == 2
+    end
+    @test norm(ustrip.(u"eV/Å", sum(result.forces))) < 1e-14
+    energy(P) = ustrip(u"eV", AC.potential_energy(system(P, H, (true, false, false)), calc;
+                                                 workspace=ws, reuse_topology=false))
+    for i in CartesianIndices(X)
+        plus, minus = copy(X), copy(X)
+        plus[i] += 1e-6
+        minus[i] -= 1e-6
+        @test ustrip(u"eV/Å", result.forces[i[2]][i[1]]) ≈
+              -(energy(plus) - energy(minus)) / 2e-6 atol=2e-9 rtol=0
+    end
+    snapshot = copy(result.forces)
+    @test_throws ArgumentError AC.forces(sys, calc; workspace=ws, reuse_topology=true)
+    @test_throws ArgumentError AC.virial(open_sys, calc; workspace=ws, reuse_topology=true)
+    changed = system(1.05X, 1.1H, (true, false, true))
+    rebuilt = AC.energy_forces_virial(changed, calc; workspace=ws, reuse_topology=false)
+    @test rebuilt == AC.energy_forces_virial(changed, calc)
+    @test rebuilt.energy != result.energy
+    @test result.forces == snapshot
+    @test AC.energy_forces_virial(open_sys, calc; workspace=ws) == open_result
+    @test AC.energy_forces_virial(open_sys, calc; workspace=ws, reuse_topology=true) == open_result
+end
+
 @testset "MACE two-hop vector propagation" begin
     M = TestMACE
     calc = two_hop_mace()

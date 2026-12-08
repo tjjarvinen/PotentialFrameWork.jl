@@ -2291,3 +2291,24 @@ fresh versus reused workspace results passed. The
 dependency versions, error tolerances, and warmed runtime and allocations.
 The MACE scope remains serial, nonperiodic CPU evaluation for the existing
 supported checkpoint and synthetic fixture.
+
+## CPU MACE milestone 3 — 8 December 2026
+
+Serial Float64 CPU MACE now evaluates periodic and mixed-boundary systems
+through the existing AtomsCalculators energy, force and configurational virial
+entry points. Both layers and their pullbacks consume the shared complete
+directed image graph. Self-image edges contribute to the cell derivative
+with cancelling position derivatives. A normal workspace call rebuilds the
+graph from current geometry. Topology reuse requires a nonperiodic system
+and prepared nonperiodic graph.
+
+The hash-verified Python checkpoint comparison passed all six local diamond
+structures, including the 512-atom cell. Maximum differences were
+`5.12e-9 eV` for total energy, `2.46e-11 eV` for interaction energy,
+`4.04e-12 eV/Å` per force component and `5.50e-11 eV` per virial entry.
+The periodic validator passed 142 assertions and the existing ethanol
+validator passed 631 on Julia 1.13.4 and 1.10.14. The full package suite
+passed 59,463 assertions on each version with four Julia threads. The
+[milestone report](CPU-MACE-MILESTONE-3.md) gives reproduction commands,
+fixture names, dependency versions, edge conventions, tolerances and
+allocation measurements.
