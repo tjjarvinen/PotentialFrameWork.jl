@@ -1,11 +1,13 @@
-"""Export the pinned MACE-OFF23 Small checkpoint and two CPU Float64 traces."""
+"""Export the pinned MACE-OFF23 Small checkpoint and CPU Float64 references."""
 import argparse
 import hashlib
+from importlib.metadata import version
 import io
 import json
 from pathlib import Path
 
 import e3nn
+import ase
 import mace
 import numpy as np
 import torch
@@ -26,6 +28,14 @@ ETHANOL = [
     [1.128599, -1.037234, 0.885881],
     [1.128599, -1.037234, -0.885881],
 ]
+DIAMOND_CELLS = (
+    ("diamond-noncubic1.xyz", 2, 1.785, True),
+    ("diamond-noncubic2.xyz", 16, 3.570, True),
+    ("diamond-noncubic3.xyz", 54, 5.355, True),
+    ("diamond2.xyz", 64, 7.14, False),
+    ("diamond3.xyz", 216, 10.71, False),
+    ("diamond4.xyz", 512, 14.28, False),
+)
 
 
 def require(condition, detail):
@@ -289,10 +299,99 @@ def trace(m, fixture, name, positions):
     return out["energy"].item(), out["interaction_energy"].item()
 
 
+def periodic_graph(model, atoms):
+    from mace.data import AtomicData, config_from_atoms
+    from mace.tools import AtomicNumberTable, torch_geometric
+
+    graph = AtomicData.from_config(
+        config_from_atoms(atoms), AtomicNumberTable(model.atomic_numbers.tolist()), float(model.r_max)
+    )
+    return torch_geometric.Batch.from_data_list([graph]).to_dict()
+
+
+def image_edges(graph):
+    return torch.cat((graph["edge_index"].T, graph["unit_shifts"].to(torch.int64)), dim=1)
+
+
+def check_periodic_strain(model, atoms, graph, virial, strain):
+    edges = sorted(map(tuple, image_edges(graph).tolist()))
+    errors = []
+    for h, tolerance in ((1e-4, 6e-4), (3e-5, 5e-5), (1e-5, 2e-5)):
+        energies = []
+        for sign in (1, -1):
+            moved = atoms.copy()
+            moved.set_cell(atoms.cell.array @ (np.eye(3) + sign * h * strain), scale_atoms=True)
+            data = periodic_graph(model, moved)
+            if sorted(map(tuple, image_edges(data).tolist())) != edges:
+                raise ValueError("Periodic strain finite difference changed the directed image graph")
+            with torch.no_grad():
+                energies.append(model(data, compute_force=False)["energy"].item())
+        derivative = -(energies[0] - energies[1]) / (2 * h)
+        error = abs(derivative - np.sum(virial.detach().numpy() * strain))
+        if error > tolerance:
+            raise ValueError(f"Periodic virial finite difference error {error} exceeds {tolerance}")
+        errors.append(error)
+    if not errors[2] < errors[1] < errors[0]:
+        raise ValueError(f"Periodic virial finite difference did not converge: {errors}")
+    return errors
+
+
+def export_periodic(model, fixture, directory):
+    from ase.io import read
+
+    for filename, count, length, skew in DIAMOND_CELLS:
+        atoms = read(directory / filename, format="extxyz")
+        expected_cell = length * (np.ones((3, 3)) - np.eye(3) if skew else np.eye(3))
+        if len(atoms) != count or not atoms.pbc.all() or not np.all(atoms.numbers == 6):
+            raise ValueError(f"{filename}: unexpected atom count, species or periodicity")
+        np.testing.assert_array_equal(atoms.cell.array, expected_cell)
+
+        graph = periodic_graph(model, atoms)
+        edges = graph["edge_index"]
+        shifts = graph["unit_shifts"]
+        torch.testing.assert_close(graph["positions"], torch.from_numpy(atoms.positions), atol=0, rtol=0)
+        torch.testing.assert_close(graph["cell"], torch.from_numpy(atoms.cell.array), atol=0, rtol=0)
+        torch.testing.assert_close(shifts, shifts.round(), atol=0, rtol=0)
+        torch.testing.assert_close(shifts @ graph["cell"], graph["shifts"], atol=2e-14, rtol=0)
+        vectors, _ = get_edge_vectors_and_lengths(graph["positions"], edges, graph["shifts"])
+        out = model(graph.copy(), compute_force=True, compute_virials=True, compute_stress=False,
+                    compute_edge_forces=True)
+        virial = -vectors.T @ out["edge_forces"]
+        torch.testing.assert_close((virial + virial.T) / 2, out["virials"][0], atol=2e-11, rtol=2e-11)
+
+        prefix = f"diamond_{count}_"
+        fixture.array(prefix + "positions", atoms.positions.T, ["xyz", "atom"])
+        fixture.array(prefix + "species", atoms.numbers, ["atom"])
+        fixture.array(prefix + "cell", atoms.cell.array.T, ["xyz", "lattice"])
+        fixture.array(prefix + "pbc", atoms.pbc.astype(np.int64), ["lattice"])
+        fixture.array(prefix + "energy", out["energy"], ["total"])
+        fixture.array(prefix + "interaction_energy", out["interaction_energy"], ["total"])
+        fixture.array(prefix + "forces", out["forces"].T, ["xyz", "atom"])
+        fixture.array(prefix + "virial", virial, ["displacement_xyz", "gradient_xyz"])
+        if count in (2, 16):
+            fixture.array(prefix + "edges", edges, ["sender_receiver", "edge"])
+            fixture.array(prefix + "shifts", shifts.to(torch.int64).T, ["lattice", "edge"])
+            fixture.array(prefix + "displacements", vectors.T, ["xyz", "edge"])
+        if count in (2, 54):
+            strain = (np.diag([1., 0., 0.]) if count == 2
+                      else np.array([[0., 0., 1.], [0., 0., 0.], [1., 0., 0.]]))
+            errors = check_periodic_strain(model, atoms, graph, out["virials"][0], strain)
+            print(f"{filename}: Python virial FD errors (eV) {errors}", flush=True)
+        print(f"{filename}: {count} atoms, {edges.shape[1]} directed edges", flush=True)
+
+    return dict(periodic_files=[row[0] for row in DIAMOND_CELLS], ase=ase.__version__,
+                matscipy=version("matscipy"), numpy=np.__version__,
+                periodic_graph="mace.data.AtomicData.from_config",
+                periodic_shift="receiver_image", length_unit="angstrom", energy_unit="eV",
+                force_unit="eV/angstrom", virial_unit="eV",
+                virial="negative_edge_displacement_outer_energy_gradient")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("fixture", type=Path)
+    parser.add_argument("--periodic-structures", type=Path, help="directory with the six diamond ext-XYZ files")
     args = parser.parse_args()
     payload = args.checkpoint.read_bytes()
     if hashlib.sha256(payload).hexdigest() != SHA256:
@@ -312,6 +411,8 @@ def main():
     base = trace(model, fixture, "ethanol", ETHANOL)
     perturbed = trace(model, fixture, "perturbed", moved)
     fixture.array("ethanol_delta", np.array(perturbed) - base, ["total_interaction"])
+    if args.periodic_structures is not None:
+        metadata.update(export_periodic(model, fixture, args.periodic_structures))
     fixture.manifest(dict(**metadata, edge_index_base=0, displacement="receiver_minus_sender",
                           hydroxyl_h_index=3, hydroxyl_h_delta_angstrom=[0.025, 0.0, 0.0]))
     print(metadata)

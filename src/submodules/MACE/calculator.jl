@@ -9,12 +9,20 @@ struct MACEModel
     shift::Float64
 end
 
-"""CPU Float64 two-layer MACE calculator for nonperiodic 3D systems."""
+"""Serial CPU Float64 two-layer MACE calculator for 3D AtomsBase systems.
+
+Periodic axes use the complete directed image graph from the system cell.
+Energy and configurational virial are in eV, and forces are in eV/Å.
+"""
 struct MACECalculator
     model::MACEModel
 end
 
-"""Exclusive caller-owned geometry and chunk state for repeated MACE evaluation."""
+"""Exclusive caller-owned geometry and chunk state for repeated MACE evaluation.
+
+By default each evaluation rebuilds the graph using the current system.
+Topology reuse is supported only between nonperiodic evaluations.
+"""
 mutable struct MACEWorkspace
     workgroups::Union{Nothing,NL.ChunkWorkgroups}
     guard::ReentrantLock
@@ -31,11 +39,14 @@ function species_channels(sys, model)
 end
 
 function prepare_mace!(workspace, sys, model, channels, reuse_topology)
-    any(AtomsBase.periodicity(sys)) && throw(ArgumentError("MACE requires a nonperiodic system"))
     workgroups = workspace.workgroups
     rc = model.basis.cutoff
     if reuse_topology
+        any(AtomsBase.periodicity(sys)) &&
+            throw(ArgumentError("MACE topology reuse requires a nonperiodic system"))
         isnothing(workgroups) && throw(ArgumentError("MACE topology reuse requires a prepared workspace"))
+        any(workgroups.neighbours.build.cells.periodic) &&
+            throw(ArgumentError("MACE topology reuse requires a nonperiodic prepared graph; rebuild the workspace"))
         env = workgroups.neighbours.environment
         channels == env.species && rc == env.cutoff ||
             throw(ArgumentError("MACE topology reuse requires unchanged atom count, species channels and cutoff"))
@@ -233,7 +244,8 @@ function reverse_layer_sites!(worker, layer, basis, readout, input, output, scal
             sender_bar = isnothing(in_bars) ? nothing : in_bars[sender]
             d = NI.displacement(site, k)
             g = -edge_pullback!(scratch, interaction, basis, NL.neighbor_feature(site, k, input), sender_bar, -d)
-            if !isnothing(forces)
+            # Self-images depend on the cell, with cancelling position derivatives.
+            if !isnothing(forces) && receiver != sender
                 forces[receiver] += g
                 forces[sender] -= g
             end
@@ -264,8 +276,11 @@ Return owning numerical eV energies, original-order atom features and contractio
 inputs, and directed edge traces. Edge indices are one-based; displacements in Å
 point from sender to receiver. Feature matrices use component × channel order.
 
-With topology reuse, the caller guarantees the same atom identities, cell-list
-mapping and active cutoff edges. Both layers are recomputed from refreshed positions.
+The default rebuild uses the current positions, cell vectors and periodicity.
+Each active image has its own trace and shares the features of its underlying atom.
+Topology reuse requires a nonperiodic system and prepared graph. The caller
+guarantees the same atom identities, cell-list mapping and active cutoff edges.
+Both layers are recomputed from refreshed positions.
 """
 mace_diagnostics(sys, calc::MACECalculator; kwargs...) = mace_forward(sys, calc, true; kwargs...)
 
