@@ -9,7 +9,7 @@ struct MACEModel
     shift::Float64
 end
 
-"""CPU Float64 two-layer MACE energy calculator."""
+"""CPU Float64 two-layer MACE calculator for nonperiodic 3D systems."""
 struct MACECalculator
     model::MACEModel
 end
@@ -31,7 +31,7 @@ function species_channels(sys, model)
 end
 
 function prepare_mace!(workspace, sys, model, channels, reuse_topology)
-    any(AtomsBase.periodicity(sys)) && throw(ArgumentError("MACE milestone 1 requires a nonperiodic system"))
+    any(AtomsBase.periodicity(sys)) && throw(ArgumentError("MACE requires a nonperiodic system"))
     workgroups = workspace.workgroups
     rc = model.basis.cutoff
     if reuse_topology
@@ -115,17 +115,9 @@ end
 function run_layer_sites!(worker, fields, scratch, contracted, interaction, update, basis,
                           input, ::Val{O}, ::Val{D}, ::Val{Trace}) where {O,D,Trace}
     for site in worker
-        foreach(x -> fill!(x, 0), scratch.message)
         edges = Trace ? EdgeTrace[] : nothing
-        for k in 1:NI.neighbour_count(site)
-            NI.active(site, k) || continue
-            # PFW stores sender - receiver. e3nn sees receiver - sender.
-            d = -NI.displacement(site, k)
-            accumulate_edge!(scratch, interaction, basis, NL.neighbor_feature(site, k, input), d)
-            Trace && record_edge!(edges, site, k, d, scratch)
-        end
         z = NI.central_species(site)
-        density = interaction_density!(scratch, interaction, z)
+        density = site_density!(scratch, interaction, basis, site, input, edges)
         center = NL.central_feature(site, input)
         out = features(update.output)
         update_features!(out, contracted, update, density, center, z)
@@ -133,6 +125,18 @@ function run_layer_sites!(worker, fields, scratch, contracted, interaction, upda
         getproperty(fields, O)[ordinal] = out
         Trace && (getproperty(fields, D)[ordinal] = SiteTrace(copy(density), edges))
     end
+end
+
+function site_density!(scratch, interaction, basis, site, input, edges=nothing)
+    foreach(x -> fill!(x, 0), scratch.message)
+    for k in 1:NI.neighbour_count(site)
+        NI.active(site, k) || continue
+        # PFW stores sender - receiver. e3nn sees receiver - sender.
+        d = -NI.displacement(site, k)
+        accumulate_edge!(scratch, interaction, basis, NL.neighbor_feature(site, k, input), d)
+        isnothing(edges) || record_edge!(edges, site, k, d, scratch)
+    end
+    interaction_density!(scratch, interaction, NI.central_species(site))
 end
 
 function readout(stages, scalar_features)
@@ -144,15 +148,20 @@ function readout(stages, scalar_features)
     only(input)
 end
 
-function evaluate_mace(model, workgroups, channels, diagnostics)
+scalar_block(layer) = only(findall(ir -> ir.L == 0 && ir.parity == 1, layer.update.output))
+
+function forward_layers!(model, workgroups, diagnostics)
     publish_embedding!(workgroups, model)
     run_layer!(workgroups, model.layers[1], model.basis, Val(:embedding), Val(:layer1), Val(:trace1), diagnostics)
     run_layer!(workgroups, model.layers[2], model.basis, Val(:layer1), Val(:layer2), Val(:trace2), diagnostics)
+    nothing
+end
+
+function evaluate_mace(model, workgroups, channels, diagnostics)
+    forward_layers!(model, workgroups, diagnostics)
     layer1 = NL.export_field(workgroups, :layer1)
     layer2 = NL.export_field(workgroups, :layer2)
-    scalar1, scalar2 = map(model.layers) do layer
-        only(findall(ir -> ir.L == 0 && ir.parity == 1, layer.update.output))
-    end
+    scalar1, scalar2 = map(scalar_block, model.layers)
     raw1 = [readout(model.readouts[1], f[scalar1]) for f in layer1]
     raw2 = [readout(model.readouts[2], f[scalar2]) for f in layer2]
     node_reference = model.atomic_energies[channels]
@@ -167,15 +176,85 @@ function evaluate_mace(model, workgroups, channels, diagnostics)
        traces=deepcopy((NL.export_field(workgroups, :trace1), NL.export_field(workgroups, :trace2))))
 end
 
-function mace_forward(sys, calc, diagnostics; workspace=MACEWorkspace(), reuse_topology=false)
-    trylock(workspace.guard) || throw(ArgumentError("MACE workspace is active"))
+function with_mace_workspace(f, sys, calc; workspace=MACEWorkspace(), reuse_topology=false,
+                             parameters=nothing, kwargs...)
+    (isnothing(parameters) || parameters === NamedTuple()) ||
+        throw(ArgumentError("MACE uses the parameters supplied by its model"))
+    (!islocked(workspace.guard) && trylock(workspace.guard)) ||
+        throw(ArgumentError("MACE workspace is active"))
     try
         channels = species_channels(sys, calc.model)
         workgroups = prepare_mace!(workspace, sys, calc.model, channels, reuse_topology)
-        evaluate_mace(calc.model, workgroups, channels, diagnostics)
+        f(calc.model, workgroups, channels)
     finally
         unlock(workspace.guard)
     end
+end
+
+function mace_forward(sys, calc, diagnostics; kwargs...)
+    with_mace_workspace(sys, calc; kwargs...) do model, workgroups, channels
+        evaluate_mace(model, workgroups, channels, diagnostics)
+    end
+end
+
+function reverse_layer!(workgroups, layer, basis, readout, input::Val{I}, output::Val{O},
+                        in_bars, out_bars, seeds, forces, virial) where {I,O}
+    scalar = scalar_block(layer)
+    init_scratch() = LayerPullbackScratch(layer, basis, readout)
+    NL.foreach_worker!(workgroups, 1; site_inputs=(I,O), init_scratch) do worker
+        scratch = NL.get_scratch(worker)
+        reverse_layer_sites!(worker, layer, basis, readout, input, output, scalar, scratch,
+                             in_bars, out_bars, seeds, forces, virial)
+    end
+end
+
+function reverse_layer_sites!(worker, layer, basis, readout, input, output, scalar, scratch,
+                              in_bars, out_bars, seeds, forces, virial)
+    interaction, update = layer.interaction, layer.update
+    for site in worker
+        receiver = NL.central_sorted_index(site)
+        out_bar = if isnothing(out_bars)
+            foreach(x -> fill!(x, 0), scratch.site_bar)
+            scratch.site_bar
+        else
+            out_bars[receiver]
+        end
+        seed = seeds isa Real ? seeds : seeds[NI.central_index(site)]
+        seed_readout!(out_bar[scalar], scratch.readout, readout,
+                      NL.central_feature(site, output)[scalar], seed)
+        density = site_density!(scratch.forward, interaction, basis, site, input)
+        species = NI.central_species(site)
+        center_bar = isnothing(in_bars) ? nothing : in_bars[receiver]
+        update_pullback!(scratch.density_bar, scratch.contracted_bar, center_bar, update, density, species, out_bar)
+        interaction_pullback!(scratch.forward, interaction, scratch.density_bar, species)
+        for k in 1:NI.neighbour_count(site)
+            NI.active(site, k) || continue
+            sender = NL.neighbor_sorted_index(site, k)
+            sender_bar = isnothing(in_bars) ? nothing : in_bars[sender]
+            d = NI.displacement(site, k)
+            g = -edge_pullback!(scratch, interaction, basis, NL.neighbor_feature(site, k, input), sender_bar, -d)
+            if !isnothing(forces)
+                forces[receiver] += g
+                forces[sender] -= g
+            end
+            isnothing(virial) || (virial[] -= d * transpose(g))
+        end
+    end
+end
+
+# Readout seed arrays, when supplied, are in original atom order. The
+# production seeds are the scalar checkpoint energy scale for both layers.
+function reverse_mace!(model, workgroups; force=true, strain=true, seeds=(model.scale, model.scale))
+    n = length(workgroups.neighbours.p)
+    first, second = model.layers
+    layer1_bars = [features(first.update.output) for _ in 1:n]
+    forces = force ? zeros(SVector{3,Float64}, n) : nothing
+    virial = strain ? Ref(zero(SMatrix{3,3,Float64,9})) : nothing
+    reverse_layer!(workgroups, second, model.basis, model.readouts[2], Val(:layer1), Val(:layer2),
+                   layer1_bars, nothing, seeds[2], forces, virial)
+    reverse_layer!(workgroups, first, model.basis, model.readouts[1], Val(:embedding), Val(:layer1),
+                   nothing, layer1_bars, seeds[1], forces, virial)
+    (; forces=force ? forces[workgroups.neighbours.inverse] : nothing, virial=strain ? virial[] : nothing)
 end
 
 """
@@ -192,7 +271,69 @@ mace_diagnostics(sys, calc::MACECalculator; kwargs...) = mace_forward(sys, calc,
 
 AC.energy_unit(::MACECalculator) = u"eV"
 AC.length_unit(::MACECalculator) = u"Å"
+AC.promote_force_type(::AtomsBase.AbstractSystem{3}, ::MACECalculator) = SVector{3,typeof(0.0u"eV/Å")}
+AC.zero_energy(::AtomsBase.AbstractSystem{3}, ::MACECalculator) = 0.0u"eV"
+
+const MACEProperty = Union{AC.Energy,AC.Forces,AC.Virial}
+const ALL_MACE_PROPERTIES = (AC.Energy(), AC.Forces(), AC.Virial())
+
+function mace_properties(sys, calc, properties; kwargs...)
+    props = NL.normalize_properties(properties)
+    isempty(props) && return (;)
+    energy = NL.wants(AC.Energy, props)
+    force = NL.wants(AC.Forces, props)
+    strain = NL.wants(AC.Virial, props)
+    if !force && !strain
+        return (; energy=mace_forward(sys, calc, false; kwargs...) * AC.energy_unit(calc))
+    end
+    with_mace_workspace(sys, calc; kwargs...) do model, workgroups, channels
+        e = if energy
+            evaluate_mace(model, workgroups, channels, false)
+        else
+            forward_layers!(model, workgroups, false)
+        end
+        result = reverse_mace!(model, workgroups; force, strain)
+        merge(energy ? (; energy=e * AC.energy_unit(calc)) : (;),
+              force ? (; forces=result.forces .* AC.force_unit(calc)) : (;),
+              strain ? (; virial=result.virial * AC.energy_unit(calc)) : (;))
+    end
+end
+
 AC.potential_energy(sys::AtomsBase.AbstractSystem{3}, calc::MACECalculator; kwargs...) =
-    mace_forward(sys, calc, false; kwargs...) * AC.energy_unit(calc)
-AC.calculate(::Union{AC.Energy,Tuple{AC.Energy}}, sys::AtomsBase.AbstractSystem{3},
-             calc::MACECalculator; kwargs...) = (; energy=AC.potential_energy(sys, calc; kwargs...))
+    mace_properties(sys, calc, AC.Energy(); kwargs...).energy
+AC.forces(sys::AtomsBase.AbstractSystem{3}, calc::MACECalculator; kwargs...) =
+    mace_properties(sys, calc, AC.Forces(); kwargs...).forces
+AC.virial(sys::AtomsBase.AbstractSystem{3}, calc::MACECalculator; kwargs...) =
+    mace_properties(sys, calc, AC.Virial(); kwargs...).virial
+AC.energy_forces(sys::AtomsBase.AbstractSystem{3}, calc::MACECalculator; kwargs...) =
+    mace_properties(sys, calc, (AC.Energy(), AC.Forces()); kwargs...)
+AC.energy_forces_virial(sys::AtomsBase.AbstractSystem{3}, calc::MACECalculator; kwargs...) =
+    mace_properties(sys, calc, ALL_MACE_PROPERTIES; kwargs...)
+
+function add_mace_forces!(f, sys, calc, props; kwargs...)
+    length(f) == length(sys) || throw(DimensionMismatch("force destination must have one entry per atom"))
+    result = mace_properties(sys, calc, props; kwargs...)
+    f .+= result.forces
+    merge(result, (; forces=f))
+end
+
+AC.forces!(f::AbstractVector, sys::AtomsBase.AbstractSystem{3}, calc::MACECalculator; kwargs...) =
+    add_mace_forces!(f, sys, calc, AC.Forces(); kwargs...).forces
+AC.energy_forces!(f::AbstractVector, sys::AtomsBase.AbstractSystem{3}, calc::MACECalculator; kwargs...) =
+    add_mace_forces!(f, sys, calc, (AC.Energy(), AC.Forces()); kwargs...)
+AC.energy_forces_virial!(f::AbstractVector, sys::AtomsBase.AbstractSystem{3}, calc::MACECalculator; kwargs...) =
+    add_mace_forces!(f, sys, calc, ALL_MACE_PROPERTIES; kwargs...)
+
+for Properties in (MACEProperty, Tuple)
+    @eval begin
+        function AC.calculate(props::$Properties, sys::AtomsBase.AbstractSystem{3}, calc::MACECalculator;
+                              state=missing, kwargs...)
+            result = mace_properties(sys, calc, props; kwargs...)
+            ismissing(state) ? result : merge(result, (; state))
+        end
+        AC.calculate(props::$Properties, sys::AtomsBase.AbstractSystem{3}, calc::MACECalculator,
+                     parameters; state=nothing, kwargs...) = AC.calculate(props, sys, calc; parameters, state, kwargs...)
+        AC.calculate(props::$Properties, sys::AtomsBase.AbstractSystem{3}, calc::MACECalculator,
+                     parameters, state; kwargs...) = AC.calculate(props, sys, calc; parameters, state, kwargs...)
+    end
+end

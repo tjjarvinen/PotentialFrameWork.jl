@@ -1,5 +1,5 @@
 using PotentialFrameWork, Test, AtomsBase, Unitful, StaticArrays
-using LinearAlgebra: det, dot, norm
+using LinearAlgebra: I, det, dot, norm
 import AtomsCalculators
 
 const TestMACE = PotentialFrameWork.MACE
@@ -91,6 +91,85 @@ end
     @test b.energy == fresh.energy
     @test AtomsCalculators.potential_energy(sys, calc) == a.energy * u"eV"
     @test_throws ArgumentError M.mace_diagnostics(sys, calc; reuse_topology=true)
+
+    AC = AtomsCalculators
+    AC.Testing.test_energy_forces_virial(sys, calc)
+    props = (AC.Energy(), AC.Forces(), AC.Virial())
+    combined = AC.energy_forces_virial(sys, calc; workspace=ws)
+    @test combined == AC.calculate(props, sys, calc)
+    @test combined == (; energy=AC.potential_energy(sys, calc),
+        forces=AC.forces(sys, calc), virial=AC.virial(sys, calc))
+    @test AC.calculate((AC.Virial(), AC.Forces()), sys, calc) ==
+        (; forces=combined.forces, virial=combined.virial)
+    @test AC.calculate(AC.Energy(), sys, calc) == (; energy=combined.energy)
+    @test AC.calculate(props, sys, calc, nothing, :sentinel) == merge(combined, (; state=:sentinel))
+    @test_throws ArgumentError AC.calculate(props, sys, calc; parameters=(scale=2.0,))
+
+    force_matrix(result) = ustrip.(u"eV/Å", reduce(hcat, result.forces))
+    F = force_matrix(combined)
+    W = ustrip.(u"eV", combined.virial)
+    @test norm(sum(eachcol(F))) < 2e-14
+    rotated_combined = AC.energy_forces_virial(system(R*X), calc)
+    @test force_matrix(rotated_combined) ≈ R * F atol=2e-14 rtol=2e-14
+    @test ustrip.(u"eV", rotated_combined.virial) ≈ R * W * R' atol=2e-14 rtol=2e-14
+    permutation = [3, 1, 2]
+    permuted = AC.energy_forces_virial(system(X[:,permutation]), calc)
+    @test force_matrix(permuted) ≈ F[:,permutation] atol=2e-14 rtol=2e-14
+
+    # The fixture has linear radial networks, so either envelope placement
+    # gives identical energy and geometry derivatives.
+    model = calc.model
+    basis = model.basis
+    after_basis = M.RadialBasis(basis.cutoff, basis.frequencies, basis.prefactor, basis.cutoff_power, false)
+    after = M.MACECalculator(M.MACEModel(model.species, after_basis, model.layers, model.embedding,
+        model.readouts, model.atomic_energies, model.scale, model.shift))
+    after_result = AC.energy_forces_virial(sys, after)
+    @test after_result.energy == combined.energy
+    @test force_matrix(after_result) ≈ F atol=2e-14 rtol=2e-14
+    @test ustrip.(u"eV", after_result.virial) ≈ W atol=2e-14 rtol=2e-14
+
+    snapshot = copy(combined.forces)
+    reused = AC.energy_forces_virial(system(moved), calc; workspace=ws, reuse_topology=true)
+    @test reused == AC.energy_forces_virial(system(moved), calc)
+    @test combined.forces == snapshot
+    @test AC.potential_energy(sys, calc; workspace=ws) == combined.energy
+    @test AC.virial(sys, calc; workspace=ws, reuse_topology=true) == combined.virial
+    @test AC.forces(sys, calc; workspace=ws, reuse_topology=true) == snapshot
+
+    left = M.with_mace_workspace(sys, calc; workspace=ws, reuse_topology=true) do model, workgroups, _
+        M.forward_layers!(model, workgroups, false)
+        M.reverse_mace!(model, workgroups; strain=false, seeds=(0.0, [1.0, 0.0, 0.0])).forces
+    end
+    @test norm(left[3]) > 1e-3
+    energy(P) = ustrip(u"eV", AC.potential_energy(system(P), calc))
+    normal = [1.0 0 0; 0 0 0; 0 0 0]
+    shear = [0.0 0 0; 0 0 1; 0 1 0]
+    for (h, tol) in ((1e-4, 2e-7), (1e-5, 2e-9), (1e-6, 2e-9))
+        for i in CartesianIndices(X)
+            plus, minus = copy(X), copy(X)
+            plus[i] += h
+            minus[i] -= h
+            @test F[i] ≈ -(energy(plus) - energy(minus))/(2h) atol=tol rtol=0
+            if i[2] == 3
+                p = M.mace_diagnostics(system(plus), calc)
+                m = M.mace_diagnostics(system(minus), calc)
+                @test edges(p) == edges(a) == edges(m)
+                @test -left[3][i[1]] ≈ (p.readouts[2][1]-m.readouts[2][1])/(2h) atol=tol rtol=0
+            end
+        end
+        for A in (normal, shear)
+            @test sum(W .* A) ≈ -(energy((I+h*A)*X) - energy((I-h*A)*X))/(2h) atol=tol rtol=0
+        end
+    end
+
+    # A cubic contraction can contain a repeated factor and a zero factor.
+    term = M.ContractionTerm(1, (1, 1, 2), 1, 3.0)
+    db = zeros(2, 1)
+    M.contract_term_pullback!(db, term, reshape([2.0, 0.0], 2, 1), ones(1,1,1), 1, 1, 1.0)
+    @test vec(db) == [0.0, 12.0]
+    fill!(db, 0)
+    M.contract_term_pullback!(db, term, reshape([2.0, 5.0], 2, 1), ones(1,1,1), 1, 1, 1.0)
+    @test vec(db) == [60.0, 12.0]
 
     # A numerical fixture carries explicit dimensions and axis labels.
     mktempdir() do directory

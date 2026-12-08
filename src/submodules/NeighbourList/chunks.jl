@@ -313,17 +313,20 @@ for accessor in (:neighbour_species,:displacement,:active,:structural,:species_r
     @eval NI.$accessor(s::ChunkSite,k)=NI.$accessor(s.site,k)
 end
 site_ordinal(s::ChunkSite)=s.ordinal
-central_slot(s::ChunkSite)=searchsortedfirst(s.chunk.destinations,s.neighbours.inverse[NI.central_index(s)])
+central_sorted_index(s::ChunkSite)=s.chunk.centers[s.ordinal]
+function neighbor_sorted_index(s::ChunkSite,k)
+    j=s.site.environment.neighbours[edge_index(s.site,k)]
+    s.neighbours.inverse[j]
+end
+central_slot(s::ChunkSite)=searchsortedfirst(s.chunk.destinations,central_sorted_index(s))
 function neighbor_slot(s::ChunkSite,k)
     NI.active(s,k) || return 0
-    j=s.site.environment.neighbours[edge_index(s.site,k)]
-    searchsortedfirst(s.chunk.destinations,s.neighbours.inverse[j])
+    searchsortedfirst(s.chunk.destinations,neighbor_sorted_index(s,k))
 end
-central_feature(s::ChunkSite,::Val{name}) where name=getproperty(s.inputs,name)[s.neighbours.inverse[NI.central_index(s)]]
+central_feature(s::ChunkSite,::Val{name}) where name=getproperty(s.inputs,name)[central_sorted_index(s)]
 function neighbor_feature(s::ChunkSite,k,::Val{name}) where name
     NI.active(s,k) || throw(ArgumentError("inactive edges have no neighbor feature"))
-    j=s.site.environment.neighbours[edge_index(s.site,k)]
-    getproperty(s.inputs,name)[s.neighbours.inverse[j]]
+    getproperty(s.inputs,name)[neighbor_sorted_index(s,k)]
 end
 struct ChunkWorker{N,I,S,B}
     neighbours::N
