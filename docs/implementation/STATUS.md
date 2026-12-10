@@ -2343,3 +2343,28 @@ model and archive fingerprints, verification tolerances, dependency versions,
 and CPU load, allocation and timing measurements for the 64-, 216- and
 512-atom diamond cells. The [HDF5 schema](MACE-HDF5-SCHEMA.md) specifies
 the on-disk interchange format.
+
+## CPU MACE benchmarking — 10 December 2026
+
+The nine-fixture static suite includes three diamond cells, two supplied water
+snapshots, synthetic HCP Ti–Al–V, and three FCC Cu volumes. MP-0 Medium runs
+the full suite, MP-0 Small runs the profiled diamond and Cu pair, and MP-0b3
+Medium runs Ti–Al–V and compressed Cu. All FP64 Torch-MACE/PFW checks passed,
+including exact input and directed periodic image agreement. The matched
+Symmetrix CPU subset passed on diamond64, water0000 and compressed Cu with
+the FP64 compact export and 65,536 radial grid points.
+
+The 9950X baseline records the single-core public and prepared requests,
+median and sample spread, allocations and GC time, Julia stage sampling, and
+Linux hardware counters. The first candidate is batching the radial MLP and
+its reverse operations over a bounded edge tile. Those stages account for
+51–56% of sampled combined Small calls and 28–38% on the measured Medium
+cases. Medium products and adjoints account for 42% on reference Cu.
+The evaluator is unchanged.
+
+See the [benchmark guide and analysis](../../benchmark/cpu_mace/README.md)
+and [raw baseline data](../../benchmark/cpu_mace/results/2026-12-10-9950x/baseline.json)
+for reproduction commands, fixture and checkpoint hashes, matched timings
+and sample-level results. The MACE and checkpoint regressions passed 1,191
+assertions on Julia 1.13.5. Both optional replay commands passed a one-frame
+smoke test, and no consecutive multi-frame water trajectory was supplied.

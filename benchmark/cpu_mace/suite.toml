@@ -1,0 +1,22 @@
+[fixtures]
+diamond64 = { file = "diamond2.xyz", atoms = 64, composition = { C = 64 } }
+diamond216 = { file = "diamond3.xyz", atoms = 216, composition = { C = 216 } }
+diamond512 = { file = "diamond4.xyz", atoms = 512, composition = { C = 512 } }
+water0000 = { file = "water_0000.extxyz", atoms = 663, composition = { H = 442, O = 221 } }
+water0500 = { file = "water_0500.extxyz", atoms = 663, composition = { H = 442, O = 221 } }
+tialv = { file = "mace_hcp_tialv_250.extxyz", atoms = 250, composition = { Ti = 216, Al = 25, V = 9 } }
+cu_expanded = { file = "mace_fcc_cu_256_expanded.extxyz", atoms = 256, composition = { Cu = 256 } }
+cu_reference = { file = "mace_fcc_cu_256_reference.extxyz", atoms = 256, composition = { Cu = 256 } }
+cu_compressed = { file = "mace_fcc_cu_256_compressed.extxyz", atoms = 256, composition = { Cu = 256 } }
+
+[models]
+mace-mp-0-medium = ["diamond64", "diamond216", "diamond512", "water0000", "water0500", "tialv", "cu_expanded", "cu_reference", "cu_compressed"]
+mace-mp-0-small = ["diamond64", "cu_reference"]
+mace-mp-0b3-medium = ["tialv", "cu_compressed"]
+
+[profiles]
+mace-mp-0-medium = ["diamond64", "cu_reference", "cu_compressed"]
+mace-mp-0-small = ["diamond64", "cu_reference"]
+
+[symmetrix]
+cases = ["diamond64", "water0000", "cu_compressed"]
