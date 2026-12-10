@@ -66,41 +66,51 @@ function update_pullback!(density_bar, contracted_bar, center_bar, update, densi
     for b in eachindex(out_bar)
         mul!(contracted_bar[b], out_bar[b], update.mix[b])
         contract_pullback!(density_bar, update.orders[b], density, species, contracted_bar[b])
-        if !isnothing(center_bar) && !isnothing(update.residual)
-            mul!(center_bar[b], out_bar[b], view(update.residual[b], :, :, species), 1.0, 1.0)
+        if !isnothing(center_bar) && !isnothing(update.residual) && update.residual_input[b] != 0
+            mul!(center_bar[update.residual_input[b]], out_bar[b], view(update.residual[b], :, :, species), 1.0, 1.0)
         end
     end
 end
 
 function interaction_pullback!(scratch, interaction, density_bar, species)
     offset = 0
+    denominator_bar = 0.0
     for b in eachindex(interaction.density)
         p = scratch.post[b]
         q = view(density_bar, offset+1:offset+size(p, 1), :)
         if !isnothing(interaction.selector)
-            mul!(p, q, view(interaction.selector[b], :, :, species))
-            q = p
+            mul!(scratch.selected[b], q, view(interaction.selector[b], :, :, species))
+            q = scratch.selected[b]
         end
-        mul!(scratch.message[b], q, interaction.post[b], inv(interaction.average_neighbors), 0.0)
+        if !isnothing(interaction.density_weights)
+            denominator_bar -= dot(p, q) / scratch.denominator
+        end
+        for (m, target) in enumerate(interaction.post_targets)
+            target == b || continue
+            mul!(scratch.message[m], q, interaction.post[m], inv(scratch.denominator), 0.0)
+        end
         offset += size(p, 1)
     end
+    denominator_bar
 end
 
-function cutoff_derivative(basis, r)
-    r >= basis.cutoff && return 0.0
-    q = r / basis.cutoff
-    p = basis.cutoff_power
-    -p*(p+1)*(p+2)/2 * q^(p-1) * (1-q)^2 / basis.cutoff
+cutoff_derivative(basis, r) = cutoff_derivative(basis.cutoff, basis.cutoff_power, r)
+
+function cutoff_derivative(cutoff, p, r)
+    r >= cutoff && return 0.0
+    q = r / cutoff
+    -p*(p+1)*(p+2)/2 * q^(p-1) * (1-q)^2 / cutoff
 end
 
-function radial_pullback(basis, r, envelope, envelope_bar, radial_bar)
+function radial_pullback(basis, r, envelope, envelope_bar, radial_bar, sender, receiver)
     envelope_derivative = cutoff_derivative(basis, r)
+    distance, distance_derivative = transform_distance(basis.transform, r, sender, receiver)
     result = envelope_bar * envelope_derivative
     for k in eachindex(radial_bar)
         frequency = basis.frequencies[k]
-        s, c = sincos(frequency*r)
-        value = basis.prefactor * s / r
-        derivative = (basis.prefactor * frequency * c - value) / r
+        s, c = sincos(frequency*distance)
+        value = basis.prefactor * s / distance
+        derivative = (basis.prefactor * frequency * c - value) / distance * distance_derivative
         if basis.envelope_at_basis
             derivative = envelope*derivative + envelope_derivative*value
         end
@@ -178,24 +188,30 @@ function tensor_product_pullback!(scratch, interaction, radial, envelope)
         input_bar = scratch.lifted_bar[path.input]
         message_bar = forward.message[path.output]
         start = interaction.edge[path.harmonic].L^2
-        C = path.coefficients
-        for c in axes(input, 2), e in axes(C, 3), a in axes(C, 2), o in axes(C, 1)
-            k = path.radial_start+c-1
-            j = start+e
-            weight = C[o,a,e] * message_bar[o,c]
-            w = radial[k] * envelope
-            input_bar[a,c] += weight * forward.harmonic[j] * w
-            harmonic_bar[j] += weight * input[a,c] * w
-            radial_bar[k] += weight * input[a,c] * forward.harmonic[j]
+        @inbounds for term in path.terms
+            o, a = term.output, term.input
+            j = start+term.harmonic
+            h = forward.harmonic[j]
+            harmonic_seed = 0.0
+            for c in axes(input, 2)
+                k = path.radial_start+c-1
+                weight = term.coefficient * message_bar[o,c]
+                w = radial[k] * envelope
+                input_bar[a,c] += weight * h * w
+                harmonic_seed += weight * input[a,c] * w
+                radial_bar[k] += weight * input[a,c] * h
+            end
+            harmonic_bar[j] += harmonic_seed
         end
     end
     radial_bar
 end
 
 """Accumulate a sender feature cotangent and return the e3nn displacement cotangent."""
-function edge_pullback!(scratch, interaction, basis, sender, sender_bar, displacement)
+function edge_pullback!(scratch, interaction, basis, sender, sender_bar, displacement,
+                        sender_z, receiver_z, denominator_bar)
     forward = scratch.forward
-    r, envelope, radial = edge_intermediates!(forward, interaction, basis, displacement)
+    r, envelope, radial = edge_intermediates!(forward, interaction, basis, displacement, sender_z, receiver_z)
     lift_sender!(forward, interaction, sender)
     radial_bar = tensor_product_pullback!(scratch, interaction, radial, basis.envelope_at_basis ? 1.0 : envelope)
     envelope_bar = 0.0
@@ -209,7 +225,17 @@ function edge_pullback!(scratch, interaction, basis, sender, sender_bar, displac
         end
     end
     basis_bar = dense_pullback!(scratch.radial, interaction.radial, forward.radial)
+    if !isnothing(interaction.density_weights)
+        x = dot(interaction.density_weights, forward.radial)
+        density = tanh(x*x)
+        factor = denominator_bar * 2x * (1-density^2)
+        if !basis.envelope_at_basis
+            envelope_bar += denominator_bar * density
+            factor *= envelope
+        end
+        basis_bar .+= factor .* interaction.density_weights
+    end
     unit = displacement / r
-    radial_pullback(basis, r, envelope, envelope_bar, basis_bar) * unit +
+    radial_pullback(basis, r, envelope, envelope_bar, basis_bar, sender_z, receiver_z) * unit +
         harmonic_pullback(scratch.harmonic_bar, unit, r)
 end

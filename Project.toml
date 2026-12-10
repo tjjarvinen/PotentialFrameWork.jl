@@ -4,6 +4,8 @@ authors = ["Teemu Järvinen <teemu.j.jarvinen@gmail.com> and contributors"]
 version = "0.1.0-DEV"
 
 [deps]
+HDF5 = "f67ccb44-e63f-5c2f-98bd-6dc0ccc4ba2f"
+Pkg = "44cfe95a-1eb2-52ea-b672-e2afdf69b78f"
 KernelAbstractions = "63c18a36-062a-441e-b654-da1e3ab1ce7c"
 AcceleratedKernels = "6a4ca0a5-0e36-4168-a932-d9be78d558f1"
 SHA = "ea8e919c-243c-51af-8825-aaa63cd721ce"
@@ -37,6 +39,7 @@ PotentialFrameWorkChainRulesCoreExt = "ChainRulesCore"
 PotentialFrameWorkForwardDiffExt = "ForwardDiff"
 
 [compat]
+HDF5 = "0.17"
 AMDGPU = "2.8, 2.10"
 KernelAbstractions = "0.9.34, 0.10.3"
 AcceleratedKernels = "0.4.3, 0.5.10"

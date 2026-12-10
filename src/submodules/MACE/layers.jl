@@ -15,12 +15,40 @@ same_irrep(a::Irrep, b::Irrep) = a.L == b.L && a.parity == b.parity
 const Features = Vector{Matrix{Float64}}
 features(layout) = [zeros(components(ir), ir.channels) for ir in layout]
 
+struct TPTerm
+    output::Int
+    input::Int
+    harmonic::Int
+    coefficient::Float64
+end
+
 struct TPPath
     input::Int
     harmonic::Int
     output::Int
     radial_start::Int
-    coefficients::Array{Float64,3} # output × input × edge components
+    terms::Vector{TPTerm}
+end
+
+function TPPath(input, harmonic, output, radial_start, coefficients::Array{Float64,3})
+    terms = [TPTerm(Tuple(i)..., coefficients[i]) for i in findall(!iszero, coefficients)]
+    TPPath(input, harmonic, output, radial_start, terms)
+end
+
+struct AgnesiTransform
+    a::Float64
+    p::Float64
+    q::Float64
+    radii::Vector{Float64}
+end
+
+struct ZBLRepulsion
+    power::Int
+    coefficients::Vector{Float64}
+    decays::Vector{Float64}
+    radii::Vector{Float64}
+    inverse_screening::Matrix{Float64}
+    prefactors::Matrix{Float64}
 end
 
 struct RadialBasis
@@ -29,6 +57,21 @@ struct RadialBasis
     prefactor::Float64
     cutoff_power::Int
     envelope_at_basis::Bool
+    transform::Union{Nothing,AgnesiTransform}
+end
+RadialBasis(cutoff, frequencies, prefactor, power, at_basis) =
+    RadialBasis(cutoff, frequencies, prefactor, power, at_basis, nothing)
+
+transform_distance(::Nothing, r, sender, receiver) = (r, 1.0)
+
+function transform_distance(transform::AgnesiTransform, r, sender, receiver)
+    x = 2r / (transform.radii[sender] + transform.radii[receiver])
+    p, q = transform.p, transform.q
+    u = x^(q-p)
+    v = transform.a * x^q / (1 + u)
+    distance = inv(1 + v)
+    derivative = -distance^2 * v * (q - (q-p)*u/(1+u)) / r
+    distance, derivative
 end
 
 struct DenseStage
@@ -48,7 +91,13 @@ struct Interaction
     post::Vector{Matrix{Float64}}
     average_neighbors::Float64
     selector::Union{Nothing,Vector{Array{Float64,3}}}
+    post_targets::Vector{Int}
+    density_weights::Union{Nothing,Vector{Float64}}
 end
+
+Interaction(input, lifted, edge, message, density, lift, paths, radial, post, average, selector) =
+    Interaction(input, lifted, edge, message, density, lift, paths, radial, post, average,
+                selector, collect(eachindex(post)), nothing)
 
 struct ContractionTerm{D}
     output::Int
@@ -80,24 +129,30 @@ struct LocalUpdate
     orders::Vector{Vector{SupportedOrder}}
     mix::Vector{Matrix{Float64}}
     residual::Union{Nothing,Vector{Array{Float64,3}}}
+    residual_input::Vector{Int}
 end
+
+LocalUpdate(contracted, output, orders, mix, residual) =
+    LocalUpdate(contracted, output, orders, mix, residual, collect(eachindex(output)))
 
 struct MACELayer
     interaction::Interaction
     update::LocalUpdate
 end
 
-function cutoff_envelope(basis, r)
-    r >= basis.cutoff && return 0.0
-    q = r / basis.cutoff
-    p = basis.cutoff_power
+cutoff_envelope(basis, r) = cutoff_envelope(basis.cutoff, basis.cutoff_power, r)
+
+function cutoff_envelope(cutoff, p, r)
+    r >= cutoff && return 0.0
+    q = r / cutoff
     1 - ((p+1)*(p+2)/2)*q^p + p*(p+2)*q^(p+1) - (p*(p+1)/2)*q^(p+2)
 end
 
-function radial_basis!(out, basis, r)
+function radial_basis!(out, basis, r, sender=0, receiver=0)
     envelope = cutoff_envelope(basis, r)
+    distance, _ = transform_distance(basis.transform, r, sender, receiver)
     for k in eachindex(out)
-        value = basis.prefactor * (sin(basis.frequencies[k]*r) / r)
+        value = basis.prefactor * (sin(basis.frequencies[k]*distance) / distance)
         out[k] = basis.envelope_at_basis ? envelope * value : value
     end
     envelope
@@ -135,7 +190,7 @@ function harmonics!(out, d, r)
     out
 end
 
-struct InteractionScratch
+mutable struct InteractionScratch
     radial::Vector{Float64}
     harmonic::Vector{Float64}
     mlp::Vector{Vector{Float64}}
@@ -144,6 +199,7 @@ struct InteractionScratch
     post::Features
     selected::Features
     density::Matrix{Float64} # angular component (all blocks) × channel
+    denominator::Float64
 end
 
 function InteractionScratch(interaction, basis)
@@ -151,13 +207,13 @@ function InteractionScratch(interaction, basis)
     InteractionScratch(zeros(length(basis.frequencies)), zeros(sum(components, interaction.edge)),
         [zeros(size(stage.weights, 1)) for stage in interaction.radial],
         features(interaction.lifted), features(interaction.message), features(ir), features(ir),
-        zeros(sum(components, ir), first(ir).channels))
+        zeros(sum(components, ir), first(ir).channels), interaction.average_neighbors)
 end
 
-function edge_intermediates!(scratch, interaction, basis, displacement)
+function edge_intermediates!(scratch, interaction, basis, displacement, sender, receiver)
     r = norm(displacement)
     r > 0 || throw(DomainError(r, "MACE requires distinct positions on active edges"))
-    envelope = radial_basis!(scratch.radial, basis, r)
+    envelope = radial_basis!(scratch.radial, basis, r, sender, receiver)
     harmonics!(scratch.harmonic, displacement, r)
     input = scratch.radial
     for (out, stage) in zip(scratch.mlp, interaction.radial)
@@ -173,8 +229,12 @@ function lift_sender!(scratch, interaction, sender)
 end
 
 """Accumulate one sender's message into the receiving atom's interaction."""
-function accumulate_edge!(scratch, interaction, basis, sender, displacement)
-    _, envelope, radial = edge_intermediates!(scratch, interaction, basis, displacement)
+function accumulate_edge!(scratch, interaction, basis, sender, displacement, sender_z, receiver_z)
+    _, envelope, radial = edge_intermediates!(scratch, interaction, basis, displacement, sender_z, receiver_z)
+    if !isnothing(interaction.density_weights)
+        x = dot(interaction.density_weights, scratch.radial)
+        scratch.denominator += tanh(x*x) * (basis.envelope_at_basis ? 1.0 : envelope)
+    end
     basis.envelope_at_basis || (radial .*= envelope)
     lift_sender!(scratch, interaction, sender)
     for path in interaction.paths
@@ -182,10 +242,12 @@ function accumulate_edge!(scratch, interaction, basis, sender, displacement)
         output = scratch.message[path.output]
         # Harmonics use one channel per L and an L² prefix.
         start = interaction.edge[path.harmonic].L^2
-        C = path.coefficients
-        for c in axes(input, 2), e in axes(C, 3), a in axes(C, 2), o in axes(C, 1)
-            output[o,c] += C[o,a,e] * input[a,c] * scratch.harmonic[start+e] *
-                           radial[path.radial_start+c-1]
+        @inbounds for term in path.terms
+            o, a, e = term.output, term.input, term.harmonic
+            weight = term.coefficient * scratch.harmonic[start+e]
+            for c in axes(input, 2)
+                output[o,c] += weight * input[a,c] * radial[path.radial_start+c-1]
+            end
         end
     end
     nothing
@@ -193,11 +255,14 @@ end
 
 """Normalize the summed messages and pack the angular axis for the contraction."""
 function interaction_density!(scratch, interaction, species)
+    foreach(x -> fill!(x, 0), scratch.post)
+    normalization = inv(scratch.denominator)
+    for (b, target) in enumerate(interaction.post_targets)
+        mul!(scratch.post[target], scratch.message[b], transpose(interaction.post[b]), normalization, 1.0)
+    end
     offset = 0
     for b in eachindex(interaction.density)
         p = scratch.post[b]
-        mul!(p, scratch.message[b], transpose(interaction.post[b]),
-             inv(interaction.average_neighbors), 0.0)
         if !isnothing(interaction.selector)
             q = scratch.selected[b]
             mul!(q, p, transpose(view(interaction.selector[b], :, :, species)))
@@ -232,9 +297,30 @@ function update_features!(out, contracted, update, density, center, species)
     for b in eachindex(out)
         contract!(contracted[b], update.orders[b], density, species)
         mul!(out[b], contracted[b], transpose(update.mix[b]))
-        if !isnothing(update.residual)
-            mul!(out[b], center[b], transpose(view(update.residual[b], :, :, species)), 1.0, 1.0)
+        if !isnothing(update.residual) && update.residual_input[b] != 0
+            mul!(out[b], center[update.residual_input[b]], transpose(view(update.residual[b], :, :, species)), 1.0, 1.0)
         end
     end
     out
+end
+
+# Each directed image carries half the pair energy. The model scale is
+# applied alongside the learned readouts, before adding atomic references.
+function repulsion_edge(repulsion, r, sender, receiver)
+    cutoff = repulsion.radii[sender] + repulsion.radii[receiver]
+    r >= cutoff && return (0.0, 0.0)
+    inv_a = repulsion.inverse_screening[sender, receiver]
+    phi = dphi = 0.0
+    for (coefficient, decay) in zip(repulsion.coefficients, repulsion.decays)
+        slope = -decay * inv_a
+        value = coefficient * exp(slope*r)
+        phi += value
+        dphi += slope * value
+    end
+    envelope = cutoff_envelope(cutoff, repulsion.power, r)
+    envelope_derivative = cutoff_derivative(cutoff, repulsion.power, r)
+    prefactor = repulsion.prefactors[sender, receiver] / r
+    energy = prefactor * phi * envelope
+    derivative = prefactor * (dphi * envelope + phi * envelope_derivative) - energy/r
+    energy, derivative
 end
