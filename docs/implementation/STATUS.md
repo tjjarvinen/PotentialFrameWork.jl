@@ -2312,3 +2312,34 @@ passed 59,463 assertions on each version with four Julia threads. The
 [milestone report](CPU-MACE-MILESTONE-3.md) gives reproduction commands,
 fixture names, dependency versions, edge conventions, tolerances and
 allocation measurements.
+
+## CPU MACE milestone 4 — 10 December 2026
+
+The versioned HDF5 loader and serial Float64 AtomsCalculators path support
+the original MP-0 Small and Medium and MP-0b3 Medium checkpoints. The two
+Medium models carry vector features across layers and combine multiple message
+paths into matching irreps. MP-0b3 differentiates learned density normalization,
+the Agnesi transform and scaled ZBL repulsion through the existing position and
+cell reverse passes.
+
+Both Julia 1.10.14 and 1.13.4 passed the three full-checkpoint parity runs
+with 52, 52 and 71 per-structure assertions, respectively. All periodic image
+graphs and original-order displacements matched Python. Across the three
+models the largest energy, interaction, force and virial differences were
+`1.64e-11 eV`, `9.09e-13 eV`, `8.33e-13 eV/Å` and `2.06e-11 eV`.
+The local OFF23 Small path passed 631 ethanol and 142 periodic checks on
+each Julia version. The full package suite passed 59,470 assertions on each
+version with four Julia threads.
+
+The three MIT models are available through the
+[MACE-foundations GitHub release](https://github.com/tjjarvinen/PotentialFrameWork.jl/releases/tag/MACE-foundations).
+The active lazy artifact pins passed clean-cache public download and archive
+and tree hash checks on Julia 1.13.4. Each first use installed only the selected
+model and matched the local calculator exactly for energy, forces and virial.
+All three cached loads passed offline on Julia 1.10.14 and 1.13.4.
+
+See the [milestone report](CPU-MACE-MILESTONE-4.md) for reproduction commands,
+model and archive fingerprints, verification tolerances, dependency versions,
+and CPU load, allocation and timing measurements for the 64-, 216- and
+512-atom diamond cells. The [HDF5 schema](MACE-HDF5-SCHEMA.md) specifies
+the on-disk interchange format.

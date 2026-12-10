@@ -1,0 +1,24 @@
+# Published model archives from the MACE-foundations GitHub release.
+[mace-mp-0-small]
+git-tree-sha1 = "907345f47a24ee5acc629da4d52799a0eadd803c"
+lazy = true
+
+[[mace-mp-0-small.download]]
+url = "https://github.com/tjjarvinen/PotentialFrameWork.jl/releases/download/MACE-foundations/mace-mp-0-small.tar.gz"
+sha256 = "b79f25ddbea7fa0d88021d23180d07845a72bdcdd8de9c9f719f95bc47b9f959"
+
+[mace-mp-0-medium]
+git-tree-sha1 = "88e93e5d79777d041940ea224e2a942cf0c2a367"
+lazy = true
+
+[[mace-mp-0-medium.download]]
+url = "https://github.com/tjjarvinen/PotentialFrameWork.jl/releases/download/MACE-foundations/mace-mp-0-medium.tar.gz"
+sha256 = "f4b51e9db7889a1e2579db902036a1581b8b76a06cae4d477013e310f590bff8"
+
+[mace-mp-0b3-medium]
+git-tree-sha1 = "9c8f788db8cc5baadc7766debf4aefcbe6e99aec"
+lazy = true
+
+[[mace-mp-0b3-medium.download]]
+url = "https://github.com/tjjarvinen/PotentialFrameWork.jl/releases/download/MACE-foundations/mace-mp-0b3-medium.tar.gz"
+sha256 = "b55d5deddffcc63b35a49c95a932596a058d632c944f3529e9d57c955c05b223"

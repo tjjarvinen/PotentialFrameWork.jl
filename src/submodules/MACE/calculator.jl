@@ -7,7 +7,11 @@ struct MACEModel
     atomic_energies::Vector{Float64}
     scale::Float64
     shift::Float64
+    repulsion::Union{Nothing,ZBLRepulsion}
 end
+
+MACEModel(species, basis, layers, embedding, readouts, atomic, scale, shift) =
+    MACEModel(species, basis, layers, embedding, readouts, atomic, scale, shift, nothing)
 
 """Serial CPU Float64 two-layer MACE calculator for 3D AtomsBase systems.
 
@@ -139,15 +143,18 @@ function run_layer_sites!(worker, fields, scratch, contracted, interaction, upda
 end
 
 function site_density!(scratch, interaction, basis, site, input, edges=nothing)
+    scratch.denominator = isnothing(interaction.density_weights) ? interaction.average_neighbors : 1.0
+    z = NI.central_species(site)
     foreach(x -> fill!(x, 0), scratch.message)
     for k in 1:NI.neighbour_count(site)
         NI.active(site, k) || continue
         # PFW stores sender - receiver. e3nn sees receiver - sender.
         d = -NI.displacement(site, k)
-        accumulate_edge!(scratch, interaction, basis, NL.neighbor_feature(site, k, input), d)
+        accumulate_edge!(scratch, interaction, basis, NL.neighbor_feature(site, k, input), d,
+                         NI.neighbour_species(site, k), z)
         isnothing(edges) || record_edge!(edges, site, k, d, scratch)
     end
-    interaction_density!(scratch, interaction, NI.central_species(site))
+    interaction_density!(scratch, interaction, z)
 end
 
 function readout(stages, scalar_features)
@@ -168,20 +175,46 @@ function forward_layers!(model, workgroups, diagnostics)
     nothing
 end
 
-function evaluate_mace(model, workgroups, channels, diagnostics)
-    forward_layers!(model, workgroups, diagnostics)
+function repulsion_energy!(workgroups, repulsion)
+    NL.foreach_worker!(workgroups, 1; per_site=(repulsion=Float64,)) do worker
+        field = NL.get_buffers(worker).per_site.repulsion
+        for site in worker
+            energy = 0.0
+            z = NI.central_species(site)
+            for k in 1:NI.neighbour_count(site)
+                NI.active(site, k) || continue
+                r = norm(NI.displacement(site, k))
+                energy += first(repulsion_edge(repulsion, r, NI.neighbour_species(site, k), z))
+            end
+            field[NL.site_ordinal(site)] = energy
+        end
+    end
+    NL.export_field(workgroups, :repulsion)
+end
+
+function energy_terms(model, workgroups, channels)
     layer1 = NL.export_field(workgroups, :layer1)
     layer2 = NL.export_field(workgroups, :layer2)
     scalar1, scalar2 = map(scalar_block, model.layers)
     raw1 = [readout(model.readouts[1], f[scalar1]) for f in layer1]
     raw2 = [readout(model.readouts[2], f[scalar2]) for f in layer2]
     node_reference = model.atomic_energies[channels]
-    node_interaction = model.scale .* (raw1 .+ raw2) .+ model.shift
+    raw = raw1 .+ raw2
+    isnothing(model.repulsion) || (raw .+= repulsion_energy!(workgroups, model.repulsion))
+    node_interaction = model.scale .* raw .+ model.shift
     interaction_energy = sum(node_interaction)
     energy = sum(node_reference) + interaction_energy
-    diagnostics || return energy
-    (; energy, interaction_energy, node_energy=node_reference .+ node_interaction,
-       node_reference, node_interaction, readouts=(raw1, raw2),
+    (; energy, interaction_energy, node_reference, node_interaction, readouts=(raw1, raw2))
+end
+
+function evaluate_mace(model, workgroups, channels, diagnostics)
+    forward_layers!(model, workgroups, diagnostics)
+    terms = energy_terms(model, workgroups, channels)
+    diagnostics || return terms.energy
+    layer1 = NL.export_field(workgroups, :layer1)
+    layer2 = NL.export_field(workgroups, :layer2)
+    (; terms.energy, terms.interaction_energy, node_energy=terms.node_reference .+ terms.node_interaction,
+       terms.node_reference, terms.node_interaction, terms.readouts,
        features=deepcopy((layer1, layer2)),
        embedding=deepcopy.(NL.export_field(workgroups, :embedding)),
        traces=deepcopy((NL.export_field(workgroups, :trace1), NL.export_field(workgroups, :trace2))))
@@ -209,18 +242,18 @@ function mace_forward(sys, calc, diagnostics; kwargs...)
 end
 
 function reverse_layer!(workgroups, layer, basis, readout, input::Val{I}, output::Val{O},
-                        in_bars, out_bars, seeds, forces, virial) where {I,O}
+                        in_bars, out_bars, seeds, forces, virial, repulsion=nothing, scale=0.0) where {I,O}
     scalar = scalar_block(layer)
     init_scratch() = LayerPullbackScratch(layer, basis, readout)
     NL.foreach_worker!(workgroups, 1; site_inputs=(I,O), init_scratch) do worker
         scratch = NL.get_scratch(worker)
         reverse_layer_sites!(worker, layer, basis, readout, input, output, scalar, scratch,
-                             in_bars, out_bars, seeds, forces, virial)
+                             in_bars, out_bars, seeds, forces, virial, repulsion, scale)
     end
 end
 
 function reverse_layer_sites!(worker, layer, basis, readout, input, output, scalar, scratch,
-                              in_bars, out_bars, seeds, forces, virial)
+                              in_bars, out_bars, seeds, forces, virial, repulsion, scale)
     interaction, update = layer.interaction, layer.update
     for site in worker
         receiver = NL.central_sorted_index(site)
@@ -237,13 +270,19 @@ function reverse_layer_sites!(worker, layer, basis, readout, input, output, scal
         species = NI.central_species(site)
         center_bar = isnothing(in_bars) ? nothing : in_bars[receiver]
         update_pullback!(scratch.density_bar, scratch.contracted_bar, center_bar, update, density, species, out_bar)
-        interaction_pullback!(scratch.forward, interaction, scratch.density_bar, species)
+        denominator_bar = interaction_pullback!(scratch.forward, interaction, scratch.density_bar, species)
         for k in 1:NI.neighbour_count(site)
             NI.active(site, k) || continue
             sender = NL.neighbor_sorted_index(site, k)
             sender_bar = isnothing(in_bars) ? nothing : in_bars[sender]
             d = NI.displacement(site, k)
-            g = -edge_pullback!(scratch, interaction, basis, NL.neighbor_feature(site, k, input), sender_bar, -d)
+            sender_z = NI.neighbour_species(site, k)
+            g = -edge_pullback!(scratch, interaction, basis, NL.neighbor_feature(site, k, input),
+                                sender_bar, -d, sender_z, species, denominator_bar)
+            if !isnothing(repulsion)
+                r = norm(d)
+                g += (scale * last(repulsion_edge(repulsion, r, sender_z, species)) / r) * d
+            end
             # Self-images depend on the cell, with cancelling position derivatives.
             if !isnothing(forces) && receiver != sender
                 forces[receiver] += g
@@ -265,7 +304,7 @@ function reverse_mace!(model, workgroups; force=true, strain=true, seeds=(model.
     reverse_layer!(workgroups, second, model.basis, model.readouts[2], Val(:layer1), Val(:layer2),
                    layer1_bars, nothing, seeds[2], forces, virial)
     reverse_layer!(workgroups, first, model.basis, model.readouts[1], Val(:embedding), Val(:layer1),
-                   nothing, layer1_bars, seeds[1], forces, virial)
+                   nothing, layer1_bars, seeds[1], forces, virial, model.repulsion, model.scale)
     (; forces=force ? forces[workgroups.neighbours.inverse] : nothing, virial=strain ? virial[] : nothing)
 end
 

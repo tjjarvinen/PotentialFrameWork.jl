@@ -139,6 +139,12 @@ def export_layer(fixture, i, interaction, product, elements):
     ):
         for b, matrix in enumerate(channel_maps(module, species), 1):
             fixture.array(prefix + f"{key}{b}", matrix, ["out_channel", "in_channel", "species"])
+    export_layer_coefficients(fixture, i, interaction, product)
+
+
+def export_layer_coefficients(fixture, i, interaction, product):
+    prefix = f"layer{i}_"
+    tp = interaction.conv_tp
     # Recover the *effective* component coefficients from the serialized e3nn
     # primitive. This also captures any normalization folded into its code.
     paths = []

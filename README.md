@@ -324,7 +324,7 @@ Run `julia --project -e 'using Pkg; Pkg.test()'`. See
 [implementation status and measured limitations](docs/implementation/STATUS.md).
 The independent all-pairs oracle, derivatives, pair ownership, actual write
 footprints, widths/precisions and repeated threaded evaluations are tested.
-MACE layers, GPU execution, MPI and long-range forces remain separate phases.
+GPU execution, MPI and long-range forces remain separate phases for this interface.
 
 The supplied TiAl ACE model is available through a versioned resolved export:
 
@@ -447,3 +447,11 @@ oracles, quick/full benchmarks and CPU SIMD inspection are in
 [benchmark/gpu_ace/README.md](benchmark/gpu_ace/README.md).
 
 CPU SIMD measurements and generated-code evidence: [GPU ACE audit](docs/gpu_ace_cpu_simd_audit.md).
+
+## CPU MACE foundation models
+
+`PotentialFrameWork.MACE.load_model(path)` loads a converted HDF5 checkpoint
+as a serial Float64 AtomsCalculators calculator. Use
+`MACE.foundation_model(model_id)` to install the selected model on first use
+and load it from cache on subsequent calls. See the [milestone report](docs/implementation/CPU-MACE-MILESTONE-4.md)
+for model IDs, the conversion workflow and verification results.

@@ -238,3 +238,30 @@ end
         @test_throws ArgumentError M.read_array(fixture, "missing", Float64, ("a",))
     end
 end
+
+@testset "MACE HDF5 file validation" begin
+    M = TestMACE
+    H = M.HDF5
+    @test_throws ArgumentError M.foundation_model("unknown-checkpoint")
+    mktempdir() do directory
+        path = joinpath(directory, "fixture.h5")
+        expected = [Float64(100i+10j+k) for i in 1:2, j in 1:3, k in 1:4]
+        H.h5open(path, "w") do file
+            attrs = H.attributes(file)
+            attrs["model_id"] = "test-model"
+            attrs["schema"] = "pfw-mace"
+            attrs["schema_version"] = Int64(2)
+            file["tensor"] = permutedims(expected, (3,2,1))
+            H.attributes(file["tensor"])["axes"] = "i,j,k"
+        end
+        @test_throws ArgumentError M.load_model(path)
+        H.h5open(path, "r") do file
+            fixture = M.ModelFile(file, "test-model")
+            @test M.model_array(fixture, "tensor", Float64, ("i","j","k"), (2,3,4)) == expected
+            @test_throws ArgumentError M.model_array(fixture, "tensor", Int64, ("i","j","k"))
+            @test_throws ArgumentError M.model_array(fixture, "tensor", Float64, ("k","j","i"))
+            @test_throws ArgumentError M.model_array(fixture, "tensor", Float64, ("i","j","k"), (4,3,2))
+            @test_throws ArgumentError M.model_array(fixture, "missing", Float64, ("i","j","k"))
+        end
+    end
+end
