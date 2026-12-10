@@ -50,3 +50,7 @@ raw time/allocation samples, stage medians, hardware/settings and the lower medi
 geometry method. It does not measure potential callbacks or force accumulation;
 complete real-potential benchmarks remain necessary for production decisions.
 Set `io=nothing` for programmatic use. Cutoffs may also be numeric Å values.
+
+The [CPU MACE baseline](cpu_mace/README.md) compares FP64 PFW and Torch-MACE
+on nine fixed periodic fixtures, with a separate Symmetrix subset and
+profiling runs.
