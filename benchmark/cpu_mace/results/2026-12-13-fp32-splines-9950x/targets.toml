@@ -1,0 +1,12 @@
+# Milestone absolute tolerances declared before evaluating FP32.
+# The historical spline gates measure FP64 approximation fidelity and use
+# much tighter tolerances. The per-atom and nearby-difference gates here
+# resolve sub-meV energy changes. Force and virial gates allow for repeated
+# edge, channel and site reductions, with a larger absolute budget for the
+# extensive virial. RMS gates bound typical errors and maxima bound outliers.
+interaction_eV_per_atom = 0.0001
+nearby_delta_eV = 0.0005
+force_rms_eV_per_A = 0.0001
+force_max_eV_per_A = 0.0005
+virial_rms_eV = 0.005
+virial_max_eV = 0.02

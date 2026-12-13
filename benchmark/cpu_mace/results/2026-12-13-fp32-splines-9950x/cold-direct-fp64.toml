@@ -1,0 +1,13 @@
+cpu_affinity = "pid 3's current affinity list: 6"
+
+[model_load]
+gc_seconds = 0.103005746
+seconds = 2.424632053
+bytes = 436667272
+compile_seconds = 2.331559921
+
+[first_public_direct_fp64]
+gc_seconds = 0.610638376
+seconds = 8.749242534
+bytes = 3099802032
+compile_seconds = 8.010224233

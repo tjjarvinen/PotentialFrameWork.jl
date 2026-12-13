@@ -1,0 +1,139 @@
+Julia 1.13.5, reference 0.3.14 / PyTorch 2.8.0+rocm6.4 / e3nn 0.4.4
+
+ethanol / reference edges maximum absolute errors
+embedding                  0.0
+displacements 1            0.0
+edge harmonics 1           1.5543122344752192e-15
+radial basis 1             6.661338147750939e-16
+radial MLP 1               3.164135620181696e-15
+contraction input 1        3.885780586188048e-16
+layer output 1             2.220446049250313e-15
+readout 1 (eV)             5.329070518200751e-15
+displacements 2            0.0
+edge harmonics 2           1.5543122344752192e-15
+radial basis 2             6.661338147750939e-16
+radial MLP 2               1.7208456881689926e-15
+contraction input 2        9.992007221626409e-16
+layer output 2             1.7763568394002505e-15
+readout 2 (eV)             8.881784197001252e-16
+atomic reference (eV)      0.0
+atomic interaction (eV)    5.329070518200751e-15
+per-atom energy (eV)       0.0
+interaction energy (eV)    0.0
+total energy (eV)          0.0
+forces (eV/Å)              3.885780586188048e-15
+virial (eV)                6.2727600891321345e-15
+
+ethanol / PFW graph maximum absolute errors
+embedding                  0.0
+displacements 1            0.0
+edge harmonics 1           1.5543122344752192e-15
+radial basis 1             6.661338147750939e-16
+radial MLP 1               3.164135620181696e-15
+contraction input 1        3.885780586188048e-16
+layer output 1             2.220446049250313e-15
+readout 1 (eV)             5.329070518200751e-15
+displacements 2            0.0
+edge harmonics 2           1.5543122344752192e-15
+radial basis 2             6.661338147750939e-16
+radial MLP 2               1.7208456881689926e-15
+contraction input 2        9.992007221626409e-16
+layer output 2             1.7763568394002505e-15
+readout 2 (eV)             8.881784197001252e-16
+atomic reference (eV)      0.0
+atomic interaction (eV)    5.329070518200751e-15
+per-atom energy (eV)       0.0
+interaction energy (eV)    0.0
+total energy (eV)          0.0
+forces (eV/Å)              3.885780586188048e-15
+virial (eV)                6.2727600891321345e-15
+force FD h=0.0001          2.1080604295509175e-7
+virial FD h=0.0001         1.1542389816154852e-6
+force FD h=1.0e-5          3.1802051658758046e-8
+virial FD h=1.0e-5         3.556049843478348e-8
+force FD h=1.0e-6          4.076415437981318e-7
+virial FD h=1.0e-6         1.608661831797864e-7
+force rotation covariance  1.021405182655144e-14
+virial rotation covariance 1.587618925213974e-14
+
+perturbed / reference edges maximum absolute errors
+embedding                  0.0
+displacements 1            0.0
+edge harmonics 1           1.5543122344752192e-15
+radial basis 1             6.661338147750939e-16
+radial MLP 1               3.164135620181696e-15
+contraction input 1        4.996003610813204e-16
+layer output 1             2.6645352591003757e-15
+readout 1 (eV)             5.329070518200751e-15
+displacements 2            0.0
+edge harmonics 2           1.5543122344752192e-15
+radial basis 2             6.661338147750939e-16
+radial MLP 2               1.7208456881689926e-15
+contraction input 2        9.367506770274758e-16
+layer output 2             1.7763568394002505e-15
+readout 2 (eV)             8.881784197001252e-16
+atomic reference (eV)      0.0
+atomic interaction (eV)    4.440892098500626e-15
+per-atom energy (eV)       3.552713678800501e-15
+interaction energy (eV)    0.0
+total energy (eV)          0.0
+forces (eV/Å)              3.58046925441613e-15
+virial (eV)                5.051514762044462e-15
+
+perturbed / PFW graph maximum absolute errors
+embedding                  0.0
+displacements 1            0.0
+edge harmonics 1           1.5543122344752192e-15
+radial basis 1             6.661338147750939e-16
+radial MLP 1               3.164135620181696e-15
+contraction input 1        4.996003610813204e-16
+layer output 1             2.6645352591003757e-15
+readout 1 (eV)             5.329070518200751e-15
+displacements 2            0.0
+edge harmonics 2           1.5543122344752192e-15
+radial basis 2             6.661338147750939e-16
+radial MLP 2               1.7208456881689926e-15
+contraction input 2        9.367506770274758e-16
+layer output 2             1.7763568394002505e-15
+readout 2 (eV)             8.881784197001252e-16
+atomic reference (eV)      0.0
+atomic interaction (eV)    4.440892098500626e-15
+per-atom energy (eV)       3.552713678800501e-15
+interaction energy (eV)    0.0
+total energy (eV)          0.0
+forces (eV/Å)              3.58046925441613e-15
+virial (eV)                5.051514762044462e-15
+force FD h=0.0001          2.2778535113676668e-7
+virial FD h=0.0001         1.1522774497896293e-6
+force FD h=1.0e-5          3.862120222936083e-8
+virial FD h=1.0e-5         1.9956546026822508e-8
+force FD h=1.0e-6          3.967581030384082e-7
+virial FD h=1.0e-6         2.565604468873772e-7
+force rotation covariance  9.2148511043888e-15
+virial rotation covariance 1.3711254354120683e-14
+
+perturbed / refreshed PFW graph maximum absolute errors
+embedding                  0.0
+displacements 1            0.0
+edge harmonics 1           1.5543122344752192e-15
+radial basis 1             6.661338147750939e-16
+radial MLP 1               3.164135620181696e-15
+contraction input 1        4.996003610813204e-16
+layer output 1             2.6645352591003757e-15
+readout 1 (eV)             5.329070518200751e-15
+displacements 2            0.0
+edge harmonics 2           1.5543122344752192e-15
+radial basis 2             6.661338147750939e-16
+radial MLP 2               1.7208456881689926e-15
+contraction input 2        9.367506770274758e-16
+layer output 2             1.7763568394002505e-15
+readout 2 (eV)             8.881784197001252e-16
+atomic reference (eV)      0.0
+atomic interaction (eV)    4.440892098500626e-15
+per-atom energy (eV)       3.552713678800501e-15
+interaction energy (eV)    0.0
+total energy (eV)          0.0
+total energy change (eV)   0.0
+interaction change (eV)    0.0
+Test Summary:                 | Pass  Total   Time
+OFF23 Small ethanol reference |  631    631  14.0s

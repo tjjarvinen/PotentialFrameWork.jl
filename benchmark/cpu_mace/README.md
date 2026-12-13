@@ -411,3 +411,14 @@ compare direct-radial FP64 and FP32 models with FP64 input geometry,
 density replay and both public and prepared requests. The
 [commands](results/2026-12-13-fp32-9950x/reproduce.md) reproduce the
 accuracy, latency and sender projection comparisons.
+
+## FP32 spline comparison
+
+The MP-0 Medium comparison regenerates PFW direct and spline rows in both
+precisions, the stock Torch-MACE FP32 row and the Symmetrix-XL CPU spline
+rows. It uses direct PFW FP64 as the numerical reference, verifies directed
+periodic images and applies the PR #29 structure targets. The run includes
+a same-knot precision diagnostic, the nearby water displacement, sparse
+dimers and the MP-0b3 compressed-Cu virial regression.
+[Results and raw samples](results/2026-12-13-fp32-splines-9950x/results.md) ·
+[Reproduction commands](results/2026-12-13-fp32-splines-9950x/reproduce.md)

@@ -415,7 +415,7 @@ Each active image has its own trace and shares the features of its underlying at
 Topology reuse requires a nonperiodic system and prepared graph. The caller
 guarantees the same atom identities, cell-list mapping and active cutoff edges.
 Both layers are recomputed from refreshed positions. Spline calculators trace
-the exact radial network of their frozen checkpoint for diagnostics.
+the direct radial networks of their frozen runtime model for diagnostics.
 """
 mace_diagnostics(sys, calc::MACECalculator; kwargs...) = mace_forward(sys, calc, true; kwargs...)
 

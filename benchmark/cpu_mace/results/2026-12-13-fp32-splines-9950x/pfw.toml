@@ -1,0 +1,3159 @@
+[metadata]
+model_sha256 = "83a9abb43ad93768cdffea9d0fa7b79d391cb254954d3a0c20556cb156538fce"
+compute_dtype = "matched FP64 and FP32"
+cpu_affinity = "pid 7's current affinity list: 10"
+density_policy = "replay"
+cpu = "znver5"
+julia = "1.13.5"
+julia_threads = 1
+target_file = "benchmark/cpu_mace/results/2026-12-13-fp32-9950x/targets.toml"
+blas = "LBTConfig([ILP64] libopenblas64_.so)"
+blas_threads = 1
+os = "Linux"
+metal_checkpoint_sha256 = "2f2be696351ac9e94fbe01cdfb6f017679acdbd2db7645209ef55fec9826b012"
+model_id = "mace-mp-0-medium"
+topology = "reuse_topology=false on end-to-end calls; immutable geometry in prepared calls"
+metal_model_sha256 = "8dcf82b43f587f3a8f326f9c0142dc498c0d9822dbdfc0ea1fdd42435818d134"
+checkpoint_sha256 = "01bfe22100139f424713cf921144e5509cbe353d67aa9fa1be9c6e1e0ed35845"
+backend = "PFW"
+arch = "x86_64"
+projection_layers = [1, 2]
+
+    [metadata.packages]
+    AtomsBase = "0.5.3"
+    PotentialFrameWork = "0.1.0-DEV"
+    ExtXYZ = "0.4.4"
+    AtomsCalculators = "0.2.3"
+    HDF5 = "0.17.5"
+
+    [metadata.setup]
+        [metadata.setup.medium_load]
+        gc_seconds = 0.082900556
+        seconds = 2.33707678
+        bytes = 411018600
+        compile_seconds = 2.305912379
+
+        [metadata.setup.spline_fp64]
+        gc_seconds = 1.082027832
+        seconds = 35.058977044
+        bytes = 5809358112
+        calibration = ["diamond64", "water0000", "cu_compressed"]
+        compile_seconds = 1.183036741
+        peak_rss_kib = 2203988
+        max_bytes = 1073741824
+
+            [metadata.setup.spline_fp64.spline]
+            derivative_atol = 2.0e-6
+            radial_sha256 = "8dbad628fae950d102cfebcf29768eb5d5b8d8d46738c042f1d29d596236d7db"
+            value_errors = [7.980816008057445e-10, 6.500471272374853e-10]
+            table_representatives = [[1, 1]]
+            radial_atol = 1.0e-9
+            runtime_precision = "Float64"
+            tables_per_layer = 1
+            derivative_errors = [1.9987980977020925e-6, 1.9999089317934704e-6]
+            checkpoint_sha256 = "01bfe22100139f424713cf921144e5509cbe353d67aa9fa1be9c6e1e0ed35845"
+            table_bytes = 845233464
+            distance_domain = [0.65, 6.0]
+            intervals = [[12710], [15539]]
+            species = [1, 6, 8, 29]
+            source_precision = "Float64"
+
+                [[metadata.setup.spline_fp64.spline.structure_errors]]
+                force = 2.2311397174235026e-10
+                virial = 9.734577588460525e-10
+                energy = 0.0
+                interaction = 3.730349362740526e-14
+                [[metadata.setup.spline_fp64.spline.structure_errors]]
+                force = 6.342992797669922e-11
+                virial = 1.1116014775325311e-9
+                energy = 1.3642420526593924e-12
+                interaction = 1.3322676295501878e-12
+                [[metadata.setup.spline_fp64.spline.structure_errors]]
+                force = 3.752853277352703e-15
+                virial = 7.1236172516364604e-9
+                energy = 2.2737367544323206e-13
+                interaction = 2.4513724383723456e-13
+
+                [metadata.setup.spline_fp64.spline.structure_tolerances]
+                force = [3.0e-9, 2.0e-11]
+                virial = [3.0e-9, 2.0e-11]
+                energy = [2.0e-8, 0.0]
+                interaction = [3.0e-9, 2.0e-11]
+
+        [metadata.setup.medium_direct_fp32]
+        gc_seconds = 0.018190811
+        seconds = 0.964297467
+        bytes = 88025032
+        compile_seconds = 0.944110788
+
+        [metadata.setup.spline_fp64_same_fp32_knots]
+        gc_seconds = 0.018817155
+        seconds = 0.589027581
+        bytes = 110548656
+        compile_seconds = 0.562005285
+
+        [metadata.setup.spline_fp32]
+        gc_seconds = 0.45954571
+        seconds = 7.308225015
+        bytes = 2121446616
+        calibration = ["diamond64"]
+        compile_seconds = 5.094177016
+        peak_rss_kib = 1470940
+        max_bytes = 1073741824
+
+            [metadata.setup.spline_fp32.spline]
+            derivative_atol = 0.0035
+            radial_sha256 = "8dbad628fae950d102cfebcf29768eb5d5b8d8d46738c042f1d29d596236d7db"
+            value_errors = [9.076000770846804e-5, 8.779107791027135e-5]
+            table_representatives = [[1, 1]]
+            radial_atol = 0.00012
+            runtime_precision = "Float32"
+            tables_per_layer = 1
+            derivative_errors = [0.0034666796751707807, 0.003471629400223719]
+            checkpoint_sha256 = "01bfe22100139f424713cf921144e5509cbe353d67aa9fa1be9c6e1e0ed35845"
+            table_bytes = 22042056
+            distance_domain = [0.65, 6.0]
+            intervals = [[674], [803]]
+            species = [1, 6, 8, 29]
+            source_precision = "Float64"
+
+                [[metadata.setup.spline_fp32.spline.structure_errors]]
+                force = 3.702507990865911e-5
+                virial = 0.000583193036703733
+                energy = 9.641639621804643e-5
+                interaction = 3.5026490685652334e-6
+
+                [metadata.setup.spline_fp32.spline.structure_tolerances]
+                force = [0.0005, 0.0]
+                virial = [0.02, 0.0]
+                energy = [0.0064, 0.0]
+                interaction = [0.0064, 0.0]
+
+        [metadata.setup.metal_load]
+        gc_seconds = 0.0
+        seconds = 0.171761337
+        bytes = 189767208
+        compile_seconds = 0.135135891
+
+        [metadata.setup.0b3_spline_fp32]
+        gc_seconds = 0.016139903
+        seconds = 3.081562271
+        bytes = 182166968
+        compile_seconds = 0.139270178
+
+            [metadata.setup.0b3_spline_fp32.spline]
+            derivative_atol = 8.0e-5
+            radial_sha256 = "8cb8d1cf03c3d5ee5125edbf2d69b3adc949f549fdaf15a568185605ac5743a2"
+            value_errors = [3.104690565081114e-6, 2.954134002308706e-6]
+            table_representatives = [[29, 29]]
+            radial_atol = 5.0e-6
+            runtime_precision = "Float32"
+            tables_per_layer = 1
+            derivative_errors = [7.751544876910543e-5, 7.998116290064416e-5]
+            checkpoint_sha256 = "2f2be696351ac9e94fbe01cdfb6f017679acdbd2db7645209ef55fec9826b012"
+            table_bytes = 5116808
+            distance_domain = [1.8, 6.0]
+            intervals = [[224], [157]]
+            species = [29]
+            source_precision = "Float64"
+
+                [[metadata.setup.0b3_spline_fp32.spline.structure_errors]]
+                force = 1.5865090591508918e-6
+                virial = 0.16732497792600043
+                energy = 0.0004235795161093847
+                interaction = 0.000456549984846788
+
+                [metadata.setup.0b3_spline_fp32.spline.structure_tolerances]
+                force = [0.0005, 0.0]
+                virial = [0.25, 0.0]
+                energy = [0.0256, 0.0]
+                interaction = [0.0256, 0.0]
+
+    [metadata.thread_env]
+    OMP_NUM_THREADS = "1"
+    MKL_NUM_THREADS = "1"
+    OPENBLAS_NUM_THREADS = "1"
+
+    [metadata.targets]
+    virial_max_eV = 0.02
+    interaction_eV_per_atom = 0.0001
+    force_max_eV_per_A = 0.0005
+    force_rms_eV_per_A = 0.0001
+    virial_rms_eV = 0.005
+    nearby_delta_eV = 0.0005
+
+[[results]]
+configuration = "direct_fp64"
+image_graph_equal = true
+total_addition_rounding_eV = 3.552713678800501e-15
+interaction_error_eV = 0.0
+total_error_eV = 0.0
+atoms = 64
+public_prepared_equal = true
+fixture = "diamond64"
+interaction_eV_per_atom = 0.0
+force_max_eV_per_A = 0.0
+virial_max_eV = 0.0
+reference_error_eV = 0.0
+boundary = "public"
+edges = 10010
+pass = true
+virial_rms_eV = 0.0
+force_rms_eV_per_A = 0.0
+
+    [results.actual]
+    total_eV = -547.2149304390725
+    reference_eV = -537.9567072174904
+    interaction_eV = -9.258223221582174
+
+    [results.reference]
+    total_eV = -547.2149304390725
+    reference_eV = -537.9567072174904
+    interaction_eV = -9.258223221582174
+[[results]]
+configuration = "direct_fp64"
+image_graph_equal = true
+total_addition_rounding_eV = 3.552713678800501e-15
+interaction_error_eV = 0.0
+total_error_eV = 0.0
+atoms = 64
+public_prepared_equal = true
+fixture = "diamond64"
+interaction_eV_per_atom = 0.0
+force_max_eV_per_A = 0.0
+virial_max_eV = 0.0
+reference_error_eV = 0.0
+boundary = "shared prepared FP64 graph"
+edges = 10010
+pass = true
+virial_rms_eV = 0.0
+force_rms_eV_per_A = 0.0
+
+    [results.actual]
+    total_eV = -547.2149304390725
+    reference_eV = -537.9567072174904
+    interaction_eV = -9.258223221582174
+
+    [results.reference]
+    total_eV = -547.2149304390725
+    reference_eV = -537.9567072174904
+    interaction_eV = -9.258223221582174
+[[results]]
+image_graph_equal = true
+workspace_bytes = 1849024
+n = 3
+median_allocated_bytes = 1.44272e6
+retained_density_bytes = 0
+atoms = 64
+fixture = "diamond64"
+allocations = [6119.0, 6119.0, 6119.0]
+median_gc_s = 0.0
+atom_projection_bytes = 262144
+atom_projection_bytes_per_atom = 4096
+boundary = "public timing"
+configuration = "direct_fp64"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 0.657907875
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+public_prepared_equal = true
+min_s = 0.652811554
+bytes = [1.44272e6, 1.44272e6, 1.44272e6]
+median_allocations = 6119.0
+max_s = 0.658212225
+edges = 10010
+seconds = [0.652811554, 0.657907875, 0.658212225]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 0.659430871
+    bytes = 3638760
+    compile_seconds = 0.0
+[[results]]
+image_graph_equal = true
+workspace_bytes = 1849024
+n = 3
+median_allocated_bytes = 1.2956e6
+retained_density_bytes = 0
+atoms = 64
+fixture = "diamond64"
+allocations = [3554.0, 3554.0, 3554.0]
+median_gc_s = 0.0
+atom_projection_bytes = 262144
+atom_projection_bytes_per_atom = 4096
+boundary = "prepared timing"
+configuration = "direct_fp64"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 0.653718428
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+public_prepared_equal = true
+min_s = 0.650743446
+bytes = [1.2956e6, 1.2956e6, 1.2956e6]
+median_allocations = 3554.0
+max_s = 0.654059979
+edges = 10010
+seconds = [0.654059979, 0.650743446, 0.653718428]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 0.686540297
+    bytes = 2484896
+    compile_seconds = 0.036452942
+[[results]]
+configuration = "direct_fp64"
+image_graph_equal = true
+total_addition_rounding_eV = -1.2789769243681803e-13
+interaction_error_eV = 0.0
+total_error_eV = 0.0
+atoms = 663
+public_prepared_equal = true
+fixture = "water0000"
+interaction_eV_per_atom = 0.0
+force_max_eV_per_A = 0.0
+virial_max_eV = 0.0
+reference_error_eV = 0.0
+boundary = "public"
+edges = 50006
+pass = true
+virial_rms_eV = 0.0
+force_rms_eV_per_A = 0.0
+
+    [results.actual]
+    total_eV = -3207.0443673511227
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.740196250649788
+
+    [results.reference]
+    total_eV = -3207.0443673511227
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.740196250649788
+[[results]]
+configuration = "direct_fp64"
+image_graph_equal = true
+total_addition_rounding_eV = -1.2789769243681803e-13
+interaction_error_eV = 0.0
+total_error_eV = 0.0
+atoms = 663
+public_prepared_equal = true
+fixture = "water0000"
+interaction_eV_per_atom = 0.0
+force_max_eV_per_A = 0.0
+virial_max_eV = 0.0
+reference_error_eV = 0.0
+boundary = "shared prepared FP64 graph"
+edges = 50006
+pass = true
+virial_rms_eV = 0.0
+force_rms_eV_per_A = 0.0
+
+    [results.actual]
+    total_eV = -3207.0443673511227
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.740196250649788
+
+    [results.reference]
+    total_eV = -3207.0443673511227
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.740196250649788
+[[results]]
+image_graph_equal = true
+workspace_bytes = 11299152
+n = 3
+median_allocated_bytes = 9.385024e6
+retained_density_bytes = 0
+atoms = 663
+fixture = "water0000"
+allocations = [41482.0, 41482.0, 41482.0]
+median_gc_s = 0.0
+atom_projection_bytes = 2715648
+atom_projection_bytes_per_atom = 4096
+boundary = "public timing"
+configuration = "direct_fp64"
+gc_seconds = [0.0, 0.0, 0.009610488]
+median_s = 3.985609335
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+public_prepared_equal = true
+min_s = 3.978105955
+bytes = [9.385024e6, 9.385024e6, 9.385024e6]
+median_allocations = 41482.0
+max_s = 4.015436411
+edges = 50006
+seconds = [3.978105955, 3.985609335, 4.015436411]
+
+    [results.warmup]
+    gc_seconds = 0.019656548
+    seconds = 4.06087388
+    bytes = 20443192
+    compile_seconds = 0.0
+[[results]]
+image_graph_equal = true
+workspace_bytes = 11299152
+n = 3
+median_allocated_bytes = 8.069096e6
+retained_density_bytes = 0
+atoms = 663
+fixture = "water0000"
+allocations = [27396.0, 27396.0, 27396.0]
+median_gc_s = 0.0
+atom_projection_bytes = 2715648
+atom_projection_bytes_per_atom = 4096
+boundary = "prepared timing"
+configuration = "direct_fp64"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 3.967207552
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+public_prepared_equal = true
+min_s = 3.950240126
+bytes = [8.069096e6, 8.069096e6, 8.069096e6]
+median_allocations = 27396.0
+max_s = 4.010846103
+edges = 50006
+seconds = [3.950240126, 3.967207552, 4.010846103]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 4.008325904
+    bytes = 11083272
+    compile_seconds = 0.0
+[[results]]
+configuration = "direct_fp64"
+image_graph_equal = true
+total_addition_rounding_eV = 3.907985046680551e-14
+interaction_error_eV = 0.0
+total_error_eV = 0.0
+atoms = 256
+public_prepared_equal = true
+fixture = "cu_compressed"
+interaction_eV_per_atom = 0.0
+force_max_eV_per_A = 0.0
+virial_max_eV = 0.0
+reference_error_eV = 0.0
+boundary = "public"
+edges = 22016
+pass = true
+virial_rms_eV = 0.0
+force_rms_eV_per_A = 0.0
+
+    [results.actual]
+    total_eV = -853.9427979336496
+    reference_eV = -832.530610140658
+    interaction_eV = -21.412187792991556
+
+    [results.reference]
+    total_eV = -853.9427979336496
+    reference_eV = -832.530610140658
+    interaction_eV = -21.412187792991556
+[[results]]
+configuration = "direct_fp64"
+image_graph_equal = true
+total_addition_rounding_eV = 3.907985046680551e-14
+interaction_error_eV = 0.0
+total_error_eV = 0.0
+atoms = 256
+public_prepared_equal = true
+fixture = "cu_compressed"
+interaction_eV_per_atom = 0.0
+force_max_eV_per_A = 0.0
+virial_max_eV = 0.0
+reference_error_eV = 0.0
+boundary = "shared prepared FP64 graph"
+edges = 22016
+pass = true
+virial_rms_eV = 0.0
+force_rms_eV_per_A = 0.0
+
+    [results.actual]
+    total_eV = -853.9427979336496
+    reference_eV = -832.530610140658
+    interaction_eV = -21.412187792991556
+
+    [results.reference]
+    total_eV = -853.9427979336496
+    reference_eV = -832.530610140658
+    interaction_eV = -21.412187792991556
+[[results]]
+image_graph_equal = true
+workspace_bytes = 4588048
+n = 3
+median_allocated_bytes = 3.915008e6
+retained_density_bytes = 0
+atoms = 256
+fixture = "cu_compressed"
+allocations = [16368.0, 16368.0, 16368.0]
+median_gc_s = 0.0
+atom_projection_bytes = 1048576
+atom_projection_bytes_per_atom = 4096
+boundary = "public timing"
+configuration = "direct_fp64"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 1.676623355
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+public_prepared_equal = true
+min_s = 1.672451409
+bytes = [3.915008e6, 3.915008e6, 3.915008e6]
+median_allocations = 16368.0
+max_s = 1.688591083
+edges = 22016
+seconds = [1.672451409, 1.676623355, 1.688591083]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 1.688447671
+    bytes = 8560776
+    compile_seconds = 0.0
+[[results]]
+image_graph_equal = true
+workspace_bytes = 4588048
+n = 3
+median_allocated_bytes = 3.464472e6
+retained_density_bytes = 0
+atoms = 256
+fixture = "cu_compressed"
+allocations = [11139.0, 11139.0, 11139.0]
+median_gc_s = 0.0
+atom_projection_bytes = 1048576
+atom_projection_bytes_per_atom = 4096
+boundary = "prepared timing"
+configuration = "direct_fp64"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 1.744536982
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+public_prepared_equal = true
+min_s = 1.713635121
+bytes = [3.464472e6, 3.464472e6, 3.464472e6]
+median_allocations = 11139.0
+max_s = 1.748007235
+edges = 22016
+seconds = [1.713635121, 1.748007235, 1.744536982]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 1.672527519
+    bytes = 4694352
+    compile_seconds = 0.0
+[[results]]
+configuration = "direct_fp64"
+image_graph_equal = true
+total_addition_rounding_eV = 9.094947017729282e-13
+interaction_error_eV = 0.0
+total_error_eV = 0.0
+atoms = 2112
+public_prepared_equal = true
+fixture = "dimers2112"
+interaction_eV_per_atom = 0.0
+force_max_eV_per_A = 0.0
+virial_max_eV = 0.0
+reference_error_eV = 0.0
+boundary = "public"
+edges = 2112
+pass = true
+virial_rms_eV = 0.0
+force_rms_eV_per_A = 0.0
+
+    [results.actual]
+    total_eV = -10542.419353947298
+    reference_eV = -17752.571338177182
+    interaction_eV = 7210.151984229883
+
+    [results.reference]
+    total_eV = -10542.419353947298
+    reference_eV = -17752.571338177182
+    interaction_eV = 7210.151984229883
+[[results]]
+configuration = "direct_fp64"
+image_graph_equal = true
+total_addition_rounding_eV = 9.094947017729282e-13
+interaction_error_eV = 0.0
+total_error_eV = 0.0
+atoms = 2112
+public_prepared_equal = true
+fixture = "dimers2112"
+interaction_eV_per_atom = 0.0
+force_max_eV_per_A = 0.0
+virial_max_eV = 0.0
+reference_error_eV = 0.0
+boundary = "shared prepared FP64 graph"
+edges = 2112
+pass = true
+virial_rms_eV = 0.0
+force_rms_eV_per_A = 0.0
+
+    [results.actual]
+    total_eV = -10542.419353947298
+    reference_eV = -17752.571338177182
+    interaction_eV = 7210.151984229883
+
+    [results.reference]
+    total_eV = -10542.419353947298
+    reference_eV = -17752.571338177182
+    interaction_eV = 7210.151984229883
+[[results]]
+configuration = "direct_fp64"
+image_graph_equal = true
+total_addition_rounding_eV = -1.4210854715202004e-14
+interaction_error_eV = 0.0
+total_error_eV = 0.0
+atoms = 663
+public_prepared_equal = true
+fixture = "water0000_displaced"
+interaction_eV_per_atom = 0.0
+force_max_eV_per_A = 0.0
+virial_max_eV = 0.0
+reference_error_eV = 0.0
+boundary = "public"
+edges = 50006
+pass = true
+virial_rms_eV = 0.0
+force_rms_eV_per_A = 0.0
+
+    [results.actual]
+    total_eV = -3207.050385957792
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.73417764398029
+
+    [results.reference]
+    total_eV = -3207.050385957792
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.73417764398029
+[[results]]
+configuration = "direct_fp64"
+image_graph_equal = true
+total_addition_rounding_eV = -1.4210854715202004e-14
+interaction_error_eV = 0.0
+total_error_eV = 0.0
+atoms = 663
+public_prepared_equal = true
+fixture = "water0000_displaced"
+interaction_eV_per_atom = 0.0
+force_max_eV_per_A = 0.0
+virial_max_eV = 0.0
+reference_error_eV = 0.0
+boundary = "shared prepared FP64 graph"
+edges = 50006
+pass = true
+virial_rms_eV = 0.0
+force_rms_eV_per_A = 0.0
+
+    [results.actual]
+    total_eV = -3207.050385957792
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.73417764398029
+
+    [results.reference]
+    total_eV = -3207.050385957792
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.73417764398029
+[[results]]
+configuration = "direct_fp64"
+boundary = "nearby configuration pair"
+pass = true
+interaction_delta_error_eV = 0.0
+total_delta_error_eV = 0.0
+fixture = "water0000"
+
+    [results.actual]
+    interaction_delta_eV = -0.006018606669499604
+    total_delta_eV = -0.0060186066693859175
+
+    [results.reference]
+    interaction_delta_eV = -0.006018606669499604
+    total_delta_eV = -0.0060186066693859175
+[[results]]
+configuration = "direct_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = 2.09808349609375e-5
+interaction_error_eV = 2.3529809713096483e-5
+total_error_eV = -3.538123996804643e-5
+atoms = 64
+public_prepared_equal = true
+fixture = "diamond64"
+interaction_eV_per_atom = 3.6765327676713255e-7
+force_max_eV_per_A = 1.277001910793274e-5
+virial_max_eV = 0.0003930166695766957
+reference_error_eV = -7.98918846385277e-5
+boundary = "public"
+edges = 10010
+pass = true
+virial_rms_eV = 0.0002061842375840946
+force_rms_eV_per_A = 2.775557946083733e-6
+
+    [results.actual]
+    total_eV = -547.2149658203125
+    reference_eV = -537.956787109375
+    interaction_eV = -9.258199691772461
+
+    [results.reference]
+    total_eV = -547.2149304390725
+    reference_eV = -537.9567072174904
+    interaction_eV = -9.258223221582174
+[[results]]
+configuration = "direct_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = 2.09808349609375e-5
+interaction_error_eV = 2.3529809713096483e-5
+total_error_eV = -3.538123996804643e-5
+atoms = 64
+public_prepared_equal = true
+fixture = "diamond64"
+interaction_eV_per_atom = 3.6765327676713255e-7
+force_max_eV_per_A = 1.277001910793274e-5
+virial_max_eV = 0.0003930166695766957
+reference_error_eV = -7.98918846385277e-5
+boundary = "shared prepared FP64 graph"
+edges = 10010
+pass = true
+virial_rms_eV = 0.0002061842375840946
+force_rms_eV_per_A = 2.775557946083733e-6
+
+    [results.actual]
+    total_eV = -547.2149658203125
+    reference_eV = -537.956787109375
+    interaction_eV = -9.258199691772461
+
+    [results.reference]
+    total_eV = -547.2149304390725
+    reference_eV = -537.9567072174904
+    interaction_eV = -9.258223221582174
+[[results]]
+image_graph_equal = true
+workspace_bytes = 1508032
+n = 3
+median_allocated_bytes = 875712.0
+retained_density_bytes = 0
+atoms = 64
+fixture = "diamond64"
+allocations = [5969.0, 5969.0, 5969.0]
+median_gc_s = 0.0
+atom_projection_bytes = 131072
+atom_projection_bytes_per_atom = 2048
+boundary = "public timing"
+configuration = "direct_fp32"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 0.500473795
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+public_prepared_equal = true
+min_s = 0.498347348
+bytes = [875712.0, 875712.0, 875712.0]
+median_allocations = 5969.0
+max_s = 0.500795077
+edges = 10010
+seconds = [0.500795077, 0.500473795, 0.498347348]
+
+    [results.warmup]
+    gc_seconds = 0.199369693
+    seconds = 4.289218317
+    bytes = 805572320
+    compile_seconds = 3.776848244
+[[results]]
+image_graph_equal = true
+workspace_bytes = 1508032
+n = 3
+median_allocated_bytes = 729472.0
+retained_density_bytes = 0
+atoms = 64
+fixture = "diamond64"
+allocations = [3404.0, 3404.0, 3404.0]
+median_gc_s = 0.0
+atom_projection_bytes = 131072
+atom_projection_bytes_per_atom = 2048
+boundary = "prepared timing"
+configuration = "direct_fp32"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 0.500425476
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+public_prepared_equal = true
+min_s = 0.499430242
+bytes = [729472.0, 729472.0, 729472.0]
+median_allocations = 3404.0
+max_s = 0.502383463
+edges = 10010
+seconds = [0.500425476, 0.499430242, 0.502383463]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 0.535535463
+    bytes = 1742080
+    compile_seconds = 0.033704323
+[[results]]
+configuration = "direct_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = 5.340576171875e-5
+interaction_error_eV = -1.528141150686224e-5
+total_error_eV = -0.0005545238773265737
+atoms = 663
+public_prepared_equal = true
+fixture = "water0000"
+interaction_eV_per_atom = 2.304888613403053e-8
+force_max_eV_per_A = 4.969510762675711e-6
+virial_max_eV = 0.002215709503900598
+reference_error_eV = -0.0005926482276663592
+boundary = "public"
+edges = 50006
+pass = true
+virial_rms_eV = 0.000953749956502697
+force_rms_eV_per_A = 1.2183217415013862e-6
+
+    [results.actual]
+    total_eV = -3207.044921875
+    reference_eV = -3230.78515625
+    interaction_eV = 23.74018096923828
+
+    [results.reference]
+    total_eV = -3207.0443673511227
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.740196250649788
+[[results]]
+configuration = "direct_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = 5.340576171875e-5
+interaction_error_eV = -1.528141150686224e-5
+total_error_eV = -0.0005545238773265737
+atoms = 663
+public_prepared_equal = true
+fixture = "water0000"
+interaction_eV_per_atom = 2.304888613403053e-8
+force_max_eV_per_A = 4.969510762675711e-6
+virial_max_eV = 0.002215709503900598
+reference_error_eV = -0.0005926482276663592
+boundary = "shared prepared FP64 graph"
+edges = 50006
+pass = true
+virial_rms_eV = 0.000953749956502697
+force_rms_eV_per_A = 1.2183217415013862e-6
+
+    [results.actual]
+    total_eV = -3207.044921875
+    reference_eV = -3230.78515625
+    interaction_eV = 23.74018096923828
+
+    [results.reference]
+    total_eV = -3207.0443673511227
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.740196250649788
+[[results]]
+image_graph_equal = true
+workspace_bytes = 8197456
+n = 3
+median_allocated_bytes = 5.995872e6
+retained_density_bytes = 0
+atoms = 663
+fixture = "water0000"
+allocations = [40134.0, 40134.0, 40134.0]
+median_gc_s = 0.0
+atom_projection_bytes = 1357824
+atom_projection_bytes_per_atom = 2048
+boundary = "public timing"
+configuration = "direct_fp32"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 3.198210592
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+public_prepared_equal = true
+min_s = 3.188481264
+bytes = [5.995872e6, 5.995872e6, 5.995872e6]
+median_allocations = 40134.0
+max_s = 3.198273382
+edges = 50006
+seconds = [3.198273382, 3.198210592, 3.188481264]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 3.44729936
+    bytes = 40335920
+    compile_seconds = 0.180303088
+[[results]]
+image_graph_equal = true
+workspace_bytes = 8197456
+n = 3
+median_allocated_bytes = 4.687944e6
+retained_density_bytes = 0
+atoms = 663
+fixture = "water0000"
+allocations = [26048.0, 26048.0, 26048.0]
+median_gc_s = 0.0
+atom_projection_bytes = 1357824
+atom_projection_bytes_per_atom = 2048
+boundary = "prepared timing"
+configuration = "direct_fp32"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 3.181670056
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+public_prepared_equal = true
+min_s = 3.174337988
+bytes = [4.687944e6, 4.687944e6, 4.687944e6]
+median_allocations = 26048.0
+max_s = 3.192386689
+edges = 50006
+seconds = [3.174337988, 3.181670056, 3.192386689]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 3.182023308
+    bytes = 6311856
+    compile_seconds = 0.0
+[[results]]
+configuration = "direct_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = 2.6702880859375e-5
+interaction_error_eV = -0.00013139035805309618
+total_error_eV = -0.00019523041294178256
+atoms = 256
+public_prepared_equal = true
+fixture = "cu_compressed"
+interaction_eV_per_atom = 5.13243586144907e-7
+force_max_eV_per_A = 2.02655790831896e-6
+virial_max_eV = 0.0190925370820878
+reference_error_eV = -9.054293570898153e-5
+boundary = "public"
+edges = 22016
+pass = false
+virial_rms_eV = 0.010999639242653039
+force_rms_eV_per_A = 3.8909163204223385e-7
+
+    [results.actual]
+    total_eV = -853.9429931640625
+    reference_eV = -832.5307006835938
+    interaction_eV = -21.41231918334961
+
+    [results.reference]
+    total_eV = -853.9427979336496
+    reference_eV = -832.530610140658
+    interaction_eV = -21.412187792991556
+[[results]]
+configuration = "direct_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = 2.6702880859375e-5
+interaction_error_eV = -0.00013139035805309618
+total_error_eV = -0.00019523041294178256
+atoms = 256
+public_prepared_equal = true
+fixture = "cu_compressed"
+interaction_eV_per_atom = 5.13243586144907e-7
+force_max_eV_per_A = 2.02655790831896e-6
+virial_max_eV = 0.0190925370820878
+reference_error_eV = -9.054293570898153e-5
+boundary = "shared prepared FP64 graph"
+edges = 22016
+pass = false
+virial_rms_eV = 0.010999639242653039
+force_rms_eV_per_A = 3.8909163204223385e-7
+
+    [results.actual]
+    total_eV = -853.9429931640625
+    reference_eV = -832.5307006835938
+    interaction_eV = -21.41231918334961
+
+    [results.reference]
+    total_eV = -853.9427979336496
+    reference_eV = -832.530610140658
+    interaction_eV = -21.412187792991556
+[[results]]
+image_graph_equal = true
+workspace_bytes = 3362320
+n = 3
+median_allocated_bytes = 2.44356e6
+retained_density_bytes = 0
+atoms = 256
+fixture = "cu_compressed"
+allocations = [15829.0, 15829.0, 15829.0]
+median_gc_s = 0.0
+atom_projection_bytes = 524288
+atom_projection_bytes_per_atom = 2048
+boundary = "public timing"
+configuration = "direct_fp32"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 1.394322897
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+public_prepared_equal = true
+min_s = 1.393295673
+bytes = [2.44356e6, 2.44356e6, 2.44356e6]
+median_allocations = 15829.0
+max_s = 1.396938466
+edges = 22016
+seconds = [1.396938466, 1.394322897, 1.393295673]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 1.396348204
+    bytes = 6498264
+    compile_seconds = 0.0
+[[results]]
+image_graph_equal = true
+workspace_bytes = 3362320
+n = 3
+median_allocated_bytes = 1.99616e6
+retained_density_bytes = 0
+atoms = 256
+fixture = "cu_compressed"
+allocations = [10600.0, 10600.0, 10600.0]
+median_gc_s = 0.0
+atom_projection_bytes = 524288
+atom_projection_bytes_per_atom = 2048
+boundary = "prepared timing"
+configuration = "direct_fp32"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 1.398028131
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+public_prepared_equal = true
+min_s = 1.383311723
+bytes = [1.99616e6, 1.99616e6, 1.99616e6]
+median_allocations = 10600.0
+max_s = 1.4052792
+edges = 22016
+seconds = [1.4052792, 1.398028131, 1.383311723]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 1.401968557
+    bytes = 2659544
+    compile_seconds = 0.0
+[[results]]
+total_addition_rounding_eV = 2.6702880859375e-5
+image_graph_equal = true
+n = 3
+interaction_error_eV = -0.00013139035805309618
+median_allocated_bytes = 1.994992e6
+atoms = 256
+fixture = "cu_compressed"
+reference_error_eV = -9.054293570898153e-5
+allocations = [10593.0, 10593.0, 10593.0]
+median_gc_s = 0.0
+boundary = "prepared accumulation diagnostic"
+force_rms_eV_per_A = 3.8909163204223385e-7
+configuration = "direct_fp32"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 1.391100791
+total_error_eV = -0.00019523041294178256
+public_prepared_equal = true
+min_s = 1.384028811
+bytes = [1.994992e6, 1.994992e6, 1.994992e6]
+median_allocations = 10593.0
+interaction_eV_per_atom = 5.13243586144907e-7
+force_max_eV_per_A = 2.02655790831896e-6
+virial_max_eV = 0.0190925370820878
+max_s = 1.39580315
+edges = 22016
+pass = false
+virial_accumulator = "Float32"
+virial_rms_eV = 0.010999639242653039
+seconds = [1.384028811, 1.39580315, 1.391100791]
+
+    [results.actual]
+    total_eV = -853.9429931640625
+    reference_eV = -832.5307006835938
+    interaction_eV = -21.41231918334961
+
+    [results.reference]
+    total_eV = -853.9427979336496
+    reference_eV = -832.530610140658
+    interaction_eV = -21.412187792991556
+[[results]]
+total_addition_rounding_eV = 2.6702880859375e-5
+image_graph_equal = true
+n = 3
+interaction_error_eV = -0.00013139035805309618
+median_allocated_bytes = 1.995088e6
+atoms = 256
+fixture = "cu_compressed"
+reference_error_eV = -9.054293570898153e-5
+allocations = [10593.0, 10593.0, 10593.0]
+median_gc_s = 0.0
+boundary = "prepared accumulation diagnostic"
+force_rms_eV_per_A = 3.8909163204223385e-7
+configuration = "direct_fp32"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 1.393294819
+total_error_eV = -0.00019523041294178256
+public_prepared_equal = true
+min_s = 1.387056455
+bytes = [1.995088e6, 1.995088e6, 1.995088e6]
+median_allocations = 10593.0
+interaction_eV_per_atom = 5.13243586144907e-7
+force_max_eV_per_A = 2.02655790831896e-6
+virial_max_eV = 0.0007069864975619566
+max_s = 1.396975434
+edges = 22016
+pass = true
+virial_accumulator = "Float64"
+virial_rms_eV = 0.0004077106702388832
+seconds = [1.387056455, 1.396975434, 1.393294819]
+
+    [results.actual]
+    total_eV = -853.9429931640625
+    reference_eV = -832.5307006835938
+    interaction_eV = -21.41231918334961
+
+    [results.reference]
+    total_eV = -853.9427979336496
+    reference_eV = -832.530610140658
+    interaction_eV = -21.412187792991556
+[[results]]
+configuration = "direct_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = 0.0
+interaction_error_eV = 0.0023126451169446227
+total_error_eV = -0.0025210527019225992
+atoms = 2112
+public_prepared_equal = true
+fixture = "dimers2112"
+interaction_eV_per_atom = 1.0950024227957493e-6
+force_max_eV_per_A = 1.8140709645564357e-7
+virial_max_eV = 0.2657186987817113
+reference_error_eV = -0.004833697817957727
+boundary = "public"
+edges = 2112
+pass = false
+virial_rms_eV = 0.08857289959390377
+force_rms_eV_per_A = 1.0473543037750104e-7
+
+    [results.actual]
+    total_eV = -10542.421875
+    reference_eV = -17752.576171875
+    interaction_eV = 7210.154296875
+
+    [results.reference]
+    total_eV = -10542.419353947298
+    reference_eV = -17752.571338177182
+    interaction_eV = 7210.151984229883
+[[results]]
+configuration = "direct_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = 0.0
+interaction_error_eV = 0.0023126451169446227
+total_error_eV = -0.0025210527019225992
+atoms = 2112
+public_prepared_equal = true
+fixture = "dimers2112"
+interaction_eV_per_atom = 1.0950024227957493e-6
+force_max_eV_per_A = 1.8140709645564357e-7
+virial_max_eV = 0.2657186987817113
+reference_error_eV = -0.004833697817957727
+boundary = "shared prepared FP64 graph"
+edges = 2112
+pass = false
+virial_rms_eV = 0.08857289959390377
+force_rms_eV_per_A = 1.0473543037750104e-7
+
+    [results.actual]
+    total_eV = -10542.421875
+    reference_eV = -17752.576171875
+    interaction_eV = 7210.154296875
+
+    [results.reference]
+    total_eV = -10542.419353947298
+    reference_eV = -17752.571338177182
+    interaction_eV = 7210.151984229883
+[[results]]
+total_addition_rounding_eV = 0.0
+image_graph_equal = true
+n = 3
+interaction_error_eV = 0.0023126451169446227
+median_allocated_bytes = 1.5562144e7
+atoms = 2112
+fixture = "dimers2112"
+reference_error_eV = -0.004833697817957727
+allocations = [96910.0, 96910.0, 96910.0]
+median_gc_s = 0.0
+boundary = "prepared accumulation diagnostic"
+force_rms_eV_per_A = 1.0473543037750104e-7
+configuration = "direct_fp32"
+gc_seconds = [0.006693726, 0.0, 0.0]
+median_s = 4.394883466
+total_error_eV = -0.0025210527019225992
+public_prepared_equal = true
+min_s = 4.341661976
+bytes = [1.5562144e7, 1.5562144e7, 1.5562144e7]
+median_allocations = 96910.0
+interaction_eV_per_atom = 1.0950024227957493e-6
+force_max_eV_per_A = 1.8140709645564357e-7
+virial_max_eV = 0.2657186987817113
+max_s = 4.430666757
+edges = 2112
+pass = false
+virial_accumulator = "Float32"
+virial_rms_eV = 0.08857289959390377
+seconds = [4.430666757, 4.341661976, 4.394883466]
+
+    [results.actual]
+    total_eV = -10542.421875
+    reference_eV = -17752.576171875
+    interaction_eV = 7210.154296875
+
+    [results.reference]
+    total_eV = -10542.419353947298
+    reference_eV = -17752.571338177182
+    interaction_eV = 7210.151984229883
+[[results]]
+total_addition_rounding_eV = 0.0
+image_graph_equal = true
+n = 3
+interaction_error_eV = 0.0023126451169446227
+median_allocated_bytes = 1.556224e7
+atoms = 2112
+fixture = "dimers2112"
+reference_error_eV = -0.004833697817957727
+allocations = [96910.0, 96910.0, 96910.0]
+median_gc_s = 0.0
+boundary = "prepared accumulation diagnostic"
+force_rms_eV_per_A = 1.0473543037750104e-7
+configuration = "direct_fp32"
+gc_seconds = [0.0, 0.0, 0.002946342]
+median_s = 4.374371595
+total_error_eV = -0.0025210527019225992
+public_prepared_equal = true
+min_s = 4.337372909
+bytes = [1.556224e7, 1.556224e7, 1.556224e7]
+median_allocations = 96910.0
+interaction_eV_per_atom = 1.0950024227957493e-6
+force_max_eV_per_A = 1.8140709645564357e-7
+virial_max_eV = 0.0012032982886012178
+max_s = 4.527740269
+edges = 2112
+pass = true
+virial_accumulator = "Float64"
+virial_rms_eV = 0.0004010994295337393
+seconds = [4.337372909, 4.374371595, 4.527740269]
+
+    [results.actual]
+    total_eV = -10542.421875
+    reference_eV = -17752.576171875
+    interaction_eV = 7210.154296875
+
+    [results.reference]
+    total_eV = -10542.419353947298
+    reference_eV = -17752.571338177182
+    interaction_eV = 7210.151984229883
+[[results]]
+configuration = "direct_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = -3.4332275390625e-5
+interaction_error_eV = -1.2452329897882919e-5
+total_error_eV = -0.0006394328329406562
+atoms = 663
+public_prepared_equal = true
+fixture = "water0000_displaced"
+interaction_eV_per_atom = 1.8781794717772126e-8
+force_max_eV_per_A = 5.215819508186392e-6
+virial_max_eV = 0.0024651999355569387
+reference_error_eV = -0.0005926482276663592
+boundary = "public"
+edges = 50006
+pass = true
+virial_rms_eV = 0.0009793218177521228
+force_rms_eV_per_A = 1.2167326010654298e-6
+
+    [results.actual]
+    total_eV = -3207.051025390625
+    reference_eV = -3230.78515625
+    interaction_eV = 23.73416519165039
+
+    [results.reference]
+    total_eV = -3207.050385957792
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.73417764398029
+[[results]]
+configuration = "direct_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = -3.4332275390625e-5
+interaction_error_eV = -1.2452329897882919e-5
+total_error_eV = -0.0006394328329406562
+atoms = 663
+public_prepared_equal = true
+fixture = "water0000_displaced"
+interaction_eV_per_atom = 1.8781794717772126e-8
+force_max_eV_per_A = 5.215819508186392e-6
+virial_max_eV = 0.0024651999355569387
+reference_error_eV = -0.0005926482276663592
+boundary = "shared prepared FP64 graph"
+edges = 50006
+pass = true
+virial_rms_eV = 0.0009793218177521228
+force_rms_eV_per_A = 1.2167326010654298e-6
+
+    [results.actual]
+    total_eV = -3207.051025390625
+    reference_eV = -3230.78515625
+    interaction_eV = 23.73416519165039
+
+    [results.reference]
+    total_eV = -3207.050385957792
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.73417764398029
+[[results]]
+configuration = "direct_fp32"
+boundary = "nearby configuration pair"
+pass = true
+interaction_delta_error_eV = 2.8290816089793225e-6
+total_delta_error_eV = 8.490895561408252e-5
+fixture = "water0000"
+
+    [results.actual]
+    interaction_delta_eV = -0.006015777587890625
+    total_delta_eV = -0.006103515625
+
+    [results.reference]
+    interaction_delta_eV = -0.006018606669499604
+    total_delta_eV = -0.0060186066693859175
+[[results]]
+configuration = "spline_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = -2.002716064453125e-5
+interaction_error_eV = 3.5026490685652334e-6
+total_error_eV = -9.641639621804643e-5
+atoms = 64
+public_prepared_equal = true
+fixture = "diamond64"
+interaction_eV_per_atom = 5.472889169633177e-8
+force_max_eV_per_A = 3.702507990865911e-5
+virial_max_eV = 0.000583193036703733
+reference_error_eV = -7.98918846385277e-5
+boundary = "public"
+edges = 10010
+pass = true
+virial_rms_eV = 0.0002881459645089703
+force_rms_eV_per_A = 1.2111586177372824e-5
+
+    [results.actual]
+    total_eV = -547.2150268554688
+    reference_eV = -537.956787109375
+    interaction_eV = -9.258219718933105
+
+    [results.reference]
+    total_eV = -547.2149304390725
+    reference_eV = -537.9567072174904
+    interaction_eV = -9.258223221582174
+[[results]]
+configuration = "spline_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = -2.002716064453125e-5
+interaction_error_eV = 3.5026490685652334e-6
+total_error_eV = -9.641639621804643e-5
+atoms = 64
+public_prepared_equal = true
+fixture = "diamond64"
+interaction_eV_per_atom = 5.472889169633177e-8
+force_max_eV_per_A = 3.702507990865911e-5
+virial_max_eV = 0.000583193036703733
+reference_error_eV = -7.98918846385277e-5
+boundary = "shared prepared FP64 graph"
+edges = 10010
+pass = true
+virial_rms_eV = 0.0002881459645089703
+force_rms_eV_per_A = 1.2111586177372824e-5
+
+    [results.actual]
+    total_eV = -547.2150268554688
+    reference_eV = -537.956787109375
+    interaction_eV = -9.258219718933105
+
+    [results.reference]
+    total_eV = -547.2149304390725
+    reference_eV = -537.9567072174904
+    interaction_eV = -9.258223221582174
+[[results]]
+image_graph_equal = true
+workspace_bytes = 1508032
+n = 3
+median_allocated_bytes = 874688.0
+retained_density_bytes = 0
+atoms = 64
+fixture = "diamond64"
+allocations = [5961.0, 5961.0, 5961.0]
+median_gc_s = 0.0
+atom_projection_bytes = 131072
+atom_projection_bytes_per_atom = 2048
+boundary = "public timing"
+configuration = "spline_fp32"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 0.37554271
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+public_prepared_equal = true
+min_s = 0.374205174
+bytes = [874688.0, 874688.0, 874688.0]
+median_allocations = 5961.0
+max_s = 0.37556615
+edges = 10010
+seconds = [0.37556615, 0.37554271, 0.374205174]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 0.622326482
+    bytes = 14755896
+    compile_seconds = 0.245773597
+[[results]]
+image_graph_equal = true
+workspace_bytes = 1508032
+n = 3
+median_allocated_bytes = 728768.0
+retained_density_bytes = 0
+atoms = 64
+fixture = "diamond64"
+allocations = [3396.0, 3396.0, 3396.0]
+median_gc_s = 0.0
+atom_projection_bytes = 131072
+atom_projection_bytes_per_atom = 2048
+boundary = "prepared timing"
+configuration = "spline_fp32"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 0.376302742
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+public_prepared_equal = true
+min_s = 0.37556564
+bytes = [728768.0, 728768.0, 728768.0]
+median_allocations = 3396.0
+max_s = 0.376329982
+edges = 10010
+seconds = [0.376329982, 0.376302742, 0.37556564]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 0.416723612
+    bytes = 1784608
+    compile_seconds = 0.040527959
+[[results]]
+configuration = "spline_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = 5.7220458984375e-5
+interaction_error_eV = -1.909610877248724e-5
+total_error_eV = -0.0005545238773265737
+atoms = 663
+public_prepared_equal = true
+fixture = "water0000"
+interaction_eV_per_atom = 2.8802577334068237e-8
+force_max_eV_per_A = 2.156104064365838e-5
+virial_max_eV = 0.002475108917963098
+reference_error_eV = -0.0005926482276663592
+boundary = "public"
+edges = 50006
+pass = true
+virial_rms_eV = 0.0010426057900223325
+force_rms_eV_per_A = 3.418820395406707e-6
+
+    [results.actual]
+    total_eV = -3207.044921875
+    reference_eV = -3230.78515625
+    interaction_eV = 23.740177154541016
+
+    [results.reference]
+    total_eV = -3207.0443673511227
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.740196250649788
+[[results]]
+configuration = "spline_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = 5.7220458984375e-5
+interaction_error_eV = -1.909610877248724e-5
+total_error_eV = -0.0005545238773265737
+atoms = 663
+public_prepared_equal = true
+fixture = "water0000"
+interaction_eV_per_atom = 2.8802577334068237e-8
+force_max_eV_per_A = 2.156104064365838e-5
+virial_max_eV = 0.002475108917963098
+reference_error_eV = -0.0005926482276663592
+boundary = "shared prepared FP64 graph"
+edges = 50006
+pass = true
+virial_rms_eV = 0.0010426057900223325
+force_rms_eV_per_A = 3.418820395406707e-6
+
+    [results.actual]
+    total_eV = -3207.044921875
+    reference_eV = -3230.78515625
+    interaction_eV = 23.740177154541016
+
+    [results.reference]
+    total_eV = -3207.0443673511227
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.740196250649788
+[[results]]
+image_graph_equal = true
+workspace_bytes = 8197456
+n = 3
+median_allocated_bytes = 5.996512e6
+retained_density_bytes = 0
+atoms = 663
+fixture = "water0000"
+allocations = [40178.0, 40178.0, 40178.0]
+median_gc_s = 0.0
+atom_projection_bytes = 1357824
+atom_projection_bytes_per_atom = 2048
+boundary = "public timing"
+configuration = "spline_fp32"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 2.575471457
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+public_prepared_equal = true
+min_s = 2.563234779
+bytes = [5.996512e6, 5.996512e6, 5.996512e6]
+median_allocations = 40178.0
+max_s = 2.584308502
+edges = 50006
+seconds = [2.563234779, 2.575471457, 2.584308502]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 2.65491307
+    bytes = 17399912
+    compile_seconds = 0.069484983
+[[results]]
+image_graph_equal = true
+workspace_bytes = 8197456
+n = 3
+median_allocated_bytes = 4.688904e6
+retained_density_bytes = 0
+atoms = 663
+fixture = "water0000"
+allocations = [26092.0, 26092.0, 26092.0]
+median_gc_s = 0.0
+atom_projection_bytes = 1357824
+atom_projection_bytes_per_atom = 2048
+boundary = "prepared timing"
+configuration = "spline_fp32"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 2.571978844
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+public_prepared_equal = true
+min_s = 2.562567436
+bytes = [4.688904e6, 4.688904e6, 4.688904e6]
+median_allocations = 26092.0
+max_s = 2.580828109
+edges = 50006
+seconds = [2.562567436, 2.580828109, 2.571978844]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 2.584880855
+    bytes = 6312816
+    compile_seconds = 0.0
+[[results]]
+configuration = "spline_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = 1.9073486328125e-5
+interaction_error_eV = 0.00012037966147815382
+total_error_eV = 4.891021205821744e-5
+atoms = 256
+public_prepared_equal = true
+fixture = "cu_compressed"
+interaction_eV_per_atom = 4.7023305264903836e-7
+force_max_eV_per_A = 8.598435777954806e-7
+virial_max_eV = 0.003246330105184825
+reference_error_eV = -9.054293570898153e-5
+boundary = "public"
+edges = 22016
+pass = true
+virial_rms_eV = 0.0017824694452423728
+force_rms_eV_per_A = 2.5523066438199954e-7
+
+    [results.actual]
+    total_eV = -853.9427490234375
+    reference_eV = -832.5307006835938
+    interaction_eV = -21.412067413330078
+
+    [results.reference]
+    total_eV = -853.9427979336496
+    reference_eV = -832.530610140658
+    interaction_eV = -21.412187792991556
+[[results]]
+configuration = "spline_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = 1.9073486328125e-5
+interaction_error_eV = 0.00012037966147815382
+total_error_eV = 4.891021205821744e-5
+atoms = 256
+public_prepared_equal = true
+fixture = "cu_compressed"
+interaction_eV_per_atom = 4.7023305264903836e-7
+force_max_eV_per_A = 8.598435777954806e-7
+virial_max_eV = 0.003246330105184825
+reference_error_eV = -9.054293570898153e-5
+boundary = "shared prepared FP64 graph"
+edges = 22016
+pass = true
+virial_rms_eV = 0.0017824694452423728
+force_rms_eV_per_A = 2.5523066438199954e-7
+
+    [results.actual]
+    total_eV = -853.9427490234375
+    reference_eV = -832.5307006835938
+    interaction_eV = -21.412067413330078
+
+    [results.reference]
+    total_eV = -853.9427979336496
+    reference_eV = -832.530610140658
+    interaction_eV = -21.412187792991556
+[[results]]
+image_graph_equal = true
+workspace_bytes = 3362320
+n = 3
+median_allocated_bytes = 2.442984e6
+retained_density_bytes = 0
+atoms = 256
+fixture = "cu_compressed"
+allocations = [15835.0, 15835.0, 15835.0]
+median_gc_s = 0.0
+atom_projection_bytes = 524288
+atom_projection_bytes_per_atom = 2048
+boundary = "public timing"
+configuration = "spline_fp32"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 1.116347769
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+public_prepared_equal = true
+min_s = 1.108778809
+bytes = [2.442984e6, 2.442984e6, 2.442984e6]
+median_allocations = 15835.0
+max_s = 1.120558705
+edges = 22016
+seconds = [1.108778809, 1.120558705, 1.116347769]
+
+    [results.warmup]
+    gc_seconds = 0.008418073
+    seconds = 1.116479219
+    bytes = 6498056
+    compile_seconds = 0.0
+[[results]]
+image_graph_equal = true
+workspace_bytes = 3362320
+n = 3
+median_allocated_bytes = 1.995904e6
+retained_density_bytes = 0
+atoms = 256
+fixture = "cu_compressed"
+allocations = [10606.0, 10606.0, 10606.0]
+median_gc_s = 0.0
+atom_projection_bytes = 524288
+atom_projection_bytes_per_atom = 2048
+boundary = "prepared timing"
+configuration = "spline_fp32"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 1.114076019
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+public_prepared_equal = true
+min_s = 1.113125176
+bytes = [1.995904e6, 1.995904e6, 1.995904e6]
+median_allocations = 10606.0
+max_s = 1.11672432
+edges = 22016
+seconds = [1.113125176, 1.11672432, 1.114076019]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 1.105671777
+    bytes = 2659288
+    compile_seconds = 0.0
+[[results]]
+configuration = "spline_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = 0.0
+interaction_error_eV = 0.0023126451169446227
+total_error_eV = -0.0025210527019225992
+atoms = 2112
+public_prepared_equal = true
+fixture = "dimers2112"
+interaction_eV_per_atom = 1.0950024227957493e-6
+force_max_eV_per_A = 1.3056010367940019e-5
+virial_max_eV = 0.2647421362817113
+reference_error_eV = -0.004833697817957727
+boundary = "public"
+edges = 2112
+pass = false
+virial_rms_eV = 0.08824737876057043
+force_rms_eV_per_A = 7.537891094878642e-6
+
+    [results.actual]
+    total_eV = -10542.421875
+    reference_eV = -17752.576171875
+    interaction_eV = 7210.154296875
+
+    [results.reference]
+    total_eV = -10542.419353947298
+    reference_eV = -17752.571338177182
+    interaction_eV = 7210.151984229883
+[[results]]
+configuration = "spline_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = 0.0
+interaction_error_eV = 0.0023126451169446227
+total_error_eV = -0.0025210527019225992
+atoms = 2112
+public_prepared_equal = true
+fixture = "dimers2112"
+interaction_eV_per_atom = 1.0950024227957493e-6
+force_max_eV_per_A = 1.3056010367940019e-5
+virial_max_eV = 0.2647421362817113
+reference_error_eV = -0.004833697817957727
+boundary = "shared prepared FP64 graph"
+edges = 2112
+pass = false
+virial_rms_eV = 0.08824737876057043
+force_rms_eV_per_A = 7.537891094878642e-6
+
+    [results.actual]
+    total_eV = -10542.421875
+    reference_eV = -17752.576171875
+    interaction_eV = 7210.154296875
+
+    [results.reference]
+    total_eV = -10542.419353947298
+    reference_eV = -17752.571338177182
+    interaction_eV = 7210.151984229883
+[[results]]
+total_addition_rounding_eV = 0.0
+image_graph_equal = true
+n = 3
+interaction_error_eV = 0.0023126451169446227
+median_allocated_bytes = 1.5646368e7
+atoms = 2112
+fixture = "dimers2112"
+reference_error_eV = -0.004833697817957727
+allocations = [99587.0, 99587.0, 99587.0]
+median_gc_s = 0.0
+boundary = "prepared accumulation diagnostic"
+force_rms_eV_per_A = 7.537891094878642e-6
+configuration = "spline_fp32"
+gc_seconds = [0.0, 0.009745068, 0.0]
+median_s = 4.214284414
+total_error_eV = -0.0025210527019225992
+public_prepared_equal = true
+min_s = 4.199966328
+bytes = [1.5646368e7, 1.5646368e7, 1.5646368e7]
+median_allocations = 99587.0
+interaction_eV_per_atom = 1.0950024227957493e-6
+force_max_eV_per_A = 1.3056010367940019e-5
+virial_max_eV = 0.2647421362817113
+max_s = 4.285880746
+edges = 2112
+pass = false
+virial_accumulator = "Float32"
+virial_rms_eV = 0.08824737876057043
+seconds = [4.214284414, 4.285880746, 4.199966328]
+
+    [results.actual]
+    total_eV = -10542.421875
+    reference_eV = -17752.576171875
+    interaction_eV = 7210.154296875
+
+    [results.reference]
+    total_eV = -10542.419353947298
+    reference_eV = -17752.571338177182
+    interaction_eV = 7210.151984229883
+[[results]]
+total_addition_rounding_eV = 0.0
+image_graph_equal = true
+n = 3
+interaction_error_eV = 0.0023126451169446227
+median_allocated_bytes = 1.5646464e7
+atoms = 2112
+fixture = "dimers2112"
+reference_error_eV = -0.004833697817957727
+allocations = [99587.0, 99587.0, 99587.0]
+median_gc_s = 0.0
+boundary = "prepared accumulation diagnostic"
+force_rms_eV_per_A = 7.537891094878642e-6
+configuration = "spline_fp32"
+gc_seconds = [0.0, 0.01012254, 0.0]
+median_s = 4.253586519
+total_error_eV = -0.0025210527019225992
+public_prepared_equal = true
+min_s = 4.202469678
+bytes = [1.5646464e7, 1.5646464e7, 1.5646464e7]
+median_allocations = 99587.0
+interaction_eV_per_atom = 1.0950024227957493e-6
+force_max_eV_per_A = 1.3056010367940019e-5
+virial_max_eV = 0.022100209909694968
+max_s = 4.310146652
+edges = 2112
+pass = false
+virial_accumulator = "Float64"
+virial_rms_eV = 0.0073667366365649896
+seconds = [4.253586519, 4.310146652, 4.202469678]
+
+    [results.actual]
+    total_eV = -10542.421875
+    reference_eV = -17752.576171875
+    interaction_eV = 7210.154296875
+
+    [results.reference]
+    total_eV = -10542.419353947298
+    reference_eV = -17752.571338177182
+    interaction_eV = 7210.151984229883
+[[results]]
+configuration = "spline_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = -3.0517578125e-5
+interaction_error_eV = -1.626702716350792e-5
+total_error_eV = -0.0006394328329406562
+atoms = 663
+public_prepared_equal = true
+fixture = "water0000_displaced"
+interaction_eV_per_atom = 2.4535485917809833e-8
+force_max_eV_per_A = 2.095549297709276e-5
+virial_max_eV = 0.0026025290371194387
+reference_error_eV = -0.0005926482276663592
+boundary = "public"
+edges = 50006
+pass = true
+virial_rms_eV = 0.0010376480260974967
+force_rms_eV_per_A = 3.41858827760191e-6
+
+    [results.actual]
+    total_eV = -3207.051025390625
+    reference_eV = -3230.78515625
+    interaction_eV = 23.734161376953125
+
+    [results.reference]
+    total_eV = -3207.050385957792
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.73417764398029
+[[results]]
+configuration = "spline_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = -3.0517578125e-5
+interaction_error_eV = -1.626702716350792e-5
+total_error_eV = -0.0006394328329406562
+atoms = 663
+public_prepared_equal = true
+fixture = "water0000_displaced"
+interaction_eV_per_atom = 2.4535485917809833e-8
+force_max_eV_per_A = 2.095549297709276e-5
+virial_max_eV = 0.0026025290371194387
+reference_error_eV = -0.0005926482276663592
+boundary = "shared prepared FP64 graph"
+edges = 50006
+pass = true
+virial_rms_eV = 0.0010376480260974967
+force_rms_eV_per_A = 3.41858827760191e-6
+
+    [results.actual]
+    total_eV = -3207.051025390625
+    reference_eV = -3230.78515625
+    interaction_eV = 23.734161376953125
+
+    [results.reference]
+    total_eV = -3207.050385957792
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.73417764398029
+[[results]]
+configuration = "spline_fp32"
+boundary = "nearby configuration pair"
+pass = true
+interaction_delta_error_eV = 2.8290816089793225e-6
+total_delta_error_eV = 8.490895561408252e-5
+fixture = "water0000"
+
+    [results.actual]
+    interaction_delta_eV = -0.006015777587890625
+    total_delta_eV = -0.006103515625
+
+    [results.reference]
+    interaction_delta_eV = -0.006018606669499604
+    total_delta_eV = -0.0060186066693859175
+[[results]]
+configuration = "spline_fp64_same_fp32_knots"
+image_graph_equal = true
+total_addition_rounding_eV = 7.105427357601002e-15
+interaction_error_eV = -8.697910633514994e-6
+total_error_eV = -8.69791062996228e-6
+atoms = 64
+public_prepared_equal = true
+fixture = "diamond64"
+interaction_eV_per_atom = 1.3590485364867178e-7
+force_max_eV_per_A = 3.53004763203324e-5
+virial_max_eV = 0.0002163466617020049
+reference_error_eV = 0.0
+boundary = "public"
+edges = 10010
+pass = true
+virial_rms_eV = 0.00011446069120584305
+force_rms_eV_per_A = 1.1960746688936365e-5
+
+    [results.actual]
+    total_eV = -547.2149391369832
+    reference_eV = -537.9567072174904
+    interaction_eV = -9.258231919492808
+
+    [results.reference]
+    total_eV = -547.2149304390725
+    reference_eV = -537.9567072174904
+    interaction_eV = -9.258223221582174
+[[results]]
+configuration = "spline_fp64_same_fp32_knots"
+image_graph_equal = true
+total_addition_rounding_eV = 7.105427357601002e-15
+interaction_error_eV = -8.697910633514994e-6
+total_error_eV = -8.69791062996228e-6
+atoms = 64
+public_prepared_equal = true
+fixture = "diamond64"
+interaction_eV_per_atom = 1.3590485364867178e-7
+force_max_eV_per_A = 3.53004763203324e-5
+virial_max_eV = 0.0002163466617020049
+reference_error_eV = 0.0
+boundary = "shared prepared FP64 graph"
+edges = 10010
+pass = true
+virial_rms_eV = 0.00011446069120584305
+force_rms_eV_per_A = 1.1960746688936365e-5
+
+    [results.actual]
+    total_eV = -547.2149391369832
+    reference_eV = -537.9567072174904
+    interaction_eV = -9.258231919492808
+
+    [results.reference]
+    total_eV = -547.2149304390725
+    reference_eV = -537.9567072174904
+    interaction_eV = -9.258223221582174
+[[results]]
+configuration = "spline_fp64_same_fp32_knots"
+image_graph_equal = true
+total_addition_rounding_eV = -1.4210854715202004e-14
+interaction_error_eV = -1.372780172914645e-5
+total_error_eV = -1.3727801615459612e-5
+atoms = 663
+public_prepared_equal = true
+fixture = "water0000"
+interaction_eV_per_atom = 2.0705583301880014e-8
+force_max_eV_per_A = 2.0744251463811203e-5
+virial_max_eV = 0.00018354266614917236
+reference_error_eV = 0.0
+boundary = "public"
+edges = 50006
+pass = true
+virial_rms_eV = 0.00010967692949403908
+force_rms_eV_per_A = 3.2458317655223036e-6
+
+    [results.actual]
+    total_eV = -3207.0443810789243
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.74018252284806
+
+    [results.reference]
+    total_eV = -3207.0443673511227
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.740196250649788
+[[results]]
+configuration = "spline_fp64_same_fp32_knots"
+image_graph_equal = true
+total_addition_rounding_eV = -1.4210854715202004e-14
+interaction_error_eV = -1.372780172914645e-5
+total_error_eV = -1.3727801615459612e-5
+atoms = 663
+public_prepared_equal = true
+fixture = "water0000"
+interaction_eV_per_atom = 2.0705583301880014e-8
+force_max_eV_per_A = 2.0744251463811203e-5
+virial_max_eV = 0.00018354266614917236
+reference_error_eV = 0.0
+boundary = "shared prepared FP64 graph"
+edges = 50006
+pass = true
+virial_rms_eV = 0.00010967692949403908
+force_rms_eV_per_A = 3.2458317655223036e-6
+
+    [results.actual]
+    total_eV = -3207.0443810789243
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.74018252284806
+
+    [results.reference]
+    total_eV = -3207.0443673511227
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.740196250649788
+[[results]]
+configuration = "spline_fp64_same_fp32_knots"
+image_graph_equal = true
+total_addition_rounding_eV = -2.1316282072803006e-14
+interaction_error_eV = 9.420547877780905e-5
+total_error_eV = 9.420547871741292e-5
+atoms = 256
+public_prepared_equal = true
+fixture = "cu_compressed"
+interaction_eV_per_atom = 3.679901514758166e-7
+force_max_eV_per_A = 5.176185523617412e-15
+virial_max_eV = 0.0007513694156386919
+reference_error_eV = 0.0
+boundary = "public"
+edges = 22016
+pass = true
+virial_rms_eV = 0.00043380333411730204
+force_rms_eV_per_A = 1.390181120523895e-15
+
+    [results.actual]
+    total_eV = -853.9427037281708
+    reference_eV = -832.530610140658
+    interaction_eV = -21.41209358751278
+
+    [results.reference]
+    total_eV = -853.9427979336496
+    reference_eV = -832.530610140658
+    interaction_eV = -21.412187792991556
+[[results]]
+configuration = "spline_fp64_same_fp32_knots"
+image_graph_equal = true
+total_addition_rounding_eV = -2.1316282072803006e-14
+interaction_error_eV = 9.420547877780905e-5
+total_error_eV = 9.420547871741292e-5
+atoms = 256
+public_prepared_equal = true
+fixture = "cu_compressed"
+interaction_eV_per_atom = 3.679901514758166e-7
+force_max_eV_per_A = 5.176185523617412e-15
+virial_max_eV = 0.0007513694156386919
+reference_error_eV = 0.0
+boundary = "shared prepared FP64 graph"
+edges = 22016
+pass = true
+virial_rms_eV = 0.00043380333411730204
+force_rms_eV_per_A = 1.390181120523895e-15
+
+    [results.actual]
+    total_eV = -853.9427037281708
+    reference_eV = -832.530610140658
+    interaction_eV = -21.41209358751278
+
+    [results.reference]
+    total_eV = -853.9427979336496
+    reference_eV = -832.530610140658
+    interaction_eV = -21.412187792991556
+[[results]]
+configuration = "spline_fp64_same_fp32_knots"
+image_graph_equal = true
+total_addition_rounding_eV = 0.0
+interaction_error_eV = -1.4833142813586164e-5
+total_error_eV = -1.4833143723080866e-5
+atoms = 2112
+public_prepared_equal = true
+fixture = "dimers2112"
+interaction_eV_per_atom = 7.023268377644964e-9
+force_max_eV_per_A = 1.2074492156344263e-5
+virial_max_eV = 0.01976352710153151
+reference_error_eV = 0.0
+boundary = "public"
+edges = 2112
+pass = false
+virial_rms_eV = 0.00658784236717717
+force_rms_eV_per_A = 6.971211295348249e-6
+
+    [results.actual]
+    total_eV = -10542.419368780442
+    reference_eV = -17752.571338177182
+    interaction_eV = 7210.15196939674
+
+    [results.reference]
+    total_eV = -10542.419353947298
+    reference_eV = -17752.571338177182
+    interaction_eV = 7210.151984229883
+[[results]]
+configuration = "spline_fp64_same_fp32_knots"
+image_graph_equal = true
+total_addition_rounding_eV = 0.0
+interaction_error_eV = -1.4833142813586164e-5
+total_error_eV = -1.4833143723080866e-5
+atoms = 2112
+public_prepared_equal = true
+fixture = "dimers2112"
+interaction_eV_per_atom = 7.023268377644964e-9
+force_max_eV_per_A = 1.2074492156344263e-5
+virial_max_eV = 0.01976352710153151
+reference_error_eV = 0.0
+boundary = "shared prepared FP64 graph"
+edges = 2112
+pass = false
+virial_rms_eV = 0.00658784236717717
+force_rms_eV_per_A = 6.971211295348249e-6
+
+    [results.actual]
+    total_eV = -10542.419368780442
+    reference_eV = -17752.571338177182
+    interaction_eV = 7210.15196939674
+
+    [results.reference]
+    total_eV = -10542.419353947298
+    reference_eV = -17752.571338177182
+    interaction_eV = 7210.151984229883
+[[results]]
+configuration = "spline_fp64_same_fp32_knots"
+image_graph_equal = true
+total_addition_rounding_eV = 1.7408297026122455e-13
+interaction_error_eV = -1.3741835761749144e-5
+total_error_eV = -1.3741835573455319e-5
+atoms = 663
+public_prepared_equal = true
+fixture = "water0000_displaced"
+interaction_eV_per_atom = 2.0726750771868994e-8
+force_max_eV_per_A = 2.0744243425685482e-5
+virial_max_eV = 0.00019328765018666871
+reference_error_eV = 0.0
+boundary = "public"
+edges = 50006
+pass = true
+virial_rms_eV = 0.00011220734025528101
+force_rms_eV_per_A = 3.2445363960437754e-6
+
+    [results.actual]
+    total_eV = -3207.0503996996276
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.734163902144527
+
+    [results.reference]
+    total_eV = -3207.050385957792
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.73417764398029
+[[results]]
+configuration = "spline_fp64_same_fp32_knots"
+image_graph_equal = true
+total_addition_rounding_eV = 1.7408297026122455e-13
+interaction_error_eV = -1.3741835761749144e-5
+total_error_eV = -1.3741835573455319e-5
+atoms = 663
+public_prepared_equal = true
+fixture = "water0000_displaced"
+interaction_eV_per_atom = 2.0726750771868994e-8
+force_max_eV_per_A = 2.0744243425685482e-5
+virial_max_eV = 0.00019328765018666871
+reference_error_eV = 0.0
+boundary = "shared prepared FP64 graph"
+edges = 50006
+pass = true
+virial_rms_eV = 0.00011220734025528101
+force_rms_eV_per_A = 3.2445363960437754e-6
+
+    [results.actual]
+    total_eV = -3207.0503996996276
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.734163902144527
+
+    [results.reference]
+    total_eV = -3207.050385957792
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.73417764398029
+[[results]]
+configuration = "spline_fp64_same_fp32_knots"
+boundary = "nearby configuration pair"
+pass = true
+interaction_delta_error_eV = 1.4034032602694424e-8
+total_delta_error_eV = 1.403395799570717e-8
+fixture = "water0000"
+
+    [results.actual]
+    interaction_delta_eV = -0.006018620703532207
+    total_delta_eV = -0.006018620703343913
+
+    [results.reference]
+    interaction_delta_eV = -0.006018606669499604
+    total_delta_eV = -0.0060186066693859175
+[[results]]
+configuration = "spline_fp32"
+total_addition_rounding_eV = -2.002716064453125e-5
+interaction_error_eV = 1.2200559702080227e-5
+total_error_eV = -8.771848558808415e-5
+fixture = "diamond64"
+interaction_eV_per_atom = 1.9063374534500355e-7
+force_max_eV_per_A = 1.1046234900113916e-5
+virial_max_eV = 0.0005329820979937949
+reference_error_eV = -7.98918846385277e-5
+boundary = "comparison on identical spline knots"
+pass = true
+virial_rms_eV = 0.00024405491973049297
+force_rms_eV_per_A = 3.056122312047581e-6
+
+    [results.actual]
+    total_eV = -547.2150268554688
+    reference_eV = -537.956787109375
+    interaction_eV = -9.258219718933105
+
+    [results.reference]
+    total_eV = -547.2149391369832
+    reference_eV = -537.9567072174904
+    interaction_eV = -9.258231919492808
+[[results]]
+configuration = "spline_fp32"
+total_addition_rounding_eV = 5.7220458984375e-5
+interaction_error_eV = -5.368307043340792e-6
+total_error_eV = -0.0005407960757111141
+fixture = "water0000"
+interaction_eV_per_atom = 8.096994032188222e-9
+force_max_eV_per_A = 4.797291949021343e-6
+virial_max_eV = 0.002486184975253991
+reference_error_eV = -0.0005926482276663592
+boundary = "comparison on identical spline knots"
+pass = true
+virial_rms_eV = 0.001011538146598757
+force_rms_eV_per_A = 1.1277315244955668e-6
+
+    [results.actual]
+    total_eV = -3207.044921875
+    reference_eV = -3230.78515625
+    interaction_eV = 23.740177154541016
+
+    [results.reference]
+    total_eV = -3207.0443810789243
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.74018252284806
+[[results]]
+configuration = "spline_fp32"
+total_addition_rounding_eV = 1.9073486328125e-5
+interaction_error_eV = 2.6174182700344772e-5
+total_error_eV = -4.529526665919548e-5
+fixture = "cu_compressed"
+interaction_eV_per_atom = 1.0224290117322177e-7
+force_max_eV_per_A = 8.598435766115319e-7
+virial_max_eV = 0.0024949606904556276
+reference_error_eV = -9.054293570898153e-5
+boundary = "comparison on identical spline knots"
+pass = true
+virial_rms_eV = 0.0013493638081739975
+force_rms_eV_per_A = 2.552306639887054e-7
+
+    [results.actual]
+    total_eV = -853.9427490234375
+    reference_eV = -832.5307006835938
+    interaction_eV = -21.412067413330078
+
+    [results.reference]
+    total_eV = -853.9427037281708
+    reference_eV = -832.530610140658
+    interaction_eV = -21.41209358751278
+[[results]]
+configuration = "spline_fp32"
+total_addition_rounding_eV = 0.0
+interaction_error_eV = 0.002327478259758209
+total_error_eV = -0.0025062195581995184
+fixture = "dimers2112"
+interaction_eV_per_atom = 1.1020256911733943e-6
+force_max_eV_per_A = 9.815182195893613e-7
+virial_max_eV = 0.2845056633832428
+reference_error_eV = -0.004833697817957727
+boundary = "comparison on identical spline knots"
+pass = false
+virial_rms_eV = 0.0948352211277476
+force_rms_eV_per_A = 5.666797995303919e-7
+
+    [results.actual]
+    total_eV = -10542.421875
+    reference_eV = -17752.576171875
+    interaction_eV = 7210.154296875
+
+    [results.reference]
+    total_eV = -10542.419368780442
+    reference_eV = -17752.571338177182
+    interaction_eV = 7210.15196939674
+[[results]]
+configuration = "spline_fp32"
+total_addition_rounding_eV = -3.0517578125e-5
+interaction_error_eV = -2.525191401758775e-6
+total_error_eV = -0.0006256909973672009
+fixture = "water0000_displaced"
+interaction_eV_per_atom = 3.808735145940837e-9
+force_max_eV_per_A = 4.960847629797982e-6
+virial_max_eV = 0.002612413811618808
+reference_error_eV = -0.0005926482276663592
+boundary = "comparison on identical spline knots"
+pass = true
+virial_rms_eV = 0.0010106961283001838
+force_rms_eV_per_A = 1.1426430918618647e-6
+
+    [results.actual]
+    total_eV = -3207.051025390625
+    reference_eV = -3230.78515625
+    interaction_eV = 23.734161376953125
+
+    [results.reference]
+    total_eV = -3207.0503996996276
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.734163902144527
+[[results]]
+configuration = "spline_fp64"
+image_graph_equal = true
+total_addition_rounding_eV = -3.375077994860476e-14
+interaction_error_eV = 3.730349362740526e-14
+total_error_eV = 0.0
+atoms = 64
+public_prepared_equal = true
+fixture = "diamond64"
+interaction_eV_per_atom = 5.828670879282072e-16
+force_max_eV_per_A = 2.2311397174235026e-10
+virial_max_eV = 9.734577588460525e-10
+reference_error_eV = 0.0
+boundary = "public"
+edges = 10010
+pass = true
+virial_rms_eV = 5.88247089523219e-10
+force_rms_eV_per_A = 7.506001685581379e-11
+
+    [results.actual]
+    total_eV = -547.2149304390725
+    reference_eV = -537.9567072174904
+    interaction_eV = -9.258223221582137
+
+    [results.reference]
+    total_eV = -547.2149304390725
+    reference_eV = -537.9567072174904
+    interaction_eV = -9.258223221582174
+[[results]]
+configuration = "spline_fp64"
+image_graph_equal = true
+total_addition_rounding_eV = -3.375077994860476e-14
+interaction_error_eV = 3.730349362740526e-14
+total_error_eV = 0.0
+atoms = 64
+public_prepared_equal = true
+fixture = "diamond64"
+interaction_eV_per_atom = 5.828670879282072e-16
+force_max_eV_per_A = 2.2311397174235026e-10
+virial_max_eV = 9.734577588460525e-10
+reference_error_eV = 0.0
+boundary = "shared prepared FP64 graph"
+edges = 10010
+pass = true
+virial_rms_eV = 5.88247089523219e-10
+force_rms_eV_per_A = 7.506001685581379e-11
+
+    [results.actual]
+    total_eV = -547.2149304390725
+    reference_eV = -537.9567072174904
+    interaction_eV = -9.258223221582137
+
+    [results.reference]
+    total_eV = -547.2149304390725
+    reference_eV = -537.9567072174904
+    interaction_eV = -9.258223221582174
+[[results]]
+image_graph_equal = true
+workspace_bytes = 1849024
+n = 3
+median_allocated_bytes = 1.440304e6
+retained_density_bytes = 0
+atoms = 64
+fixture = "diamond64"
+allocations = [6111.0, 6111.0, 6111.0]
+median_gc_s = 0.0
+atom_projection_bytes = 262144
+atom_projection_bytes_per_atom = 4096
+boundary = "public timing"
+configuration = "spline_fp64"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 0.468725567
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+public_prepared_equal = true
+min_s = 0.468255875
+bytes = [1.440304e6, 1.440304e6, 1.440304e6]
+median_allocations = 6111.0
+max_s = 0.4695458
+edges = 10010
+seconds = [0.468255875, 0.4695458, 0.468725567]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 0.712798718
+    bytes = 15571888
+    compile_seconds = 0.243575141
+[[results]]
+image_graph_equal = true
+workspace_bytes = 1849024
+n = 3
+median_allocated_bytes = 1.293584e6
+retained_density_bytes = 0
+atoms = 64
+fixture = "diamond64"
+allocations = [3546.0, 3546.0, 3546.0]
+median_gc_s = 0.0
+atom_projection_bytes = 262144
+atom_projection_bytes_per_atom = 4096
+boundary = "prepared timing"
+configuration = "spline_fp64"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 0.46450016
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+public_prepared_equal = true
+min_s = 0.464353359
+bytes = [1.293584e6, 1.293584e6, 1.293584e6]
+median_allocations = 3546.0
+max_s = 0.465516694
+edges = 10010
+seconds = [0.46450016, 0.465516694, 0.464353359]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 0.512994361
+    bytes = 2527616
+    compile_seconds = 0.042599588
+[[results]]
+configuration = "spline_fp64"
+image_graph_equal = true
+total_addition_rounding_eV = -1.5987211554602254e-13
+interaction_error_eV = -1.3322676295501878e-12
+total_error_eV = -1.3642420526593924e-12
+atoms = 663
+public_prepared_equal = true
+fixture = "water0000"
+interaction_eV_per_atom = 2.0094534382355774e-15
+force_max_eV_per_A = 6.342992797669922e-11
+virial_max_eV = 1.1116014775325311e-9
+reference_error_eV = 0.0
+boundary = "public"
+edges = 50006
+pass = true
+virial_rms_eV = 4.4138078528191387e-10
+force_rms_eV_per_A = 1.3909567077277511e-11
+
+    [results.actual]
+    total_eV = -3207.044367351124
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.740196250648456
+
+    [results.reference]
+    total_eV = -3207.0443673511227
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.740196250649788
+[[results]]
+configuration = "spline_fp64"
+image_graph_equal = true
+total_addition_rounding_eV = -1.5987211554602254e-13
+interaction_error_eV = -1.3322676295501878e-12
+total_error_eV = -1.3642420526593924e-12
+atoms = 663
+public_prepared_equal = true
+fixture = "water0000"
+interaction_eV_per_atom = 2.0094534382355774e-15
+force_max_eV_per_A = 6.342992797669922e-11
+virial_max_eV = 1.1116014775325311e-9
+reference_error_eV = 0.0
+boundary = "shared prepared FP64 graph"
+edges = 50006
+pass = true
+virial_rms_eV = 4.4138078528191387e-10
+force_rms_eV_per_A = 1.3909567077277511e-11
+
+    [results.actual]
+    total_eV = -3207.044367351124
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.740196250648456
+
+    [results.reference]
+    total_eV = -3207.0443673511227
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.740196250649788
+[[results]]
+image_graph_equal = true
+workspace_bytes = 11299152
+n = 3
+median_allocated_bytes = 9.384272e6
+retained_density_bytes = 0
+atoms = 663
+fixture = "water0000"
+allocations = [41526.0, 41526.0, 41526.0]
+median_gc_s = 0.0
+atom_projection_bytes = 2715648
+atom_projection_bytes_per_atom = 4096
+boundary = "public timing"
+configuration = "spline_fp64"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 3.063847361
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+public_prepared_equal = true
+min_s = 3.060583419
+bytes = [9.384272e6, 9.384272e6, 9.384272e6]
+median_allocations = 41526.0
+max_s = 3.07118727
+edges = 50006
+seconds = [3.07118727, 3.063847361, 3.060583419]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 3.124016749
+    bytes = 22240864
+    compile_seconds = 0.068880971
+[[results]]
+image_graph_equal = true
+workspace_bytes = 11299152
+n = 3
+median_allocated_bytes = 8.068744e6
+retained_density_bytes = 0
+atoms = 663
+fixture = "water0000"
+allocations = [27440.0, 27440.0, 27440.0]
+median_gc_s = 0.0
+atom_projection_bytes = 2715648
+atom_projection_bytes_per_atom = 4096
+boundary = "prepared timing"
+configuration = "spline_fp64"
+gc_seconds = [0.0, 0.0, 0.034983068]
+median_s = 3.061504452
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+public_prepared_equal = true
+min_s = 3.052127975
+bytes = [8.068744e6, 8.068744e6, 8.068744e6]
+median_allocations = 27440.0
+max_s = 3.105383776
+edges = 50006
+seconds = [3.061504452, 3.052127975, 3.105383776]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 3.046835615
+    bytes = 11082920
+    compile_seconds = 0.0
+[[results]]
+configuration = "spline_fp64"
+image_graph_equal = true
+total_addition_rounding_eV = 2.1316282072803006e-14
+interaction_error_eV = 2.4513724383723456e-13
+total_error_eV = 2.2737367544323206e-13
+atoms = 256
+public_prepared_equal = true
+fixture = "cu_compressed"
+interaction_eV_per_atom = 9.575673587391975e-16
+force_max_eV_per_A = 3.752853277352703e-15
+virial_max_eV = 7.1236172516364604e-9
+reference_error_eV = 0.0
+boundary = "public"
+edges = 22016
+pass = true
+virial_rms_eV = 4.112603553468102e-9
+force_rms_eV_per_A = 1.1684335705315273e-15
+
+    [results.actual]
+    total_eV = -853.9427979336493
+    reference_eV = -832.530610140658
+    interaction_eV = -21.41218779299131
+
+    [results.reference]
+    total_eV = -853.9427979336496
+    reference_eV = -832.530610140658
+    interaction_eV = -21.412187792991556
+[[results]]
+configuration = "spline_fp64"
+image_graph_equal = true
+total_addition_rounding_eV = 2.1316282072803006e-14
+interaction_error_eV = 2.4513724383723456e-13
+total_error_eV = 2.2737367544323206e-13
+atoms = 256
+public_prepared_equal = true
+fixture = "cu_compressed"
+interaction_eV_per_atom = 9.575673587391975e-16
+force_max_eV_per_A = 3.752853277352703e-15
+virial_max_eV = 7.1236172516364604e-9
+reference_error_eV = 0.0
+boundary = "shared prepared FP64 graph"
+edges = 22016
+pass = true
+virial_rms_eV = 4.112603553468102e-9
+force_rms_eV_per_A = 1.1684335705315273e-15
+
+    [results.actual]
+    total_eV = -853.9427979336493
+    reference_eV = -832.530610140658
+    interaction_eV = -21.41218779299131
+
+    [results.reference]
+    total_eV = -853.9427979336496
+    reference_eV = -832.530610140658
+    interaction_eV = -21.412187792991556
+[[results]]
+image_graph_equal = true
+workspace_bytes = 4588048
+n = 3
+median_allocated_bytes = 3.91304e6
+retained_density_bytes = 0
+atoms = 256
+fixture = "cu_compressed"
+allocations = [16374.0, 16374.0, 16374.0]
+median_gc_s = 0.0
+atom_projection_bytes = 1048576
+atom_projection_bytes_per_atom = 4096
+boundary = "public timing"
+configuration = "spline_fp64"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 1.121412669
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+public_prepared_equal = true
+min_s = 1.117166212
+bytes = [3.91304e6, 3.91304e6, 3.91304e6]
+median_allocations = 16374.0
+max_s = 1.123157205
+edges = 22016
+seconds = [1.117166212, 1.123157205, 1.121412669]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 1.113735259
+    bytes = 8559256
+    compile_seconds = 0.0
+[[results]]
+image_graph_equal = true
+workspace_bytes = 4588048
+n = 3
+median_allocated_bytes = 3.462904e6
+retained_density_bytes = 0
+atoms = 256
+fixture = "cu_compressed"
+allocations = [11145.0, 11145.0, 11145.0]
+median_gc_s = 0.0
+atom_projection_bytes = 1048576
+atom_projection_bytes_per_atom = 4096
+boundary = "prepared timing"
+configuration = "spline_fp64"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 1.123935188
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+public_prepared_equal = true
+min_s = 1.123041635
+bytes = [3.462904e6, 3.462904e6, 3.462904e6]
+median_allocations = 11145.0
+max_s = 1.129215179
+edges = 22016
+seconds = [1.129215179, 1.123041635, 1.123935188]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 1.120805536
+    bytes = 4692784
+    compile_seconds = 0.0
+[[results]]
+configuration = "spline_fp64"
+image_graph_equal = true
+total_addition_rounding_eV = 9.094947017729282e-13
+interaction_error_eV = -2.4374458007514477e-10
+total_error_eV = -2.4374458007514477e-10
+atoms = 2112
+public_prepared_equal = true
+fixture = "dimers2112"
+interaction_eV_per_atom = 1.1540936556588294e-13
+force_max_eV_per_A = 5.761676469262511e-9
+virial_max_eV = 9.429037163499743e-6
+reference_error_eV = 0.0
+boundary = "public"
+edges = 2112
+pass = true
+virial_rms_eV = 3.143012387833248e-6
+force_rms_eV_per_A = 3.326501591279068e-9
+
+    [results.actual]
+    total_eV = -10542.419353947542
+    reference_eV = -17752.571338177182
+    interaction_eV = 7210.151984229639
+
+    [results.reference]
+    total_eV = -10542.419353947298
+    reference_eV = -17752.571338177182
+    interaction_eV = 7210.151984229883
+[[results]]
+configuration = "spline_fp64"
+image_graph_equal = true
+total_addition_rounding_eV = 9.094947017729282e-13
+interaction_error_eV = -2.4374458007514477e-10
+total_error_eV = -2.4374458007514477e-10
+atoms = 2112
+public_prepared_equal = true
+fixture = "dimers2112"
+interaction_eV_per_atom = 1.1540936556588294e-13
+force_max_eV_per_A = 5.761676469262511e-9
+virial_max_eV = 9.429037163499743e-6
+reference_error_eV = 0.0
+boundary = "shared prepared FP64 graph"
+edges = 2112
+pass = true
+virial_rms_eV = 3.143012387833248e-6
+force_rms_eV_per_A = 3.326501591279068e-9
+
+    [results.actual]
+    total_eV = -10542.419353947542
+    reference_eV = -17752.571338177182
+    interaction_eV = 7210.151984229639
+
+    [results.reference]
+    total_eV = -10542.419353947298
+    reference_eV = -17752.571338177182
+    interaction_eV = 7210.151984229883
+[[results]]
+configuration = "spline_fp64"
+image_graph_equal = true
+total_addition_rounding_eV = -1.4210854715202004e-13
+interaction_error_eV = -1.2363443602225743e-12
+total_error_eV = -1.3642420526593924e-12
+atoms = 663
+public_prepared_equal = true
+fixture = "water0000_displaced"
+interaction_eV_per_atom = 1.864772790682616e-15
+force_max_eV_per_A = 9.224194741364045e-10
+virial_max_eV = 1.2899477042083163e-9
+reference_error_eV = 0.0
+boundary = "public"
+edges = 50006
+pass = true
+virial_rms_eV = 7.263314500245119e-10
+force_rms_eV_per_A = 3.935757856679195e-11
+
+    [results.actual]
+    total_eV = -3207.0503859577934
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.734177643979052
+
+    [results.reference]
+    total_eV = -3207.050385957792
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.73417764398029
+[[results]]
+configuration = "spline_fp64"
+image_graph_equal = true
+total_addition_rounding_eV = -1.4210854715202004e-13
+interaction_error_eV = -1.2363443602225743e-12
+total_error_eV = -1.3642420526593924e-12
+atoms = 663
+public_prepared_equal = true
+fixture = "water0000_displaced"
+interaction_eV_per_atom = 1.864772790682616e-15
+force_max_eV_per_A = 9.224194741364045e-10
+virial_max_eV = 1.2899477042083163e-9
+reference_error_eV = 0.0
+boundary = "shared prepared FP64 graph"
+edges = 50006
+pass = true
+virial_rms_eV = 7.263314500245119e-10
+force_rms_eV_per_A = 3.935757856679195e-11
+
+    [results.actual]
+    total_eV = -3207.0503859577934
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.734177643979052
+
+    [results.reference]
+    total_eV = -3207.050385957792
+    reference_eV = -3230.7845636017723
+    interaction_eV = 23.73417764398029
+[[results]]
+configuration = "spline_fp64"
+boundary = "nearby configuration pair"
+pass = true
+interaction_delta_error_eV = 9.592326932761353e-14
+total_delta_error_eV = 0.0
+fixture = "water0000"
+
+    [results.actual]
+    interaction_delta_eV = -0.006018606669403681
+    total_delta_eV = -0.0060186066693859175
+
+    [results.reference]
+    interaction_delta_eV = -0.006018606669499604
+    total_delta_eV = -0.0060186066693859175
+[[results]]
+configuration = "0b3_direct_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = 1.52587890625e-5
+interaction_error_eV = -0.000214836733903212
+total_error_eV = -0.0002478072026406153
+atoms = 256
+public_prepared_equal = true
+fixture = "cu_compressed"
+interaction_eV_per_atom = 8.392059918094219e-7
+force_max_eV_per_A = 1.2524052686974017e-6
+virial_max_eV = 0.16756911855100043
+reference_error_eV = -4.82292578567467e-5
+boundary = "public"
+edges = 22016
+pass = false
+virial_rms_eV = 0.09669911365381706
+force_rms_eV_per_A = 3.455758969852393e-7
+
+    [results.actual]
+    total_eV = -849.344482421875
+    reference_eV = -153.6662139892578
+    interaction_eV = -695.6782836914062
+
+    [results.reference]
+    total_eV = -849.3442346146724
+    reference_eV = -153.66616575999996
+    interaction_eV = -695.6780688546723
+[[results]]
+configuration = "0b3_direct_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = 1.52587890625e-5
+interaction_error_eV = -0.000214836733903212
+total_error_eV = -0.0002478072026406153
+atoms = 256
+public_prepared_equal = true
+fixture = "cu_compressed"
+interaction_eV_per_atom = 8.392059918094219e-7
+force_max_eV_per_A = 1.2524052686974017e-6
+virial_max_eV = 0.16756911855100043
+reference_error_eV = -4.82292578567467e-5
+boundary = "shared prepared FP64 graph"
+edges = 22016
+pass = false
+virial_rms_eV = 0.09669911365381706
+force_rms_eV_per_A = 3.455758969852393e-7
+
+    [results.actual]
+    total_eV = -849.344482421875
+    reference_eV = -153.6662139892578
+    interaction_eV = -695.6782836914062
+
+    [results.reference]
+    total_eV = -849.3442346146724
+    reference_eV = -153.66616575999996
+    interaction_eV = -695.6780688546723
+[[results]]
+image_graph_equal = true
+workspace_bytes = 3363384
+n = 3
+median_allocated_bytes = 2.381848e6
+retained_density_bytes = 0
+atoms = 256
+fixture = "cu_compressed"
+allocations = [14831.0, 14831.0, 14831.0]
+median_gc_s = 0.0
+atom_projection_bytes = 524288
+atom_projection_bytes_per_atom = 2048
+boundary = "public timing"
+configuration = "0b3_direct_fp32"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 1.417085283
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+public_prepared_equal = true
+min_s = 1.415556587
+bytes = [2.381848e6, 2.381848e6, 2.381848e6]
+median_allocations = 14831.0
+max_s = 1.417442595
+edges = 22016
+seconds = [1.417085283, 1.415556587, 1.417442595]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 1.635954806
+    bytes = 20089592
+    compile_seconds = 0.211235932
+[[results]]
+image_graph_equal = true
+workspace_bytes = 4793224
+n = 3
+median_allocated_bytes = 1.934448e6
+retained_density_bytes = 0
+atoms = 256
+fixture = "cu_compressed"
+allocations = [9602.0, 9602.0, 9602.0]
+median_gc_s = 0.0
+atom_projection_bytes = 524288
+atom_projection_bytes_per_atom = 2048
+boundary = "prepared timing"
+configuration = "0b3_direct_fp32"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 1.407461806
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+public_prepared_equal = true
+min_s = 1.404855555
+bytes = [1.934448e6, 1.934448e6, 1.934448e6]
+median_allocations = 9602.0
+max_s = 1.411891272
+edges = 22016
+seconds = [1.404855555, 1.407461806, 1.411891272]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 1.412835236
+    bytes = 2597832
+    compile_seconds = 0.0
+[[results]]
+total_addition_rounding_eV = 1.52587890625e-5
+image_graph_equal = true
+n = 3
+interaction_error_eV = -0.000214836733903212
+median_allocated_bytes = 1.93328e6
+atoms = 256
+fixture = "cu_compressed"
+reference_error_eV = -4.82292578567467e-5
+allocations = [9595.0, 9595.0, 9595.0]
+median_gc_s = 0.0
+boundary = "prepared accumulation diagnostic"
+force_rms_eV_per_A = 3.455758969852393e-7
+configuration = "0b3_direct_fp32"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 1.401432181
+total_error_eV = -0.0002478072026406153
+public_prepared_equal = true
+min_s = 1.400523868
+bytes = [1.93328e6, 1.93328e6, 1.93328e6]
+median_allocations = 9595.0
+interaction_eV_per_atom = 8.392059918094219e-7
+force_max_eV_per_A = 1.2524052686974017e-6
+virial_max_eV = 0.16756911855100043
+max_s = 1.414254143
+edges = 22016
+pass = false
+virial_accumulator = "Float32"
+virial_rms_eV = 0.09669911365381706
+seconds = [1.414254143, 1.401432181, 1.400523868]
+
+    [results.actual]
+    total_eV = -849.344482421875
+    reference_eV = -153.6662139892578
+    interaction_eV = -695.6782836914062
+
+    [results.reference]
+    total_eV = -849.3442346146724
+    reference_eV = -153.66616575999996
+    interaction_eV = -695.6780688546723
+[[results]]
+total_addition_rounding_eV = 1.52587890625e-5
+image_graph_equal = true
+n = 3
+interaction_error_eV = -0.000214836733903212
+median_allocated_bytes = 1.933376e6
+atoms = 256
+fixture = "cu_compressed"
+reference_error_eV = -4.82292578567467e-5
+allocations = [9595.0, 9595.0, 9595.0]
+median_gc_s = 0.0
+boundary = "prepared accumulation diagnostic"
+force_rms_eV_per_A = 3.455758969852393e-7
+configuration = "0b3_direct_fp32"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 1.403115788
+total_error_eV = -0.0002478072026406153
+public_prepared_equal = true
+min_s = 1.403075338
+bytes = [1.933376e6, 1.933376e6, 1.933376e6]
+median_allocations = 9595.0
+interaction_eV_per_atom = 8.392059918094219e-7
+force_max_eV_per_A = 1.2524052686974017e-6
+virial_max_eV = 0.002356833281510262
+max_s = 1.407135375
+edges = 22016
+pass = true
+virial_accumulator = "Float64"
+virial_rms_eV = 0.0013593519635368438
+seconds = [1.403075338, 1.407135375, 1.403115788]
+
+    [results.actual]
+    total_eV = -849.344482421875
+    reference_eV = -153.6662139892578
+    interaction_eV = -695.6782836914062
+
+    [results.reference]
+    total_eV = -849.3442346146724
+    reference_eV = -153.66616575999996
+    interaction_eV = -695.6780688546723
+[[results]]
+configuration = "0b3_spline_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = 1.52587890625e-5
+interaction_error_eV = 0.000456549984846788
+total_error_eV = 0.0004235795161093847
+atoms = 256
+public_prepared_equal = true
+fixture = "cu_compressed"
+interaction_eV_per_atom = 1.7833983783077656e-6
+force_max_eV_per_A = 1.5865090591508918e-6
+virial_max_eV = 0.16732497792600043
+reference_error_eV = -4.82292578567467e-5
+boundary = "public"
+edges = 22016
+pass = false
+virial_rms_eV = 0.09655815904063648
+force_rms_eV_per_A = 4.2939875261486274e-7
+
+    [results.actual]
+    total_eV = -849.3438110351562
+    reference_eV = -153.6662139892578
+    interaction_eV = -695.6776123046875
+
+    [results.reference]
+    total_eV = -849.3442346146724
+    reference_eV = -153.66616575999996
+    interaction_eV = -695.6780688546723
+[[results]]
+configuration = "0b3_spline_fp32"
+image_graph_equal = true
+total_addition_rounding_eV = 1.52587890625e-5
+interaction_error_eV = 0.000456549984846788
+total_error_eV = 0.0004235795161093847
+atoms = 256
+public_prepared_equal = true
+fixture = "cu_compressed"
+interaction_eV_per_atom = 1.7833983783077656e-6
+force_max_eV_per_A = 1.5865090591508918e-6
+virial_max_eV = 0.16732497792600043
+reference_error_eV = -4.82292578567467e-5
+boundary = "shared prepared FP64 graph"
+edges = 22016
+pass = false
+virial_rms_eV = 0.09655815904063648
+force_rms_eV_per_A = 4.2939875261486274e-7
+
+    [results.actual]
+    total_eV = -849.3438110351562
+    reference_eV = -153.6662139892578
+    interaction_eV = -695.6776123046875
+
+    [results.reference]
+    total_eV = -849.3442346146724
+    reference_eV = -153.66616575999996
+    interaction_eV = -695.6780688546723
+[[results]]
+image_graph_equal = true
+workspace_bytes = 3363384
+n = 3
+median_allocated_bytes = 2.381176e6
+retained_density_bytes = 0
+atoms = 256
+fixture = "cu_compressed"
+allocations = [14837.0, 14837.0, 14837.0]
+median_gc_s = 0.0
+atom_projection_bytes = 524288
+atom_projection_bytes_per_atom = 2048
+boundary = "public timing"
+configuration = "0b3_spline_fp32"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 1.138700627
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+public_prepared_equal = true
+min_s = 1.135048022
+bytes = [2.381176e6, 2.381176e6, 2.381176e6]
+median_allocations = 14837.0
+max_s = 1.14218746
+edges = 22016
+seconds = [1.14218746, 1.138700627, 1.135048022]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 1.226016011
+    bytes = 11619048
+    compile_seconds = 0.089410302
+[[results]]
+image_graph_equal = true
+workspace_bytes = 4793224
+n = 3
+median_allocated_bytes = 1.934112e6
+retained_density_bytes = 0
+atoms = 256
+fixture = "cu_compressed"
+allocations = [9608.0, 9608.0, 9608.0]
+median_gc_s = 0.0
+atom_projection_bytes = 524288
+atom_projection_bytes_per_atom = 2048
+boundary = "prepared timing"
+configuration = "0b3_spline_fp32"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 1.139130868
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+public_prepared_equal = true
+min_s = 1.134692041
+bytes = [1.934112e6, 1.934112e6, 1.934112e6]
+median_allocations = 9608.0
+max_s = 1.141592908
+edges = 22016
+seconds = [1.139130868, 1.134692041, 1.141592908]
+
+    [results.warmup]
+    gc_seconds = 0.0
+    seconds = 1.163136473
+    bytes = 2755640
+    compile_seconds = 0.009228097
+[[results]]
+total_addition_rounding_eV = 1.52587890625e-5
+image_graph_equal = true
+n = 3
+interaction_error_eV = 0.000456549984846788
+median_allocated_bytes = 1.931984e6
+atoms = 256
+fixture = "cu_compressed"
+reference_error_eV = -4.82292578567467e-5
+allocations = [9600.0, 9600.0, 9600.0]
+median_gc_s = 0.0
+boundary = "prepared accumulation diagnostic"
+force_rms_eV_per_A = 4.2939875261486274e-7
+configuration = "0b3_spline_fp32"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 1.14977642
+total_error_eV = 0.0004235795161093847
+public_prepared_equal = true
+min_s = 1.14961947
+bytes = [1.931984e6, 1.931984e6, 1.931984e6]
+median_allocations = 9600.0
+interaction_eV_per_atom = 1.7833983783077656e-6
+force_max_eV_per_A = 1.5865090591508918e-6
+virial_max_eV = 0.16732497792600043
+max_s = 1.15476766
+edges = 22016
+pass = false
+virial_accumulator = "Float32"
+virial_rms_eV = 0.09655815904063648
+seconds = [1.15476766, 1.14977642, 1.14961947]
+
+    [results.actual]
+    total_eV = -849.3438110351562
+    reference_eV = -153.6662139892578
+    interaction_eV = -695.6776123046875
+
+    [results.reference]
+    total_eV = -849.3442346146724
+    reference_eV = -153.66616575999996
+    interaction_eV = -695.6780688546723
+[[results]]
+total_addition_rounding_eV = 1.52587890625e-5
+image_graph_equal = true
+n = 3
+interaction_error_eV = 0.000456549984846788
+median_allocated_bytes = 1.93208e6
+atoms = 256
+fixture = "cu_compressed"
+reference_error_eV = -4.82292578567467e-5
+allocations = [9600.0, 9600.0, 9600.0]
+median_gc_s = 0.0
+boundary = "prepared accumulation diagnostic"
+force_rms_eV_per_A = 4.2939875261486274e-7
+configuration = "0b3_spline_fp32"
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 1.14474984
+total_error_eV = 0.0004235795161093847
+public_prepared_equal = true
+min_s = 1.143237594
+bytes = [1.93208e6, 1.93208e6, 1.93208e6]
+median_allocations = 9600.0
+interaction_eV_per_atom = 1.7833983783077656e-6
+force_max_eV_per_A = 1.5865090591508918e-6
+virial_max_eV = 0.0009985551032514195
+max_s = 1.148899957
+edges = 22016
+pass = true
+virial_accumulator = "Float64"
+virial_rms_eV = 0.0005744906224027876
+seconds = [1.148899957, 1.14474984, 1.143237594]
+
+    [results.actual]
+    total_eV = -849.3438110351562
+    reference_eV = -153.6662139892578
+    interaction_eV = -695.6776123046875
+
+    [results.reference]
+    total_eV = -849.3442346146724
+    reference_eV = -153.66616575999996
+    interaction_eV = -695.6780688546723

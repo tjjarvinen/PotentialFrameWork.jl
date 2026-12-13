@@ -1,0 +1,5 @@
+spline position max_error=2.733748782901557e-9
+spline strain max_error=4.109951490249841e-9
+Test Summary:                               | Pass  Total  Time
+Checkpoint radial spline finite differences |    7      7  1.6s
+(checkpoint_sha256 = "01bfe22100139f424713cf921144e5509cbe353d67aa9fa1be9c6e1e0ed35845", radial_sha256 = "8dbad628fae950d102cfebcf29768eb5d5b8d8d46738c042f1d29d596236d7db", source_precision = Float64, runtime_precision = Float64, species = (6,), distance_domain = (1.2, 6.0), intervals = ((6603,), (8772,)), table_representatives = ((6, 6),), tables_per_layer = 1, table_bytes = 467794072, radial_atol = 1.0e-9, derivative_atol = 2.0e-6, structure_tolerances = (energy = (2.0e-8, 0.0), interaction = (3.0e-9, 2.0e-11), force = (3.0e-9, 2.0e-11), virial = (3.0e-9, 2.0e-11)), value_errors = (9.94656801367455e-10, 9.921858890038493e-10), derivative_errors = (1.9985224071206176e-6, 1.998513695866677e-6), structure_errors = ((energy = 2.2737367544323206e-13, interaction = 1.6697754290362354e-13, force = 2.585260894250041e-10, virial = 9.001297485156101e-10),))
