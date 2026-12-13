@@ -47,7 +47,7 @@ Julia artifact. The example runs in Julia with the default Float64 calculator.
 
 You can use the calculator in [Molly](https://github.com/JuliaMolSim/Molly.jl) to perform molecular dynamics in Julia.
 
-With [AtomsCalculators](https://github.com/JuliaMolSim/AtomsCalculators.jl) interface also supports
+[AtomsCalculators](https://github.com/JuliaMolSim/AtomsCalculators.jl) interface also supports
 [i-PI](https://ipi-code.org/) interface with [IPICalculator.jl](https://github.com/JuliaMolSim/IPICalculator.jl).
 This allows the calculator be used as an [ASE](https://ase-lib.org/) calculator in python.
 
