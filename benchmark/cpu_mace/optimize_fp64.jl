@@ -32,6 +32,7 @@ function condensed_report(calc)
     Dict(string(k) => report_value(v) for (k,v) in pairs(report) if !isnothing(v))
 end
 report_value(x) = x
+report_value(x::DataType) = string(x)
 report_value(x::Tuple) = collect(map(report_value, x))
 report_value(x::NamedTuple) = Dict(string(k) => report_value(v) for (k,v) in pairs(x))
 

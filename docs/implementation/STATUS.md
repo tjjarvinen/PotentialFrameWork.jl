@@ -2431,3 +2431,29 @@ See the [precision measurements](../../benchmark/cpu_mace/results/2026-12-13-fp3
 and [reproduction commands](../../benchmark/cpu_mace/results/2026-12-13-fp32-9950x/reproduce.md)
 for warm public and prepared E, EF and EFV requests, allocations,
 workspace sizes, stage timing, and the layer projection comparison.
+
+## CPU MACE spline precision — 13 December 2026
+
+`spline_calculator(T, direct; ...)` stores and evaluates spline tables and the
+runtime model in `Float32` or `Float64`. The untyped call inherits the source
+precision. Both forms use analytic radial values and tangents from the direct
+source and construct Hermite coefficients in FP64 on the representable runtime
+grid. Fitting checks the rounded evaluator, including knot neighborhoods and
+the final interval. Reports include the source and runtime types, declared
+domain, payload bytes and observed residuals. The byte limit covers runtime
+tables. The scratch and temporary FP64 fitting coefficients have separate
+memory costs. The original FP64 defaults and the PR #29 FP64 periodic
+geometry path remain in use.
+
+The MACE suite passed 553 assertions on Julia 1.13.5 and 1.10.14. The MP-0
+Medium FP64 spline passed the checkpoint finite-difference regression. OFF23
+and foundation checkpoint validations passed. The MP-0 Medium FP32 spline
+fit meets the PR #29 structure gates for the matched diamond, water and Cu
+fixtures and for the nearby water displacement. The dimer grid and the
+MP-0b3 Cu regression exceed the homogeneous FP32 virial targets. An
+FP64 virial accumulator with FP32 edge products brought MP-0b3 Cu within
+target. The dimer grid still exceeded both virial targets under that
+benchmark diagnostic. See the [run report](../../benchmark/cpu_mace/results/2026-12-13-fp32-splines-9950x/results.md)
+and [reproduction commands](../../benchmark/cpu_mace/results/2026-12-13-fp32-splines-9950x/reproduce.md)
+for those failures, the matched stock Torch-MACE and Symmetrix-XL results,
+and setup, table and workspace costs.

@@ -309,7 +309,7 @@ end
     kwargs = (; species=[1], distance_domain=(0.2, 1.65), validation_systems=[sys])
     spline = M.spline_calculator(calc; kwargs...)
     @test_throws ArgumentError convert_precision(Float32, spline)
-    @test_throws ArgumentError M.spline_calculator(convert_precision(Float32, calc); kwargs...)
+    @test_throws ArgumentError M.spline_calculator(Float32, spline; kwargs...)
     report = M.spline_report(spline)
     @test report.tables_per_layer == 1
     @test max(report.value_errors...) <= report.radial_atol
@@ -435,4 +435,100 @@ end
     model.embedding[1] *= 2
     @test AC.energy_forces_virial(sys, source) == ref
     @test AC.energy_forces_virial(sys, calc; workspace=ws) != result
+end
+
+@testset "MACE spline source and runtime precision" begin
+    M, AC = TestMACE, AtomsCalculators
+    source = two_hop_mace(; multispecies=true)
+    direct32 = M.convert_precision(Float32, source)
+    domain = (0.201, Float64(direct32.model.basis.cutoff))
+    cell = (SVector(4.0,0,0), SVector(0,4.0,0), SVector(0,0,4.0)) .* u"Å"
+    dimer(r, species=:H) = AtomsBase.atomic_system(
+        [:H => SVector(0.0,0,0)*u"Å", species => SVector(r,0,0)*u"Å"],
+        cell, (false,false,false))
+    sys = dimer(0.82)
+    expected = AC.energy_forces_virial(sys, source)
+    expected32 = AC.energy_forces_virial(sys, direct32)
+    tolerances = (energy=(5e-6,0.0), interaction=(5e-6,0.0), force=(2e-5,0.0), virial=(2e-5,0.0))
+    opts = (; species=[1], distance_domain=domain, validation_systems=[sys],
+            structure_tolerances=tolerances, radial_atol=2e-6, derivative_atol=8e-5,
+            initial_intervals=512, max_refinements=0)
+    from64 = M.spline_calculator(Float32, source; opts...)
+    # The direct FP32 cutoff polynomial has rounded samples and analytic
+    # slopes. Their mismatch over a narrow interval limits the fit.
+    fp32_source_opts = (; opts..., radial_atol=4e-6, derivative_atol=1.2e-3,
+                         structure_tolerances=(; tolerances..., force=(2e-4,0.0), virial=(2e-4,0.0)))
+    from32 = M.spline_calculator(direct32; fp32_source_opts...)
+    wide = M.spline_calculator(Float64, direct32; fp32_source_opts...)
+    @test_throws ArgumentError M.spline_calculator(Float16, source; opts...)
+    @test_throws ArgumentError M.spline_calculator(Float32, source; opts...,
+                                                  max_bytes=M.spline_report(from64).table_bytes-1)
+    @test_throws ArgumentError M.spline_calculator(Float32, source; opts..., initial_intervals=2, max_intervals=2,
+                                                   radial_atol=0.0, derivative_atol=0.0)
+    @test_throws ArgumentError M.spline_calculator(Float32, source; opts...,
+                                                  distance_domain=(1.0, 1.0+1e-8))
+    ws = M.MACEWorkspace()
+    for (calc, exact, ref, T) in ((from64, source, expected, Float32),
+                                  (from32, direct32, expected32, Float32),
+                                  (wide, direct32, expected32, Float64))
+        report = M.spline_report(calc)
+        S = M.model_precision(exact.model)
+        @test report.source_precision === S
+        @test report.runtime_precision === M.model_precision(calc.model) === T
+        @test report.distance_domain == domain
+        @test report.table_bytes == sizeof(calc.radial_mode.layers[1].pair_index) +
+            sizeof(calc.radial_mode.covered.chunks) +
+            sum(sizeof(t.coefficients) + sizeof(t.knots) + sizeof(t.inverse_steps)
+                for layer in calc.radial_mode.layers for t in layer.tables)
+        limits = S === Float64 ? opts : fp32_source_opts
+        @test maximum(report.value_errors) <= limits.radial_atol
+        @test maximum(report.derivative_errors) <= limits.derivative_atol
+        actual = AC.energy_forces_virial(sys, calc; workspace=ws)
+        @test actual.energy === AC.potential_energy(sys, calc; workspace=ws)
+        @test actual.forces == AC.forces(sys, calc; workspace=ws)
+        @test actual.virial == AC.virial(sys, calc; workspace=ws)
+        @test ustrip(u"eV", actual.energy) isa T
+        @test ustrip(u"eV/Å", first(actual.forces)[1]) isa T
+        @test ustrip(u"eV", actual.virial[1]) isa T
+        @test abs(actual.energy-ref.energy) < 5e-6u"eV"
+        @test maximum(abs, Iterators.flatten(actual.forces-ref.forces)) < first(report.structure_tolerances.force)*u"eV/Å"
+        @test maximum(abs, actual.virial-ref.virial) < first(report.structure_tolerances.virial)*u"eV"
+        for (layer, mode) in zip(exact.model.layers, calc.radial_mode.layers)
+            table = only(mode.tables)
+            @test eltype(table.coefficients) === eltype(table.knots) === eltype(table.inverse_steps) === T
+            basis = exact.model.basis
+            interaction = layer.interaction
+            scratch = M.InteractionScratch(interaction, basis)
+            tangents = [similar(scratch.radial), map(similar, scratch.mlp)...]
+            factors = M.activation_factors(interaction.radial)
+            out = Vector{T}(undef, size(table.coefficients,2))
+            knot = table.knots[100]
+            for r in (domain[1], 0.823, prevfloat(knot), knot, nextfloat(knot), prevfloat(domain[2]), domain[2])
+                _, _, y, dy = M.radial_value_slope!(scratch, tangents, factors, interaction, basis, S(r), 1, 1)
+                k, t, invstep = M.interval(table, T(r))
+                @test t isa T && invstep isa T
+                M.spline_value!(out, table, T(r))
+                r == knot && @test out == T.(y)
+                @test maximum(abs, Float64.(out)-Float64.(y)) <= report.radial_atol
+                slopes = [M.spline_slope(table.coefficients, i, k, t)*invstep for i in eachindex(out)]
+                @test maximum(abs, Float64.(slopes)-Float64.(dy)) <= report.derivative_atol
+            end
+        end
+        @test isfinite(AC.potential_energy(dimer(domain[1]), calc))
+        @test isfinite(AC.potential_energy(dimer(prevfloat(domain[2])), calc))
+        @test_throws DomainError AC.potential_energy(dimer(0.2), calc)
+        @test_throws ArgumentError AC.forces(dimer(0.82, :He), calc)
+    end
+    for (l64, l32) in zip(from64.radial_mode.layers, from32.radial_mode.layers)
+        a, b = only(l64.tables), only(l32.tables)
+        @test a.knots == b.knots
+        @test a.coefficients[1,:,:] != b.coefficients[1,:,:]
+    end
+    @test AC.energy_forces_virial(sys, source) == expected
+    @test AC.energy_forces_virial(sys, direct32) == expected32
+    frozen = AC.energy_forces_virial(sys, from64)
+    from64.model.layers[2].interaction.radial[1].weights[1] *= 2
+    source.model.layers[2].interaction.radial[1].weights[1] *= 2
+    @test AC.energy_forces_virial(sys, from64) == frozen
+    @test AC.energy_forces_virial(sys, source) != expected
 end

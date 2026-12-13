@@ -125,8 +125,8 @@ end
 
 # Use the production FP32 layers with the same EFV request, widening only the
 # accumulator. The edge outer product is still formed in FP32.
-function prepared_virial_with_accumulator(::Type{V}, model, graph, channels, ws) where {V}
-    energy = M.evaluate_mace(model, graph, channels, false; workspace=ws)
+function prepared_virial_with_accumulator(::Type{V}, model, graph, channels, ws; radial_mode=nothing) where {V}
+    energy = M.evaluate_mace(model, graph, channels, false; workspace=ws, radial_mode)
     first, second = model.layers
     n = length(channels)
     bars = [M.features(first.update.output, Float32) for _ in 1:n]
@@ -134,10 +134,10 @@ function prepared_virial_with_accumulator(::Type{V}, model, graph, channels, ws)
     virial = Ref(zero(SMatrix{3,3,V,9}))
     M.reverse_layer!(graph, second, model.basis, model.readouts[2], Val(:layer1), Val(:layer2),
         bars, nothing, model.scale, forces, virial;
-        projections=M.AtomProjections(ws.atom_projections))
+        projections=M.AtomProjections(ws.atom_projections), mode=M.layer_radial_mode(radial_mode, 2))
     M.reverse_layer!(graph, first, model.basis, model.readouts[1], Val(:embedding), Val(:layer1),
         nothing, bars, model.scale, forces, virial, model.repulsion, model.scale;
-        projections=M.SpeciesProjections(ws.species_projections))
+        projections=M.SpeciesProjections(ws.species_projections), mode=M.layer_radial_mode(radial_mode, 1))
     energy, (; forces=forces[graph.neighbours.inverse], virial=virial[])
 end
 

@@ -1,0 +1,1991 @@
+{
+  "metadata": {
+    "backend": "symmetrix",
+    "model_id": "mace-mp-0-medium",
+    "checkpoint_sha256": "01bfe22100139f424713cf921144e5509cbe353d67aa9fa1be9c6e1e0ed35845",
+    "requested_runtime_dtype": "float32",
+    "cpu_affinity": [
+      10
+    ],
+    "python": "3.13.7",
+    "topology": "host rebuild every public EFV call",
+    "target_file": "benchmark/cpu_mace/results/2026-12-13-fp32-9950x/targets.toml",
+    "targets": {
+      "interaction_eV_per_atom": 0.0001,
+      "nearby_delta_eV": 0.0005,
+      "force_rms_eV_per_A": 0.0001,
+      "force_max_eV_per_A": 0.0005,
+      "virial_rms_eV": 0.005,
+      "virial_max_eV": 0.02
+    },
+    "thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "export_seconds": 17.384530176001135,
+    "export_torch_default_dtype": "float64",
+    "export_model_dtype": "float64 (0.2.0 extractor explicitly widens the model)",
+    "export_format": "universal compact",
+    "num_spline_points": 2048,
+    "exported_model_sha256": "034bffce8fef5f2819ebd8836c370204153e27193dca85bce8d338df5543c6cb",
+    "exported_json_bytes": 314518530,
+    "radial_network_shapes": {
+      "R0": [
+        10,
+        64,
+        64,
+        64,
+        512
+      ],
+      "R1": [
+        10,
+        64,
+        64,
+        64,
+        1280
+      ]
+    },
+    "load_and_specialization_seconds": 21.068850981999276,
+    "packages": {
+      "symmetrix-xl": "0.2.0",
+      "ase": "3.26.0",
+      "matscipy": "1.1.1",
+      "numpy": "1.26.4",
+      "torch": "2.8.0+rocm6.4"
+    },
+    "runtime_dtype": "float32",
+    "native_evaluator": "MACEKokkosFloat",
+    "radial_table_dtype": "float32",
+    "table_dtype_evidence": "R0 and both R1 coefficient views use the native Precision template",
+    "radial_interval_selection_dtype": "float64",
+    "native_scalar_bytes": 4,
+    "build": {
+      "architecture": "x86-64-v3",
+      "backend": "cpu",
+      "compiler": "GNU 14.2.1",
+      "distribution": "symmetrix-xl",
+      "frontend_version": "0.2.0",
+      "module": "_native_cpu",
+      "native_abi": 1,
+      "package": "symmetrix",
+      "schema_version": 1,
+      "selector": "cpu",
+      "source_commit": "72f85389b419c655d12f7b9f4911b7f948cf86c5",
+      "source_content_sha256": "968343bc1212b92eb55dbddf055bc0a576d0032475457c76de37c7e23fa308c9",
+      "native_source_content_sha256": "a39d47db950d545d684de7f214d2753c6fc5edb96fb4c3d96ac483d09e8a0e1a",
+      "source_dirty": false,
+      "toolkit": ""
+    },
+    "execution_profile": "capacity",
+    "streamed_edges_mode": "direct"
+  },
+  "results": [
+    {
+      "fixture": "diamond64",
+      "fixture_sha256": "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171",
+      "atoms": 64,
+      "edges": 10010,
+      "request": "EFV_from_stress",
+      "boundary": "public",
+      "image_graph_equal": true,
+      "first_call_s": 0.6957895819978148,
+      "actual": {
+        "total_eV": -547.2149123472271,
+        "interaction_eV": -9.25820512973678
+      },
+      "reference": {
+        "total_eV": -547.2149304390725,
+        "interaction_eV": -9.258223221582174
+      },
+      "total_error_eV": 1.8091845390699746e-05,
+      "interaction_error_eV": 1.809184539425246e-05,
+      "passed": true,
+      "interaction_eV_per_atom": 2.826850842851947e-07,
+      "force_rms_eV_per_A": 2.5805638761745635e-06,
+      "force_max_eV_per_A": 1.0647317683520896e-05,
+      "virial_rms_eV": 1.2037288730896671e-05,
+      "virial_max_eV": 2.3735810259495338e-05,
+      "execution_plan": {
+        "requested_algorithm": "direct",
+        "requested_profile": "capacity",
+        "selection_source": "native_request",
+        "state": "active",
+        "selected_id": "mh0-direct-capacity-y-only",
+        "selection_reason": "capacity selection: device memory query is unavailable",
+        "available_bytes": 0,
+        "reserve_bytes": 0,
+        "boundary_attempt": false,
+        "candidates": [
+          {
+            "id": "mh0-direct-speed",
+            "qualified": true,
+            "estimated_bytes": 6514628,
+            "reason": "memory query unavailable"
+          },
+          {
+            "id": "mh0-direct-capacity-y-only",
+            "qualified": true,
+            "estimated_bytes": 4472588,
+            "reason": "qualified"
+          },
+          {
+            "id": "mh0-direct-capacity-retained",
+            "qualified": true,
+            "estimated_bytes": 6514628,
+            "reason": "qualified"
+          },
+          {
+            "id": "mh0-single-layer-tiled-v1",
+            "qualified": false,
+            "estimated_bytes": 0,
+            "reason": "fixed-workspace execution requires explicit opt-in via allow_fixed_workspace"
+          },
+          {
+            "id": "mh0-dual-layer-tiled-v1",
+            "qualified": false,
+            "estimated_bytes": 4824052,
+            "reason": "fixed-workspace execution requires explicit opt-in via allow_fixed_workspace"
+          }
+        ],
+        "binding_report_version": 1,
+        "bindings": [
+          {
+            "operator_id": "mh0.geometry",
+            "kind": "geometry",
+            "capability_key": "geometry",
+            "implementation_id": "generic_geometry",
+            "selected_implementation_id": "generic_geometry",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_geometry'"
+          },
+          {
+            "operator_id": "mh0.interaction0.r0",
+            "kind": "radial",
+            "capability_key": "r0",
+            "implementation_id": "generated_r0",
+            "selected_implementation_id": "generated_r0",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_r0'"
+          },
+          {
+            "operator_id": "mh0.interaction0.harmonics",
+            "kind": "spherical_harmonic",
+            "capability_key": "harmonics",
+            "implementation_id": "generic_harmonics",
+            "selected_implementation_id": "generic_harmonics",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_harmonics'"
+          },
+          {
+            "operator_id": "mh0.interaction0.m0",
+            "kind": "tensor_product",
+            "capability_key": "m0",
+            "implementation_id": "generated_m0",
+            "selected_implementation_id": "generated_m0",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_m0'"
+          },
+          {
+            "operator_id": "mh0.interaction0.h1",
+            "kind": "linear",
+            "capability_key": "h1",
+            "implementation_id": "generic_h1",
+            "selected_implementation_id": "generic_h1",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_h1'"
+          },
+          {
+            "operator_id": "mh0.interaction0.phi1",
+            "kind": "tensor_product",
+            "capability_key": "phi1",
+            "implementation_id": "generated_phi1",
+            "selected_implementation_id": "generated_phi1",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_phi1'"
+          },
+          {
+            "operator_id": "mh0.interaction0.a1",
+            "kind": "linear",
+            "capability_key": "a1",
+            "implementation_id": "generic_a1",
+            "selected_implementation_id": "generic_a1",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_a1'"
+          },
+          {
+            "operator_id": "mh0.interaction0.m1",
+            "kind": "tensor_product",
+            "capability_key": "m1",
+            "implementation_id": "generated_m1",
+            "selected_implementation_id": "generated_m1",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_m1'"
+          },
+          {
+            "operator_id": "mh0.interaction0.h2",
+            "kind": "linear",
+            "capability_key": "h2",
+            "implementation_id": "generic_h2",
+            "selected_implementation_id": "generic_h2",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_h2'"
+          },
+          {
+            "operator_id": "mh0.interaction1.r0",
+            "kind": "radial",
+            "capability_key": "r0",
+            "implementation_id": "generated_r0",
+            "selected_implementation_id": "generated_r0",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_r0'"
+          },
+          {
+            "operator_id": "mh0.interaction1.harmonics",
+            "kind": "spherical_harmonic",
+            "capability_key": "harmonics",
+            "implementation_id": "generic_harmonics",
+            "selected_implementation_id": "generic_harmonics",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_harmonics'"
+          },
+          {
+            "operator_id": "mh0.interaction1.m0",
+            "kind": "tensor_product",
+            "capability_key": "m0",
+            "implementation_id": "generated_m0",
+            "selected_implementation_id": "generated_m0",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_m0'"
+          },
+          {
+            "operator_id": "mh0.interaction1.h1",
+            "kind": "linear",
+            "capability_key": "h1",
+            "implementation_id": "generic_h1",
+            "selected_implementation_id": "generic_h1",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_h1'"
+          },
+          {
+            "operator_id": "mh0.interaction1.phi1",
+            "kind": "tensor_product",
+            "capability_key": "phi1",
+            "implementation_id": "generated_phi1",
+            "selected_implementation_id": "generated_phi1",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_phi1'"
+          },
+          {
+            "operator_id": "mh0.interaction1.a1",
+            "kind": "linear",
+            "capability_key": "a1",
+            "implementation_id": "generic_a1",
+            "selected_implementation_id": "generic_a1",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_a1'"
+          },
+          {
+            "operator_id": "mh0.interaction1.m1",
+            "kind": "tensor_product",
+            "capability_key": "m1",
+            "implementation_id": "generated_m1",
+            "selected_implementation_id": "generated_m1",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_m1'"
+          },
+          {
+            "operator_id": "mh0.interaction1.h2",
+            "kind": "linear",
+            "capability_key": "h2",
+            "implementation_id": "generic_h2",
+            "selected_implementation_id": "generic_h2",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_h2'"
+          },
+          {
+            "operator_id": "mh0.readout",
+            "kind": "readout",
+            "capability_key": "readout",
+            "implementation_id": "generated_readout",
+            "selected_implementation_id": "generated_readout",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_readout'"
+          },
+          {
+            "operator_id": "mh0.reduce_forces",
+            "kind": "reduction",
+            "capability_key": "reduce_forces",
+            "implementation_id": "generic_reduce_forces",
+            "selected_implementation_id": "generic_reduce_forces",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_reduce_forces'"
+          },
+          {
+            "operator_id": "mh0.reduce_stress",
+            "kind": "reduction",
+            "capability_key": "reduce_stress",
+            "implementation_id": "generic_reduce_stress",
+            "selected_implementation_id": "generic_reduce_stress",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_reduce_stress'"
+          }
+        ],
+        "model_type": "MACE",
+        "mace_les_parameters_sha256": null,
+        "mace_les_evaluator_fingerprint": "fb0c39d081c917018793e6e7210e8e2d3a6296d3a100796de3da29dc5f3987c6"
+      },
+      "jit_diagnostics": [
+        "origin=prebuilt status=absent operator=R1 reason=identity-mismatch",
+        "host JIT policy: automatic -> native",
+        "host JIT floating-point mode: fast",
+        "host JIT flags: -ffast-math -march=native",
+        "compiler command: /usr/bin/c++ -std=c++20 -O3 -fPIC -shared -ffast-math -march=native /tmp/pfw-spline-final/jit/.staging/.2d6d88b197d8e44b-silverpop-25-e695cd0809ff428b9db89ca5097cf6f4/plugin.cpp -o /tmp/pfw-spline-final/jit/.staging/.2d6d88b197d8e44b-silverpop-25-e695cd0809ff428b9db89ca5097cf6f4/factorized_host_plugin_gen19_src968343bc1212b92eb55dbddf055bc0a576d0032475457c76de37c7e23fa308c9.so",
+        "origin=runtime status=compiled",
+        "stage=R0 schedule=host-owner: origin=prebuilt status=loaded operator=R0 artifact_id=generated-r0-gen19-host-f32-da4f9f8be9bd709982bd1298a2401f6aeba096f49d382d69eb32f3a38cff623a",
+        "stage=M0 schedule=chunk32: origin=prebuilt status=absent operator=M0 reason=identity-mismatch",
+        "stage=M0 schedule=chunk32: host JIT policy: automatic -> native",
+        "stage=M0 schedule=chunk32: host JIT floating-point mode: fast",
+        "stage=M0 schedule=chunk32: host JIT flags: -ffast-math -march=native",
+        "stage=M0 schedule=chunk32: compiler command: /usr/bin/c++ -std=c++20 -O3 -fPIC -shared -ffast-math -march=native /tmp/pfw-spline-final/jit/.staging/.488f9d7f8aafd3b8-silverpop-25-f4086689aa7e4cdc9ab82cd8816af3d0/plugin.cpp -o /tmp/pfw-spline-final/jit/.staging/.488f9d7f8aafd3b8-silverpop-25-f4086689aa7e4cdc9ab82cd8816af3d0/execution_m0_host_module_gen19_src968343bc1212b92eb55dbddf055bc0a576d0032475457c76de37c7e23fa308c9.so",
+        "stage=M0 schedule=chunk32: origin=runtime status=compiled",
+        "stage=M1 schedule=chunk32: origin=prebuilt status=absent operator=M1 reason=identity-mismatch",
+        "stage=M1 schedule=chunk32: host JIT policy: automatic -> native",
+        "stage=M1 schedule=chunk32: host JIT floating-point mode: fast",
+        "stage=M1 schedule=chunk32: host JIT flags: -ffast-math -march=native",
+        "stage=M1 schedule=chunk32: compiler command: /usr/bin/c++ -std=c++20 -O3 -fPIC -shared -ffast-math -march=native /tmp/pfw-spline-final/jit/.staging/.2a3964f34052a84d-silverpop-25-b00878485a4f45a98ac79ef37446b083/plugin.cpp -o /tmp/pfw-spline-final/jit/.staging/.2a3964f34052a84d-silverpop-25-b00878485a4f45a98ac79ef37446b083/execution_m1_host_module_gen19_src968343bc1212b92eb55dbddf055bc0a576d0032475457c76de37c7e23fa308c9.so",
+        "stage=M1 schedule=chunk32: origin=runtime status=compiled"
+      ],
+      "neighbor_graph_backend": "host",
+      "radial_table_payload_bytes_from_source": {
+        "R0": 16769024,
+        "standard_R1": 41922560,
+        "factorized_R1": 2096128
+      },
+      "active_atomic_numbers": [
+        6
+      ],
+      "seconds": [
+        0.05052363900176715,
+        0.05057373999807169,
+        0.05089183999734814
+      ],
+      "median_s": 0.05057373999807169,
+      "min_s": 0.05052363900176715,
+      "max_s": 0.05089183999734814,
+      "n": 3
+    },
+    {
+      "fixture": "water0000",
+      "fixture_sha256": "bf16d3758b7712f21f47641af85e58eb77d9ab936652bc9e753d8f3db3cb2780",
+      "atoms": 663,
+      "edges": 50006,
+      "request": "EFV_from_stress",
+      "boundary": "public",
+      "image_graph_equal": true,
+      "first_call_s": 2.3286798240005737,
+      "actual": {
+        "total_eV": -3207.044399313063,
+        "interaction_eV": 23.740164288709366
+      },
+      "reference": {
+        "total_eV": -3207.0443673511227,
+        "interaction_eV": 23.740196250649788
+      },
+      "total_error_eV": -3.1961940294422675e-05,
+      "interaction_error_eV": -3.196194042232037e-05,
+      "passed": true,
+      "interaction_eV_per_atom": 4.8208054935626494e-08,
+      "force_rms_eV_per_A": 1.1177989912413897e-06,
+      "force_max_eV_per_A": 3.7804185888390407e-06,
+      "virial_rms_eV": 0.00015837982132248677,
+      "virial_max_eV": 0.000278961641498654,
+      "execution_plan": {
+        "requested_algorithm": "direct",
+        "requested_profile": "capacity",
+        "selection_source": "native_request",
+        "state": "active",
+        "selected_id": "mh0-direct-capacity-y-only",
+        "selection_reason": "capacity selection: device memory query is unavailable",
+        "available_bytes": 0,
+        "reserve_bytes": 0,
+        "boundary_attempt": false,
+        "candidates": [
+          {
+            "id": "mh0-direct-speed",
+            "qualified": true,
+            "estimated_bytes": 38386860,
+            "reason": "memory query unavailable"
+          },
+          {
+            "id": "mh0-direct-capacity-y-only",
+            "qualified": true,
+            "estimated_bytes": 38386860,
+            "reason": "qualified"
+          },
+          {
+            "id": "mh0-direct-capacity-retained",
+            "qualified": true,
+            "estimated_bytes": 48588084,
+            "reason": "qualified"
+          },
+          {
+            "id": "mh0-single-layer-tiled-v1",
+            "qualified": false,
+            "estimated_bytes": 0,
+            "reason": "fixed-workspace execution requires explicit opt-in via allow_fixed_workspace"
+          },
+          {
+            "id": "mh0-dual-layer-tiled-v1",
+            "qualified": false,
+            "estimated_bytes": 42241824,
+            "reason": "fixed-workspace execution requires explicit opt-in via allow_fixed_workspace"
+          }
+        ],
+        "binding_report_version": 1,
+        "bindings": [
+          {
+            "operator_id": "mh0.geometry",
+            "kind": "geometry",
+            "capability_key": "geometry",
+            "implementation_id": "generic_geometry",
+            "selected_implementation_id": "generic_geometry",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_geometry'"
+          },
+          {
+            "operator_id": "mh0.interaction0.r0",
+            "kind": "radial",
+            "capability_key": "r0",
+            "implementation_id": "generated_r0",
+            "selected_implementation_id": "generated_r0",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_r0'"
+          },
+          {
+            "operator_id": "mh0.interaction0.harmonics",
+            "kind": "spherical_harmonic",
+            "capability_key": "harmonics",
+            "implementation_id": "generic_harmonics",
+            "selected_implementation_id": "generic_harmonics",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_harmonics'"
+          },
+          {
+            "operator_id": "mh0.interaction0.m0",
+            "kind": "tensor_product",
+            "capability_key": "m0",
+            "implementation_id": "generated_m0",
+            "selected_implementation_id": "generated_m0",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_m0'"
+          },
+          {
+            "operator_id": "mh0.interaction0.h1",
+            "kind": "linear",
+            "capability_key": "h1",
+            "implementation_id": "generic_h1",
+            "selected_implementation_id": "generic_h1",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_h1'"
+          },
+          {
+            "operator_id": "mh0.interaction0.phi1",
+            "kind": "tensor_product",
+            "capability_key": "phi1",
+            "implementation_id": "generated_phi1",
+            "selected_implementation_id": "generated_phi1",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_phi1'"
+          },
+          {
+            "operator_id": "mh0.interaction0.a1",
+            "kind": "linear",
+            "capability_key": "a1",
+            "implementation_id": "generic_a1",
+            "selected_implementation_id": "generic_a1",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_a1'"
+          },
+          {
+            "operator_id": "mh0.interaction0.m1",
+            "kind": "tensor_product",
+            "capability_key": "m1",
+            "implementation_id": "generated_m1",
+            "selected_implementation_id": "generated_m1",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_m1'"
+          },
+          {
+            "operator_id": "mh0.interaction0.h2",
+            "kind": "linear",
+            "capability_key": "h2",
+            "implementation_id": "generic_h2",
+            "selected_implementation_id": "generic_h2",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_h2'"
+          },
+          {
+            "operator_id": "mh0.interaction1.r0",
+            "kind": "radial",
+            "capability_key": "r0",
+            "implementation_id": "generated_r0",
+            "selected_implementation_id": "generated_r0",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_r0'"
+          },
+          {
+            "operator_id": "mh0.interaction1.harmonics",
+            "kind": "spherical_harmonic",
+            "capability_key": "harmonics",
+            "implementation_id": "generic_harmonics",
+            "selected_implementation_id": "generic_harmonics",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_harmonics'"
+          },
+          {
+            "operator_id": "mh0.interaction1.m0",
+            "kind": "tensor_product",
+            "capability_key": "m0",
+            "implementation_id": "generated_m0",
+            "selected_implementation_id": "generated_m0",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_m0'"
+          },
+          {
+            "operator_id": "mh0.interaction1.h1",
+            "kind": "linear",
+            "capability_key": "h1",
+            "implementation_id": "generic_h1",
+            "selected_implementation_id": "generic_h1",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_h1'"
+          },
+          {
+            "operator_id": "mh0.interaction1.phi1",
+            "kind": "tensor_product",
+            "capability_key": "phi1",
+            "implementation_id": "generated_phi1",
+            "selected_implementation_id": "generated_phi1",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_phi1'"
+          },
+          {
+            "operator_id": "mh0.interaction1.a1",
+            "kind": "linear",
+            "capability_key": "a1",
+            "implementation_id": "generic_a1",
+            "selected_implementation_id": "generic_a1",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_a1'"
+          },
+          {
+            "operator_id": "mh0.interaction1.m1",
+            "kind": "tensor_product",
+            "capability_key": "m1",
+            "implementation_id": "generated_m1",
+            "selected_implementation_id": "generated_m1",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_m1'"
+          },
+          {
+            "operator_id": "mh0.interaction1.h2",
+            "kind": "linear",
+            "capability_key": "h2",
+            "implementation_id": "generic_h2",
+            "selected_implementation_id": "generic_h2",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_h2'"
+          },
+          {
+            "operator_id": "mh0.readout",
+            "kind": "readout",
+            "capability_key": "readout",
+            "implementation_id": "generated_readout",
+            "selected_implementation_id": "generated_readout",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_readout'"
+          },
+          {
+            "operator_id": "mh0.reduce_forces",
+            "kind": "reduction",
+            "capability_key": "reduce_forces",
+            "implementation_id": "generic_reduce_forces",
+            "selected_implementation_id": "generic_reduce_forces",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_reduce_forces'"
+          },
+          {
+            "operator_id": "mh0.reduce_stress",
+            "kind": "reduction",
+            "capability_key": "reduce_stress",
+            "implementation_id": "generic_reduce_stress",
+            "selected_implementation_id": "generic_reduce_stress",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_reduce_stress'"
+          }
+        ],
+        "model_type": "MACE",
+        "mace_les_parameters_sha256": null,
+        "mace_les_evaluator_fingerprint": "fb0c39d081c917018793e6e7210e8e2d3a6296d3a100796de3da29dc5f3987c6"
+      },
+      "jit_diagnostics": [
+        "origin=prebuilt status=absent operator=R1 reason=identity-mismatch",
+        "host JIT policy: automatic -> native",
+        "host JIT floating-point mode: fast",
+        "host JIT flags: -ffast-math -march=native",
+        "compiler command: /usr/bin/c++ -std=c++20 -O3 -fPIC -shared -ffast-math -march=native /tmp/pfw-spline-final/jit/.staging/.2d6d88b197d8e44b-silverpop-25-e695cd0809ff428b9db89ca5097cf6f4/plugin.cpp -o /tmp/pfw-spline-final/jit/.staging/.2d6d88b197d8e44b-silverpop-25-e695cd0809ff428b9db89ca5097cf6f4/factorized_host_plugin_gen19_src968343bc1212b92eb55dbddf055bc0a576d0032475457c76de37c7e23fa308c9.so",
+        "origin=runtime status=compiled",
+        "stage=R0 schedule=host-owner: origin=prebuilt status=loaded operator=R0 artifact_id=generated-r0-gen19-host-f32-da4f9f8be9bd709982bd1298a2401f6aeba096f49d382d69eb32f3a38cff623a",
+        "stage=M0 schedule=chunk32: origin=prebuilt status=absent operator=M0 reason=identity-mismatch",
+        "stage=M0 schedule=chunk32: host JIT policy: automatic -> native",
+        "stage=M0 schedule=chunk32: host JIT floating-point mode: fast",
+        "stage=M0 schedule=chunk32: host JIT flags: -ffast-math -march=native",
+        "stage=M0 schedule=chunk32: compiler command: /usr/bin/c++ -std=c++20 -O3 -fPIC -shared -ffast-math -march=native /tmp/pfw-spline-final/jit/.staging/.488f9d7f8aafd3b8-silverpop-25-f4086689aa7e4cdc9ab82cd8816af3d0/plugin.cpp -o /tmp/pfw-spline-final/jit/.staging/.488f9d7f8aafd3b8-silverpop-25-f4086689aa7e4cdc9ab82cd8816af3d0/execution_m0_host_module_gen19_src968343bc1212b92eb55dbddf055bc0a576d0032475457c76de37c7e23fa308c9.so",
+        "stage=M0 schedule=chunk32: origin=runtime status=compiled",
+        "stage=M1 schedule=chunk32: origin=prebuilt status=absent operator=M1 reason=identity-mismatch",
+        "stage=M1 schedule=chunk32: host JIT policy: automatic -> native",
+        "stage=M1 schedule=chunk32: host JIT floating-point mode: fast",
+        "stage=M1 schedule=chunk32: host JIT flags: -ffast-math -march=native",
+        "stage=M1 schedule=chunk32: compiler command: /usr/bin/c++ -std=c++20 -O3 -fPIC -shared -ffast-math -march=native /tmp/pfw-spline-final/jit/.staging/.2a3964f34052a84d-silverpop-25-b00878485a4f45a98ac79ef37446b083/plugin.cpp -o /tmp/pfw-spline-final/jit/.staging/.2a3964f34052a84d-silverpop-25-b00878485a4f45a98ac79ef37446b083/execution_m1_host_module_gen19_src968343bc1212b92eb55dbddf055bc0a576d0032475457c76de37c7e23fa308c9.so",
+        "stage=M1 schedule=chunk32: origin=runtime status=compiled"
+      ],
+      "neighbor_graph_backend": "host",
+      "radial_table_payload_bytes_from_source": {
+        "R0": 67076096,
+        "standard_R1": 125767680,
+        "factorized_R1": 6288384
+      },
+      "active_atomic_numbers": [
+        1,
+        8
+      ],
+      "seconds": [
+        0.36001576900162036,
+        0.3622264069999801,
+        0.3608470120016136
+      ],
+      "median_s": 0.3608470120016136,
+      "min_s": 0.36001576900162036,
+      "max_s": 0.3622264069999801,
+      "n": 3
+    },
+    {
+      "fixture": "cu_compressed",
+      "fixture_sha256": "86083d3ddf2b6f72da0468b97141d097b7c8848e5a225c0aee001e057a7b2136",
+      "atoms": 256,
+      "edges": 22016,
+      "request": "EFV_from_stress",
+      "boundary": "public",
+      "image_graph_equal": true,
+      "first_call_s": 0.7326431670007878,
+      "actual": {
+        "total_eV": -853.9426699723348,
+        "interaction_eV": -21.412059831676743
+      },
+      "reference": {
+        "total_eV": -853.9427979336496,
+        "interaction_eV": -21.412187792991556
+      },
+      "total_error_eV": 0.0001279613147744385,
+      "interaction_error_eV": 0.00012796131481351836,
+      "passed": true,
+      "interaction_eV_per_atom": 4.998488859903061e-07,
+      "force_rms_eV_per_A": 1.6406655208605145e-07,
+      "force_max_eV_per_A": 6.099378480508948e-07,
+      "virial_rms_eV": 0.0003019416613271656,
+      "virial_max_eV": 0.0005235803546383977,
+      "execution_plan": {
+        "requested_algorithm": "direct",
+        "requested_profile": "capacity",
+        "selection_source": "native_request",
+        "state": "active",
+        "selected_id": "mh0-direct-capacity-y-only",
+        "selection_reason": "capacity selection: device memory query is unavailable",
+        "available_bytes": 0,
+        "reserve_bytes": 0,
+        "boundary_attempt": false,
+        "candidates": [
+          {
+            "id": "mh0-direct-speed",
+            "qualified": true,
+            "estimated_bytes": 19714052,
+            "reason": "memory query unavailable"
+          },
+          {
+            "id": "mh0-direct-capacity-y-only",
+            "qualified": true,
+            "estimated_bytes": 15222788,
+            "reason": "qualified"
+          },
+          {
+            "id": "mh0-direct-capacity-retained",
+            "qualified": true,
+            "estimated_bytes": 19714052,
+            "reason": "qualified"
+          },
+          {
+            "id": "mh0-single-layer-tiled-v1",
+            "qualified": false,
+            "estimated_bytes": 0,
+            "reason": "fixed-workspace execution requires explicit opt-in via allow_fixed_workspace"
+          },
+          {
+            "id": "mh0-dual-layer-tiled-v1",
+            "qualified": false,
+            "estimated_bytes": 16700500,
+            "reason": "fixed-workspace execution requires explicit opt-in via allow_fixed_workspace"
+          }
+        ],
+        "binding_report_version": 1,
+        "bindings": [
+          {
+            "operator_id": "mh0.geometry",
+            "kind": "geometry",
+            "capability_key": "geometry",
+            "implementation_id": "generic_geometry",
+            "selected_implementation_id": "generic_geometry",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_geometry'"
+          },
+          {
+            "operator_id": "mh0.interaction0.r0",
+            "kind": "radial",
+            "capability_key": "r0",
+            "implementation_id": "generated_r0",
+            "selected_implementation_id": "generated_r0",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_r0'"
+          },
+          {
+            "operator_id": "mh0.interaction0.harmonics",
+            "kind": "spherical_harmonic",
+            "capability_key": "harmonics",
+            "implementation_id": "generic_harmonics",
+            "selected_implementation_id": "generic_harmonics",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_harmonics'"
+          },
+          {
+            "operator_id": "mh0.interaction0.m0",
+            "kind": "tensor_product",
+            "capability_key": "m0",
+            "implementation_id": "generated_m0",
+            "selected_implementation_id": "generated_m0",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_m0'"
+          },
+          {
+            "operator_id": "mh0.interaction0.h1",
+            "kind": "linear",
+            "capability_key": "h1",
+            "implementation_id": "generic_h1",
+            "selected_implementation_id": "generic_h1",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_h1'"
+          },
+          {
+            "operator_id": "mh0.interaction0.phi1",
+            "kind": "tensor_product",
+            "capability_key": "phi1",
+            "implementation_id": "generated_phi1",
+            "selected_implementation_id": "generated_phi1",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_phi1'"
+          },
+          {
+            "operator_id": "mh0.interaction0.a1",
+            "kind": "linear",
+            "capability_key": "a1",
+            "implementation_id": "generic_a1",
+            "selected_implementation_id": "generic_a1",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_a1'"
+          },
+          {
+            "operator_id": "mh0.interaction0.m1",
+            "kind": "tensor_product",
+            "capability_key": "m1",
+            "implementation_id": "generated_m1",
+            "selected_implementation_id": "generated_m1",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_m1'"
+          },
+          {
+            "operator_id": "mh0.interaction0.h2",
+            "kind": "linear",
+            "capability_key": "h2",
+            "implementation_id": "generic_h2",
+            "selected_implementation_id": "generic_h2",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_h2'"
+          },
+          {
+            "operator_id": "mh0.interaction1.r0",
+            "kind": "radial",
+            "capability_key": "r0",
+            "implementation_id": "generated_r0",
+            "selected_implementation_id": "generated_r0",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_r0'"
+          },
+          {
+            "operator_id": "mh0.interaction1.harmonics",
+            "kind": "spherical_harmonic",
+            "capability_key": "harmonics",
+            "implementation_id": "generic_harmonics",
+            "selected_implementation_id": "generic_harmonics",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_harmonics'"
+          },
+          {
+            "operator_id": "mh0.interaction1.m0",
+            "kind": "tensor_product",
+            "capability_key": "m0",
+            "implementation_id": "generated_m0",
+            "selected_implementation_id": "generated_m0",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_m0'"
+          },
+          {
+            "operator_id": "mh0.interaction1.h1",
+            "kind": "linear",
+            "capability_key": "h1",
+            "implementation_id": "generic_h1",
+            "selected_implementation_id": "generic_h1",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_h1'"
+          },
+          {
+            "operator_id": "mh0.interaction1.phi1",
+            "kind": "tensor_product",
+            "capability_key": "phi1",
+            "implementation_id": "generated_phi1",
+            "selected_implementation_id": "generated_phi1",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_phi1'"
+          },
+          {
+            "operator_id": "mh0.interaction1.a1",
+            "kind": "linear",
+            "capability_key": "a1",
+            "implementation_id": "generic_a1",
+            "selected_implementation_id": "generic_a1",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_a1'"
+          },
+          {
+            "operator_id": "mh0.interaction1.m1",
+            "kind": "tensor_product",
+            "capability_key": "m1",
+            "implementation_id": "generated_m1",
+            "selected_implementation_id": "generated_m1",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_m1'"
+          },
+          {
+            "operator_id": "mh0.interaction1.h2",
+            "kind": "linear",
+            "capability_key": "h2",
+            "implementation_id": "generic_h2",
+            "selected_implementation_id": "generic_h2",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_h2'"
+          },
+          {
+            "operator_id": "mh0.readout",
+            "kind": "readout",
+            "capability_key": "readout",
+            "implementation_id": "generated_readout",
+            "selected_implementation_id": "generated_readout",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_readout'"
+          },
+          {
+            "operator_id": "mh0.reduce_forces",
+            "kind": "reduction",
+            "capability_key": "reduce_forces",
+            "implementation_id": "generic_reduce_forces",
+            "selected_implementation_id": "generic_reduce_forces",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_reduce_forces'"
+          },
+          {
+            "operator_id": "mh0.reduce_stress",
+            "kind": "reduction",
+            "capability_key": "reduce_stress",
+            "implementation_id": "generic_reduce_stress",
+            "selected_implementation_id": "generic_reduce_stress",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_reduce_stress'"
+          }
+        ],
+        "model_type": "MACE",
+        "mace_les_parameters_sha256": null,
+        "mace_les_evaluator_fingerprint": "fb0c39d081c917018793e6e7210e8e2d3a6296d3a100796de3da29dc5f3987c6"
+      },
+      "jit_diagnostics": [
+        "origin=prebuilt status=absent operator=R1 reason=identity-mismatch",
+        "host JIT policy: automatic -> native",
+        "host JIT floating-point mode: fast",
+        "host JIT flags: -ffast-math -march=native",
+        "compiler command: /usr/bin/c++ -std=c++20 -O3 -fPIC -shared -ffast-math -march=native /tmp/pfw-spline-final/jit/.staging/.2d6d88b197d8e44b-silverpop-25-e695cd0809ff428b9db89ca5097cf6f4/plugin.cpp -o /tmp/pfw-spline-final/jit/.staging/.2d6d88b197d8e44b-silverpop-25-e695cd0809ff428b9db89ca5097cf6f4/factorized_host_plugin_gen19_src968343bc1212b92eb55dbddf055bc0a576d0032475457c76de37c7e23fa308c9.so",
+        "origin=runtime status=compiled",
+        "stage=R0 schedule=host-owner: origin=prebuilt status=loaded operator=R0 artifact_id=generated-r0-gen19-host-f32-da4f9f8be9bd709982bd1298a2401f6aeba096f49d382d69eb32f3a38cff623a",
+        "stage=M0 schedule=chunk32: origin=prebuilt status=absent operator=M0 reason=identity-mismatch",
+        "stage=M0 schedule=chunk32: host JIT policy: automatic -> native",
+        "stage=M0 schedule=chunk32: host JIT floating-point mode: fast",
+        "stage=M0 schedule=chunk32: host JIT flags: -ffast-math -march=native",
+        "stage=M0 schedule=chunk32: compiler command: /usr/bin/c++ -std=c++20 -O3 -fPIC -shared -ffast-math -march=native /tmp/pfw-spline-final/jit/.staging/.488f9d7f8aafd3b8-silverpop-25-f4086689aa7e4cdc9ab82cd8816af3d0/plugin.cpp -o /tmp/pfw-spline-final/jit/.staging/.488f9d7f8aafd3b8-silverpop-25-f4086689aa7e4cdc9ab82cd8816af3d0/execution_m0_host_module_gen19_src968343bc1212b92eb55dbddf055bc0a576d0032475457c76de37c7e23fa308c9.so",
+        "stage=M0 schedule=chunk32: origin=runtime status=compiled",
+        "stage=M1 schedule=chunk32: origin=prebuilt status=absent operator=M1 reason=identity-mismatch",
+        "stage=M1 schedule=chunk32: host JIT policy: automatic -> native",
+        "stage=M1 schedule=chunk32: host JIT floating-point mode: fast",
+        "stage=M1 schedule=chunk32: host JIT flags: -ffast-math -march=native",
+        "stage=M1 schedule=chunk32: compiler command: /usr/bin/c++ -std=c++20 -O3 -fPIC -shared -ffast-math -march=native /tmp/pfw-spline-final/jit/.staging/.2a3964f34052a84d-silverpop-25-b00878485a4f45a98ac79ef37446b083/plugin.cpp -o /tmp/pfw-spline-final/jit/.staging/.2a3964f34052a84d-silverpop-25-b00878485a4f45a98ac79ef37446b083/execution_m1_host_module_gen19_src968343bc1212b92eb55dbddf055bc0a576d0032475457c76de37c7e23fa308c9.so",
+        "stage=M1 schedule=chunk32: origin=runtime status=compiled"
+      ],
+      "neighbor_graph_backend": "host",
+      "radial_table_payload_bytes_from_source": {
+        "R0": 16769024,
+        "standard_R1": 41922560,
+        "factorized_R1": 2096128
+      },
+      "active_atomic_numbers": [
+        29
+      ],
+      "seconds": [
+        0.08743257500100299,
+        0.08776228600254399,
+        0.08753083499686909
+      ],
+      "median_s": 0.08753083499686909,
+      "min_s": 0.08743257500100299,
+      "max_s": 0.08776228600254399,
+      "n": 3
+    },
+    {
+      "fixture": "water0000_displaced",
+      "fixture_sha256": "bf16d3758b7712f21f47641af85e58eb77d9ab936652bc9e753d8f3db3cb2780",
+      "atoms": 663,
+      "edges": 50006,
+      "request": "EFV_from_stress",
+      "boundary": "public",
+      "image_graph_equal": true,
+      "first_call_s": 2.2819714809993457,
+      "actual": {
+        "total_eV": -3207.0504210900954,
+        "interaction_eV": 23.734142511676964
+      },
+      "reference": {
+        "total_eV": -3207.050385957792,
+        "interaction_eV": 23.73417764398029
+      },
+      "total_error_eV": -3.513230331009254e-05,
+      "interaction_error_eV": -3.513230332430339e-05,
+      "passed": true,
+      "interaction_eV_per_atom": 5.2989899433338454e-08,
+      "force_rms_eV_per_A": 1.1225909180959709e-06,
+      "force_max_eV_per_A": 4.697701075917493e-06,
+      "virial_rms_eV": 0.00015850882956191937,
+      "virial_max_eV": 0.0002760893036111156,
+      "execution_plan": {
+        "requested_algorithm": "direct",
+        "requested_profile": "capacity",
+        "selection_source": "native_request",
+        "state": "active",
+        "selected_id": "mh0-direct-capacity-y-only",
+        "selection_reason": "capacity selection: device memory query is unavailable",
+        "available_bytes": 0,
+        "reserve_bytes": 0,
+        "boundary_attempt": false,
+        "candidates": [
+          {
+            "id": "mh0-direct-speed",
+            "qualified": true,
+            "estimated_bytes": 38386860,
+            "reason": "memory query unavailable"
+          },
+          {
+            "id": "mh0-direct-capacity-y-only",
+            "qualified": true,
+            "estimated_bytes": 38386860,
+            "reason": "qualified"
+          },
+          {
+            "id": "mh0-direct-capacity-retained",
+            "qualified": true,
+            "estimated_bytes": 48588084,
+            "reason": "qualified"
+          },
+          {
+            "id": "mh0-single-layer-tiled-v1",
+            "qualified": false,
+            "estimated_bytes": 0,
+            "reason": "fixed-workspace execution requires explicit opt-in via allow_fixed_workspace"
+          },
+          {
+            "id": "mh0-dual-layer-tiled-v1",
+            "qualified": false,
+            "estimated_bytes": 42241824,
+            "reason": "fixed-workspace execution requires explicit opt-in via allow_fixed_workspace"
+          }
+        ],
+        "binding_report_version": 1,
+        "bindings": [
+          {
+            "operator_id": "mh0.geometry",
+            "kind": "geometry",
+            "capability_key": "geometry",
+            "implementation_id": "generic_geometry",
+            "selected_implementation_id": "generic_geometry",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_geometry'"
+          },
+          {
+            "operator_id": "mh0.interaction0.r0",
+            "kind": "radial",
+            "capability_key": "r0",
+            "implementation_id": "generated_r0",
+            "selected_implementation_id": "generated_r0",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_r0'"
+          },
+          {
+            "operator_id": "mh0.interaction0.harmonics",
+            "kind": "spherical_harmonic",
+            "capability_key": "harmonics",
+            "implementation_id": "generic_harmonics",
+            "selected_implementation_id": "generic_harmonics",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_harmonics'"
+          },
+          {
+            "operator_id": "mh0.interaction0.m0",
+            "kind": "tensor_product",
+            "capability_key": "m0",
+            "implementation_id": "generated_m0",
+            "selected_implementation_id": "generated_m0",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_m0'"
+          },
+          {
+            "operator_id": "mh0.interaction0.h1",
+            "kind": "linear",
+            "capability_key": "h1",
+            "implementation_id": "generic_h1",
+            "selected_implementation_id": "generic_h1",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_h1'"
+          },
+          {
+            "operator_id": "mh0.interaction0.phi1",
+            "kind": "tensor_product",
+            "capability_key": "phi1",
+            "implementation_id": "generated_phi1",
+            "selected_implementation_id": "generated_phi1",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_phi1'"
+          },
+          {
+            "operator_id": "mh0.interaction0.a1",
+            "kind": "linear",
+            "capability_key": "a1",
+            "implementation_id": "generic_a1",
+            "selected_implementation_id": "generic_a1",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_a1'"
+          },
+          {
+            "operator_id": "mh0.interaction0.m1",
+            "kind": "tensor_product",
+            "capability_key": "m1",
+            "implementation_id": "generated_m1",
+            "selected_implementation_id": "generated_m1",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_m1'"
+          },
+          {
+            "operator_id": "mh0.interaction0.h2",
+            "kind": "linear",
+            "capability_key": "h2",
+            "implementation_id": "generic_h2",
+            "selected_implementation_id": "generic_h2",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_h2'"
+          },
+          {
+            "operator_id": "mh0.interaction1.r0",
+            "kind": "radial",
+            "capability_key": "r0",
+            "implementation_id": "generated_r0",
+            "selected_implementation_id": "generated_r0",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_r0'"
+          },
+          {
+            "operator_id": "mh0.interaction1.harmonics",
+            "kind": "spherical_harmonic",
+            "capability_key": "harmonics",
+            "implementation_id": "generic_harmonics",
+            "selected_implementation_id": "generic_harmonics",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_harmonics'"
+          },
+          {
+            "operator_id": "mh0.interaction1.m0",
+            "kind": "tensor_product",
+            "capability_key": "m0",
+            "implementation_id": "generated_m0",
+            "selected_implementation_id": "generated_m0",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_m0'"
+          },
+          {
+            "operator_id": "mh0.interaction1.h1",
+            "kind": "linear",
+            "capability_key": "h1",
+            "implementation_id": "generic_h1",
+            "selected_implementation_id": "generic_h1",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_h1'"
+          },
+          {
+            "operator_id": "mh0.interaction1.phi1",
+            "kind": "tensor_product",
+            "capability_key": "phi1",
+            "implementation_id": "generated_phi1",
+            "selected_implementation_id": "generated_phi1",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_phi1'"
+          },
+          {
+            "operator_id": "mh0.interaction1.a1",
+            "kind": "linear",
+            "capability_key": "a1",
+            "implementation_id": "generic_a1",
+            "selected_implementation_id": "generic_a1",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_a1'"
+          },
+          {
+            "operator_id": "mh0.interaction1.m1",
+            "kind": "tensor_product",
+            "capability_key": "m1",
+            "implementation_id": "generated_m1",
+            "selected_implementation_id": "generated_m1",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_m1'"
+          },
+          {
+            "operator_id": "mh0.interaction1.h2",
+            "kind": "linear",
+            "capability_key": "h2",
+            "implementation_id": "generic_h2",
+            "selected_implementation_id": "generic_h2",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_h2'"
+          },
+          {
+            "operator_id": "mh0.readout",
+            "kind": "readout",
+            "capability_key": "readout",
+            "implementation_id": "generated_readout",
+            "selected_implementation_id": "generated_readout",
+            "tier": "generated",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified generated implementation 'generated_readout'"
+          },
+          {
+            "operator_id": "mh0.reduce_forces",
+            "kind": "reduction",
+            "capability_key": "reduce_forces",
+            "implementation_id": "generic_reduce_forces",
+            "selected_implementation_id": "generic_reduce_forces",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_reduce_forces'"
+          },
+          {
+            "operator_id": "mh0.reduce_stress",
+            "kind": "reduction",
+            "capability_key": "reduce_stress",
+            "implementation_id": "generic_reduce_stress",
+            "selected_implementation_id": "generic_reduce_stress",
+            "tier": "portable",
+            "target": "host",
+            "precision": {
+              "compute": "float32",
+              "accumulator": "float64"
+            },
+            "identity_fingerprint": "",
+            "qualified": true,
+            "portable_covered": true,
+            "artifact_required": false,
+            "reason": "qualified portable implementation 'generic_reduce_stress'"
+          }
+        ],
+        "model_type": "MACE",
+        "mace_les_parameters_sha256": null,
+        "mace_les_evaluator_fingerprint": "fb0c39d081c917018793e6e7210e8e2d3a6296d3a100796de3da29dc5f3987c6"
+      },
+      "jit_diagnostics": [
+        "origin=prebuilt status=absent operator=R1 reason=identity-mismatch",
+        "host JIT policy: automatic -> native",
+        "host JIT floating-point mode: fast",
+        "host JIT flags: -ffast-math -march=native",
+        "compiler command: /usr/bin/c++ -std=c++20 -O3 -fPIC -shared -ffast-math -march=native /tmp/pfw-spline-final/jit/.staging/.2d6d88b197d8e44b-silverpop-25-e695cd0809ff428b9db89ca5097cf6f4/plugin.cpp -o /tmp/pfw-spline-final/jit/.staging/.2d6d88b197d8e44b-silverpop-25-e695cd0809ff428b9db89ca5097cf6f4/factorized_host_plugin_gen19_src968343bc1212b92eb55dbddf055bc0a576d0032475457c76de37c7e23fa308c9.so",
+        "origin=runtime status=compiled",
+        "stage=R0 schedule=host-owner: origin=prebuilt status=loaded operator=R0 artifact_id=generated-r0-gen19-host-f32-da4f9f8be9bd709982bd1298a2401f6aeba096f49d382d69eb32f3a38cff623a",
+        "stage=M0 schedule=chunk32: origin=prebuilt status=absent operator=M0 reason=identity-mismatch",
+        "stage=M0 schedule=chunk32: host JIT policy: automatic -> native",
+        "stage=M0 schedule=chunk32: host JIT floating-point mode: fast",
+        "stage=M0 schedule=chunk32: host JIT flags: -ffast-math -march=native",
+        "stage=M0 schedule=chunk32: compiler command: /usr/bin/c++ -std=c++20 -O3 -fPIC -shared -ffast-math -march=native /tmp/pfw-spline-final/jit/.staging/.488f9d7f8aafd3b8-silverpop-25-f4086689aa7e4cdc9ab82cd8816af3d0/plugin.cpp -o /tmp/pfw-spline-final/jit/.staging/.488f9d7f8aafd3b8-silverpop-25-f4086689aa7e4cdc9ab82cd8816af3d0/execution_m0_host_module_gen19_src968343bc1212b92eb55dbddf055bc0a576d0032475457c76de37c7e23fa308c9.so",
+        "stage=M0 schedule=chunk32: origin=runtime status=compiled",
+        "stage=M1 schedule=chunk32: origin=prebuilt status=absent operator=M1 reason=identity-mismatch",
+        "stage=M1 schedule=chunk32: host JIT policy: automatic -> native",
+        "stage=M1 schedule=chunk32: host JIT floating-point mode: fast",
+        "stage=M1 schedule=chunk32: host JIT flags: -ffast-math -march=native",
+        "stage=M1 schedule=chunk32: compiler command: /usr/bin/c++ -std=c++20 -O3 -fPIC -shared -ffast-math -march=native /tmp/pfw-spline-final/jit/.staging/.2a3964f34052a84d-silverpop-25-b00878485a4f45a98ac79ef37446b083/plugin.cpp -o /tmp/pfw-spline-final/jit/.staging/.2a3964f34052a84d-silverpop-25-b00878485a4f45a98ac79ef37446b083/execution_m1_host_module_gen19_src968343bc1212b92eb55dbddf055bc0a576d0032475457c76de37c7e23fa308c9.so",
+        "stage=M1 schedule=chunk32: origin=runtime status=compiled"
+      ],
+      "neighbor_graph_backend": "host",
+      "radial_table_payload_bytes_from_source": {
+        "R0": 67076096,
+        "standard_R1": 125767680,
+        "factorized_R1": 6288384
+      },
+      "active_atomic_numbers": [
+        1,
+        8
+      ]
+    },
+    {
+      "fixture": "water0000",
+      "boundary": "nearby configuration pair",
+      "actual": {
+        "total_eV": -0.006021777032401587,
+        "interaction_eV": -0.006021777032401587
+      },
+      "reference": {
+        "total_eV": -0.0060186066693859175,
+        "interaction_eV": -0.006018606669499604
+      },
+      "absolute_delta_errors_eV": {
+        "total_eV": 3.1703630156698637e-06,
+        "interaction_eV": 3.170362901983026e-06
+      },
+      "passed": true
+    }
+  ]
+}

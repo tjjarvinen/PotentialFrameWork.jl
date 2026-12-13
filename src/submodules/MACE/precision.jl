@@ -62,6 +62,6 @@ end
 
 function convert_precision(::Type{T}, calc::MACECalculator) where {T}
     isnothing(calc.radial_mode) ||
-        throw(ArgumentError("MACE precision conversion requires the direct-radial model; convert the model before building splines"))
+        throw(ArgumentError("MACE precision conversion requires the direct-radial model; use spline_calculator(T, direct) for typed splines"))
     MACECalculator(convert_precision(T, mace_model(calc)), nothing, calc.checkpoint_sha256)
 end

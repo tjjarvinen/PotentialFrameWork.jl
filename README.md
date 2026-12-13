@@ -464,8 +464,7 @@ Ordinary FP64 AtomsBase systems work with either calculator. The directed
 image graph and each complete displacement are formed in FP64, then the
 displacement is converted to the model's scalar type before radial and angular
 evaluation. Energy, forces and virial are accumulated in that type and carry
-their usual units. CPU MACE supports Float32 and Float64. Spline construction
-requires an FP64 direct-radial calculator.
+their usual units. CPU MACE supports Float32 and Float64 for direct and spline radial evaluation.
 [FP32 accuracy and benchmark results](benchmark/cpu_mace/results/2026-12-13-fp32-9950x/results.md)
 
 Force and virial calls can optionally retain site densities in a reusable workspace. Pass
@@ -484,14 +483,31 @@ using PotentialFrameWork.MACE
 import AtomsCalculators as AC
 
 exact = foundation_model("mace-mp-0-medium")
-spline = spline_calculator(exact; species=[6], distance_domain=(1.2, 6.0),
-                           validation_systems=[diamond])
-report = spline_report(spline)
+domain = (; species=[6], distance_domain=(1.2, 6.0), validation_systems=[diamond])
+
+spline = spline_calculator(exact; domain...)  # inherits FP64
 result = AC.energy_forces_virial(diamond, spline; workspace=MACEWorkspace())
+
+fp32_checks = (; radial_atol=1.2e-4, derivative_atol=3.5e-3,
+    structure_tolerances=(energy=(0.0064, 0.0), interaction=(0.0064, 0.0),
+                          force=(0.0005, 0.0), virial=(0.02, 0.0)))
+spline32 = spline_calculator(Float32, exact; domain..., fp32_checks...)
+report32 = spline_report(spline32)
 ```
+
+The typed form uses the direct calculator's radial values and analytic
+distance derivatives in the source precision. It constructs Hermite
+coefficients in FP64 on the representable runtime grid and stores and
+evaluates the tables in the requested precision. The inferred form also
+accepts direct FP32 input. With a direct FP32 source, both the inferred
+form and `spline_calculator(Float64, calc32; ...)` sample the FP32 network.
+Choose fitting and validation tolerances for the source and runtime
+precisions and the intended structures. The keyword defaults are the
+original FP64 gates. The report records both types, the declared domain,
+the stored table payload and the measured validation errors.
 
 The spline calculator checks species coverage and all active edge distances
 before evaluating a structure. An out-of-domain call raises an error. Rebuild
 the calculator and rerun validation after editing the source weights or
-changing the declared domain. `mace_diagnostics` evaluates the exact frozen
-checkpoint for radial and edge traces.
+changing the declared domain. `mace_diagnostics` uses the frozen runtime
+model’s direct radial networks for radial and edge traces.
