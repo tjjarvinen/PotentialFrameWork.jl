@@ -24,8 +24,8 @@ Pkg.add(url="https://github.com/tjjarvinen/PotentialFrameWork.jl")
 Pkg.add(["AtomsBase", "AtomsBuilder", "AtomsCalculators"])
 ```
 
-Compute the energy, forces and virial of a periodic two-atom diamond cell
-with MACE-MP-0 Small.
+Compute the energy, forces for a molecule downloaded from [PubChem](https://pubchem.ncbi.nlm.nih.gov/).
+You can build your own molecules with [AtomsSystems](https://github.com/JuliaMolSim/AtomsSystems.jl) package.
 
 ```julia
 using AtomsBuilder: load_from_pubchem
