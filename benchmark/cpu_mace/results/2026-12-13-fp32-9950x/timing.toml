@@ -1,0 +1,2721 @@
+[metadata]
+model_sha256 = "83a9abb43ad93768cdffea9d0fa7b79d391cb254954d3a0c20556cb156538fce"
+compute_dtype = "matched FP64 and FP32"
+cpu_affinity = "pid 3's current affinity list: 2"
+cpu = "znver5"
+julia = "1.13.5"
+julia_threads = 1
+blas = "LBTConfig([ILP64] libopenblas64_.so)"
+blas_threads = 1
+os = "Linux"
+conversion_cold_bytes = 93485096
+metal_checkpoint_sha256 = "2f2be696351ac9e94fbe01cdfb6f017679acdbd2db7645209ef55fec9826b012"
+model_id = "mace-mp-0-medium"
+metal_model_sha256 = "8dcf82b43f587f3a8f326f9c0142dc498c0d9822dbdfc0ea1fdd42435818d134"
+topology = "reuse_topology=false on end-to-end calls; immutable geometry in prepared calls"
+conversion_cold_seconds = 0.924171317
+checkpoint_sha256 = "01bfe22100139f424713cf921144e5509cbe353d67aa9fa1be9c6e1e0ed35845"
+backend = "PFW"
+arch = "x86_64"
+
+    [metadata.packages]
+    AtomsBase = "0.5.3"
+    PotentialFrameWork = "0.1.0-DEV"
+    ExtXYZ = "0.4.4"
+    AtomsCalculators = "0.2.3"
+    HDF5 = "0.17.5"
+
+    [metadata.conversion]
+    gc_seconds = [0.0, 0.0, 0.0]
+    median_s = 0.002786771
+    n = 3
+    median_allocated_bytes = 1.8944392e7
+    min_s = 0.00271809
+    bytes = [1.8944392e7, 1.8944392e7, 1.8944392e7]
+    allocations = [267.0, 267.0, 267.0]
+    median_allocations = 267.0
+    max_s = 0.002825151
+    median_gc_s = 0.0
+    seconds = [0.002786771, 0.002825151, 0.00271809]
+
+    [metadata.thread_env]
+    OMP_NUM_THREADS = "1"
+    MKL_NUM_THREADS = "1"
+    OPENBLAS_NUM_THREADS = "1"
+
+    [metadata.targets]
+    virial_max_eV = 0.02
+    interaction_eV_per_atom = 0.0001
+    force_max_eV_per_A = 0.0005
+    force_rms_eV_per_A = 0.0001
+    virial_rms_eV = 0.005
+    nearby_delta_eV = 0.0005
+
+[[results]]
+workspace_bytes = 1849040
+n = 3
+median_allocated_bytes = 702664.0
+retained_density_bytes = 0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+allocations = [1973.0, 1973.0, 1973.0]
+median_gc_s = 0.0
+atom_projection_bytes = 262144
+series = "primary"
+precision = "Float64"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 4096
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 0.162161671
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 0.161132947
+bytes = [702664.0, 702664.0, 702664.0]
+median_allocations = 1973.0
+max_s = 0.162232881
+edges = 10010
+request = "E"
+seconds = [0.162232881, 0.162161671, 0.161132947]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 1849040
+n = 3
+median_allocated_bytes = 848008.0
+retained_density_bytes = 0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+allocations = [4536.0, 4536.0, 4536.0]
+median_gc_s = 0.0
+atom_projection_bytes = 262144
+series = "primary"
+precision = "Float64"
+boundary = "public"
+atom_projection_bytes_per_atom = 4096
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 0.163369736
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 0.16208801
+bytes = [848008.0, 848008.0, 848008.0]
+median_allocations = 4536.0
+max_s = 0.163417796
+edges = 10010
+request = "E"
+seconds = [0.163417796, 0.163369736, 0.16208801]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 1849024
+n = 3
+median_allocated_bytes = 1.295136e6
+retained_density_bytes = 0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+allocations = [3551.0, 3551.0, 3551.0]
+median_gc_s = 0.0
+atom_projection_bytes = 262144
+series = "primary"
+precision = "Float64"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 4096
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+gc_seconds = [0.0, 0.026143442, 0.0]
+cutoff_A = 6.0
+median_s = 0.646133074
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 0.63719217
+bytes = [1.295136e6, 1.295136e6, 1.295136e6]
+median_allocations = 3551.0
+max_s = 0.670091198
+edges = 10010
+request = "EF"
+seconds = [0.63719217, 0.670091198, 0.646133074]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 1849024
+n = 3
+median_allocated_bytes = 1.442096e6
+retained_density_bytes = 0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+allocations = [6114.0, 6114.0, 6114.0]
+median_gc_s = 0.0
+atom_projection_bytes = 262144
+series = "primary"
+precision = "Float64"
+boundary = "public"
+atom_projection_bytes_per_atom = 4096
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 0.641522697
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 0.640299292
+bytes = [1.442096e6, 1.442096e6, 1.442096e6]
+median_allocations = 6114.0
+max_s = 0.651074094
+edges = 10010
+request = "EF"
+seconds = [0.640299292, 0.641522697, 0.651074094]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 1849024
+n = 3
+median_allocated_bytes = 1.2956e6
+retained_density_bytes = 0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+allocations = [3554.0, 3554.0, 3554.0]
+median_gc_s = 0.0
+atom_projection_bytes = 262144
+series = "primary"
+precision = "Float64"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 4096
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 0.639716219
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 0.639129247
+bytes = [1.2956e6, 1.2956e6, 1.2956e6]
+median_allocations = 3554.0
+max_s = 0.63989395
+edges = 10010
+request = "EFV"
+seconds = [0.639716219, 0.63989395, 0.639129247]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 1849024
+n = 3
+median_allocated_bytes = 1.44272e6
+retained_density_bytes = 0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+allocations = [6119.0, 6119.0, 6119.0]
+median_gc_s = 0.0
+atom_projection_bytes = 262144
+series = "primary"
+precision = "Float64"
+boundary = "public"
+atom_projection_bytes_per_atom = 4096
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 0.758546392
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 0.745995903
+bytes = [1.44272e6, 1.44272e6, 1.44272e6]
+median_allocations = 6119.0
+max_s = 0.759872607
+edges = 10010
+request = "EFV"
+seconds = [0.758546392, 0.759872607, 0.745995903]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 1508048
+n = 3
+median_allocated_bytes = 392824.0
+retained_density_bytes = 0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+allocations = [1899.0, 1899.0, 1899.0]
+median_gc_s = 0.0
+atom_projection_bytes = 131072
+series = "primary"
+precision = "Float32"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 2048
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 0.129419594
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 0.129221253
+bytes = [392824.0, 392824.0, 392824.0]
+median_allocations = 1899.0
+max_s = 0.129620094
+edges = 10010
+request = "E"
+seconds = [0.129419594, 0.129620094, 0.129221253]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 1508048
+n = 3
+median_allocated_bytes = 538168.0
+retained_density_bytes = 0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+allocations = [4462.0, 4462.0, 4462.0]
+median_gc_s = 0.0
+atom_projection_bytes = 131072
+series = "primary"
+precision = "Float32"
+boundary = "public"
+atom_projection_bytes_per_atom = 2048
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 0.130498768
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 0.129890455
+bytes = [538168.0, 538168.0, 538168.0]
+median_allocations = 4462.0
+max_s = 0.130536888
+edges = 10010
+request = "E"
+seconds = [0.129890455, 0.130498768, 0.130536888]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 1508032
+n = 3
+median_allocated_bytes = 729200.0
+retained_density_bytes = 0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+allocations = [3401.0, 3401.0, 3401.0]
+median_gc_s = 0.0
+atom_projection_bytes = 131072
+series = "primary"
+precision = "Float32"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 2048
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 0.492710987
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 0.491449193
+bytes = [729200.0, 729200.0, 729200.0]
+median_allocations = 3401.0
+max_s = 0.496369372
+edges = 10010
+request = "EF"
+seconds = [0.496369372, 0.492710987, 0.491449193]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 1508032
+n = 3
+median_allocated_bytes = 875344.0
+retained_density_bytes = 0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+allocations = [5964.0, 5964.0, 5964.0]
+median_gc_s = 0.0
+atom_projection_bytes = 131072
+series = "primary"
+precision = "Float32"
+boundary = "public"
+atom_projection_bytes_per_atom = 2048
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 0.488022419
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 0.487365137
+bytes = [875344.0, 875344.0, 875344.0]
+median_allocations = 5964.0
+max_s = 0.492635478
+edges = 10010
+request = "EF"
+seconds = [0.492635478, 0.487365137, 0.488022419]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 1508032
+n = 3
+median_allocated_bytes = 729472.0
+retained_density_bytes = 0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+allocations = [3404.0, 3404.0, 3404.0]
+median_gc_s = 0.0
+atom_projection_bytes = 131072
+series = "primary"
+precision = "Float32"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 2048
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 0.48829192
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 0.48564769
+bytes = [729472.0, 729472.0, 729472.0]
+median_allocations = 3404.0
+max_s = 0.494733965
+edges = 10010
+request = "EFV"
+seconds = [0.48564769, 0.494733965, 0.48829192]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 1508032
+n = 3
+median_allocated_bytes = 875712.0
+retained_density_bytes = 0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+allocations = [5969.0, 5969.0, 5969.0]
+median_gc_s = 0.0
+atom_projection_bytes = 131072
+series = "primary"
+precision = "Float32"
+boundary = "public"
+atom_projection_bytes_per_atom = 2048
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 0.488866083
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 0.488053289
+bytes = [875712.0, 875712.0, 875712.0]
+median_allocations = 5969.0
+max_s = 0.490505688
+edges = 10010
+request = "EFV"
+seconds = [0.488053289, 0.490505688, 0.488866083]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 11299168
+n = 3
+median_allocated_bytes = 4.418912e6
+retained_density_bytes = 0
+atoms = 663
+density_policy = "replay"
+fixture = "water0000"
+allocations = [14431.0, 14431.0, 14431.0]
+median_gc_s = 0.0
+atom_projection_bytes = 2715648
+series = "primary"
+precision = "Float64"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 4096
+fixture_sha256 = "bf16d3758b7712f21f47641af85e58eb77d9ab936652bc9e753d8f3db3cb2780"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 1.493073821
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 1.489780138
+bytes = [4.418912e6, 4.418912e6, 4.418912e6]
+median_allocations = 14431.0
+max_s = 1.49559108
+edges = 50006
+request = "E"
+seconds = [1.493073821, 1.49559108, 1.489780138]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 11299168
+n = 3
+median_allocated_bytes = 5.71872e6
+retained_density_bytes = 0
+atoms = 663
+density_policy = "replay"
+fixture = "water0000"
+allocations = [28514.0, 28514.0, 28514.0]
+median_gc_s = 0.0
+atom_projection_bytes = 2715648
+series = "primary"
+precision = "Float64"
+boundary = "public"
+atom_projection_bytes_per_atom = 4096
+fixture_sha256 = "bf16d3758b7712f21f47641af85e58eb77d9ab936652bc9e753d8f3db3cb2780"
+gc_seconds = [0.0, 0.0, 0.126939424]
+cutoff_A = 6.0
+median_s = 1.50833647
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 1.421048521
+bytes = [5.71872e6, 5.71872e6, 5.71872e6]
+median_allocations = 28514.0
+max_s = 1.544846612
+edges = 50006
+request = "E"
+seconds = [1.421048521, 1.50833647, 1.544846612]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 11299152
+n = 3
+median_allocated_bytes = 8.068632e6
+retained_density_bytes = 0
+atoms = 663
+density_policy = "replay"
+fixture = "water0000"
+allocations = [27393.0, 27393.0, 27393.0]
+median_gc_s = 0.0
+atom_projection_bytes = 2715648
+series = "primary"
+precision = "Float64"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 4096
+fixture_sha256 = "bf16d3758b7712f21f47641af85e58eb77d9ab936652bc9e753d8f3db3cb2780"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 4.781519328
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 3.826464691
+bytes = [8.068632e6, 8.068632e6, 8.068632e6]
+median_allocations = 27393.0
+max_s = 4.973809446
+edges = 50006
+request = "EF"
+seconds = [4.973809446, 4.781519328, 3.826464691]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 11299152
+n = 3
+median_allocated_bytes = 9.3844e6
+retained_density_bytes = 0
+atoms = 663
+density_policy = "replay"
+fixture = "water0000"
+allocations = [41477.0, 41477.0, 41477.0]
+median_gc_s = 0.0
+atom_projection_bytes = 2715648
+series = "primary"
+precision = "Float64"
+boundary = "public"
+atom_projection_bytes_per_atom = 4096
+fixture_sha256 = "bf16d3758b7712f21f47641af85e58eb77d9ab936652bc9e753d8f3db3cb2780"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 3.817468446
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 3.799996689
+bytes = [9.3844e6, 9.3844e6, 9.3844e6]
+median_allocations = 41477.0
+max_s = 3.826833373
+edges = 50006
+request = "EF"
+seconds = [3.799996689, 3.826833373, 3.817468446]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 11299152
+n = 3
+median_allocated_bytes = 8.069096e6
+retained_density_bytes = 0
+atoms = 663
+density_policy = "replay"
+fixture = "water0000"
+allocations = [27396.0, 27396.0, 27396.0]
+median_gc_s = 0.0
+atom_projection_bytes = 2715648
+series = "primary"
+precision = "Float64"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 4096
+fixture_sha256 = "bf16d3758b7712f21f47641af85e58eb77d9ab936652bc9e753d8f3db3cb2780"
+gc_seconds = [0.010891512, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 4.532299669
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 4.025651247
+bytes = [8.069096e6, 8.069096e6, 8.069096e6]
+median_allocations = 27396.0
+max_s = 4.885794073
+edges = 50006
+request = "EFV"
+seconds = [4.532299669, 4.885794073, 4.025651247]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 11299152
+n = 3
+median_allocated_bytes = 9.385024e6
+retained_density_bytes = 0
+atoms = 663
+density_policy = "replay"
+fixture = "water0000"
+allocations = [41482.0, 41482.0, 41482.0]
+median_gc_s = 0.0
+atom_projection_bytes = 2715648
+series = "primary"
+precision = "Float64"
+boundary = "public"
+atom_projection_bytes_per_atom = 4096
+fixture_sha256 = "bf16d3758b7712f21f47641af85e58eb77d9ab936652bc9e753d8f3db3cb2780"
+gc_seconds = [0.0, 0.0, 0.005799662]
+cutoff_A = 6.0
+median_s = 3.80799957
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 3.807641368
+bytes = [9.385024e6, 9.385024e6, 9.385024e6]
+median_allocations = 41482.0
+max_s = 4.251785676
+edges = 50006
+request = "EFV"
+seconds = [3.80799957, 3.807641368, 4.251785676]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 8197472
+n = 3
+median_allocated_bytes = 2.520664e6
+retained_density_bytes = 0
+atoms = 663
+density_policy = "replay"
+fixture = "water0000"
+allocations = [13758.0, 13758.0, 13758.0]
+median_gc_s = 0.0
+atom_projection_bytes = 1357824
+series = "primary"
+precision = "Float32"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 2048
+fixture_sha256 = "bf16d3758b7712f21f47641af85e58eb77d9ab936652bc9e753d8f3db3cb2780"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 0.816401558
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 0.816107846
+bytes = [2.520664e6, 2.520664e6, 2.520664e6]
+median_allocations = 13758.0
+max_s = 0.817563281
+edges = 50006
+request = "E"
+seconds = [0.816107846, 0.816401558, 0.817563281]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 8197472
+n = 3
+median_allocated_bytes = 3.820472e6
+retained_density_bytes = 0
+atoms = 663
+density_policy = "replay"
+fixture = "water0000"
+allocations = [27841.0, 27841.0, 27841.0]
+median_gc_s = 0.0
+atom_projection_bytes = 1357824
+series = "primary"
+precision = "Float32"
+boundary = "public"
+atom_projection_bytes_per_atom = 2048
+fixture_sha256 = "bf16d3758b7712f21f47641af85e58eb77d9ab936652bc9e753d8f3db3cb2780"
+gc_seconds = [0.0, 0.008795635, 0.0]
+cutoff_A = 6.0
+median_s = 0.821650897
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 0.820405612
+bytes = [3.820472e6, 3.820472e6, 3.820472e6]
+median_allocations = 27841.0
+max_s = 0.832316339
+edges = 50006
+request = "E"
+seconds = [0.820405612, 0.832316339, 0.821650897]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 8197456
+n = 3
+median_allocated_bytes = 4.687672e6
+retained_density_bytes = 0
+atoms = 663
+density_policy = "replay"
+fixture = "water0000"
+allocations = [26045.0, 26045.0, 26045.0]
+median_gc_s = 0.0
+atom_projection_bytes = 1357824
+series = "primary"
+precision = "Float32"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 2048
+fixture_sha256 = "bf16d3758b7712f21f47641af85e58eb77d9ab936652bc9e753d8f3db3cb2780"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 3.021557069
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 3.010271155
+bytes = [4.687672e6, 4.687672e6, 4.687672e6]
+median_allocations = 26045.0
+max_s = 3.02453498
+edges = 50006
+request = "EF"
+seconds = [3.010271155, 3.021557069, 3.02453498]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 8197456
+n = 3
+median_allocated_bytes = 5.995504e6
+retained_density_bytes = 0
+atoms = 663
+density_policy = "replay"
+fixture = "water0000"
+allocations = [40129.0, 40129.0, 40129.0]
+median_gc_s = 0.0
+atom_projection_bytes = 1357824
+series = "primary"
+precision = "Float32"
+boundary = "public"
+atom_projection_bytes_per_atom = 2048
+fixture_sha256 = "bf16d3758b7712f21f47641af85e58eb77d9ab936652bc9e753d8f3db3cb2780"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 3.012955295
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 3.012516454
+bytes = [5.995504e6, 5.995504e6, 5.995504e6]
+median_allocations = 40129.0
+max_s = 3.030900765
+edges = 50006
+request = "EF"
+seconds = [3.012955295, 3.012516454, 3.030900765]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 8197456
+n = 3
+median_allocated_bytes = 4.687944e6
+retained_density_bytes = 0
+atoms = 663
+density_policy = "replay"
+fixture = "water0000"
+allocations = [26048.0, 26048.0, 26048.0]
+median_gc_s = 0.0
+atom_projection_bytes = 1357824
+series = "primary"
+precision = "Float32"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 2048
+fixture_sha256 = "bf16d3758b7712f21f47641af85e58eb77d9ab936652bc9e753d8f3db3cb2780"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 3.031178986
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 3.008771729
+bytes = [4.687944e6, 4.687944e6, 4.687944e6]
+median_allocations = 26048.0
+max_s = 3.050272761
+edges = 50006
+request = "EFV"
+seconds = [3.008771729, 3.031178986, 3.050272761]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 8197456
+n = 3
+median_allocated_bytes = 5.995872e6
+retained_density_bytes = 0
+atoms = 663
+density_policy = "replay"
+fixture = "water0000"
+allocations = [40134.0, 40134.0, 40134.0]
+median_gc_s = 0.0
+atom_projection_bytes = 1357824
+series = "primary"
+precision = "Float32"
+boundary = "public"
+atom_projection_bytes_per_atom = 2048
+fixture_sha256 = "bf16d3758b7712f21f47641af85e58eb77d9ab936652bc9e753d8f3db3cb2780"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 3.038475285
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 3.022195841
+bytes = [5.995872e6, 5.995872e6, 5.995872e6]
+median_allocations = 40134.0
+max_s = 3.076968225
+edges = 50006
+request = "EFV"
+seconds = [3.076968225, 3.038475285, 3.022195841]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 24413520
+n = 3
+median_allocated_bytes = 1.470912e7
+retained_density_bytes = 0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+allocations = [60667.0, 60667.0, 60667.0]
+median_gc_s = 0.0
+atom_projection_bytes = 8650752
+series = "primary"
+precision = "Float64"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 4096
+fixture_sha256 = ""
+gc_seconds = [0.0, 0.007100728, 0.0]
+cutoff_A = 6.0
+median_s = 1.809902393
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 1.796674922
+bytes = [1.470912e7, 1.470912e7, 1.470912e7]
+median_allocations = 60667.0
+max_s = 1.825796596
+edges = 2112
+request = "E"
+seconds = [1.825796596, 1.809902393, 1.796674922]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 24413520
+n = 3
+median_allocated_bytes = 1.7930864e7
+retained_density_bytes = 0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+allocations = [96509.0, 96509.0, 96509.0]
+median_gc_s = 0.00514778
+atom_projection_bytes = 8650752
+series = "primary"
+precision = "Float64"
+boundary = "public"
+atom_projection_bytes_per_atom = 4096
+fixture_sha256 = ""
+gc_seconds = [0.005441582, 0.0, 0.00514778]
+cutoff_A = 6.0
+median_s = 1.84224046
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 1.835489053
+bytes = [1.7930864e7, 1.7930864e7, 1.7930864e7]
+median_allocations = 96509.0
+max_s = 1.846553426
+edges = 2112
+request = "E"
+seconds = [1.835489053, 1.84224046, 1.846553426]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 24413504
+n = 3
+median_allocated_bytes = 2.575448e7
+retained_density_bytes = 0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+allocations = [101160.0, 101160.0, 101160.0]
+median_gc_s = 0.004172267
+atom_projection_bytes = 8650752
+series = "primary"
+precision = "Float64"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 4096
+fixture_sha256 = ""
+gc_seconds = [0.005261281, 0.004172267, 0.0]
+cutoff_A = 6.0
+median_s = 4.536570835
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 4.457476497
+bytes = [2.575448e7, 2.575448e7, 2.575448e7]
+median_allocations = 101160.0
+max_s = 5.262110008
+edges = 2112
+request = "EF"
+seconds = [4.457476497, 5.262110008, 4.536570835]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 24413504
+n = 3
+median_allocated_bytes = 2.9026936e7
+retained_density_bytes = 0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+allocations = [137003.0, 137003.0, 137003.0]
+median_gc_s = 0.004775438
+atom_projection_bytes = 8650752
+series = "primary"
+precision = "Float64"
+boundary = "public"
+atom_projection_bytes_per_atom = 4096
+fixture_sha256 = ""
+gc_seconds = [0.005274731, 0.0, 0.004775438]
+cutoff_A = 6.0
+median_s = 4.374480354
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 4.350183139
+bytes = [2.9026936e7, 2.9026936e7, 2.9026936e7]
+median_allocations = 137003.0
+max_s = 5.375042658
+edges = 2112
+request = "EF"
+seconds = [5.375042658, 4.350183139, 4.374480354]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 24413504
+n = 3
+median_allocated_bytes = 2.5754944e7
+retained_density_bytes = 0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+allocations = [101163.0, 101163.0, 101163.0]
+median_gc_s = 0.002565
+atom_projection_bytes = 8650752
+series = "primary"
+precision = "Float64"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 4096
+fixture_sha256 = ""
+gc_seconds = [0.0, 0.004586658, 0.002565]
+cutoff_A = 6.0
+median_s = 4.357208756
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 4.331701568
+bytes = [2.5754944e7, 2.5754944e7, 2.5754944e7]
+median_allocations = 101163.0
+max_s = 4.366206522
+edges = 2112
+request = "EFV"
+seconds = [4.366206522, 4.357208756, 4.331701568]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 24413504
+n = 3
+median_allocated_bytes = 2.902756e7
+retained_density_bytes = 0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+allocations = [137008.0, 137008.0, 137008.0]
+median_gc_s = 0.003756974
+atom_projection_bytes = 8650752
+series = "primary"
+precision = "Float64"
+boundary = "public"
+atom_projection_bytes_per_atom = 4096
+fixture_sha256 = ""
+gc_seconds = [0.003756974, 0.00506179, 0.0]
+cutoff_A = 6.0
+median_s = 5.71227072
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 5.672938027
+bytes = [2.902756e7, 2.902756e7, 2.902756e7]
+median_allocations = 137008.0
+max_s = 5.737357597
+edges = 2112
+request = "EFV"
+seconds = [5.737357597, 5.71227072, 5.672938027]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 14635344
+n = 3
+median_allocated_bytes = 8.967984e6
+retained_density_bytes = 0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+allocations = [58545.0, 58545.0, 58545.0]
+median_gc_s = 0.0
+atom_projection_bytes = 4325376
+series = "primary"
+precision = "Float32"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 2048
+fixture_sha256 = ""
+gc_seconds = [0.0, 0.010882362, 0.0]
+cutoff_A = 6.0
+median_s = 1.24896994
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 1.247856066
+bytes = [8.967984e6, 8.967984e6, 8.967984e6]
+median_allocations = 58545.0
+max_s = 1.260361965
+edges = 2112
+request = "E"
+seconds = [1.247856066, 1.260361965, 1.24896994]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 14635344
+n = 3
+median_allocated_bytes = 1.2189728e7
+retained_density_bytes = 0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+allocations = [94387.0, 94387.0, 94387.0]
+median_gc_s = 0.0
+atom_projection_bytes = 4325376
+series = "primary"
+precision = "Float32"
+boundary = "public"
+atom_projection_bytes_per_atom = 2048
+fixture_sha256 = ""
+gc_seconds = [0.0, 0.008219422, 0.0]
+cutoff_A = 6.0
+median_s = 1.263293446
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 1.250978928
+bytes = [1.2189728e7, 1.2189728e7, 1.2189728e7]
+median_allocations = 94387.0
+max_s = 1.277415292
+edges = 2112
+request = "E"
+seconds = [1.250978928, 1.263293446, 1.277415292]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 14635328
+n = 3
+median_allocated_bytes = 1.556304e7
+retained_density_bytes = 0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+allocations = [96914.0, 96914.0, 96914.0]
+median_gc_s = 0.0
+atom_projection_bytes = 4325376
+series = "primary"
+precision = "Float32"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 2048
+fixture_sha256 = ""
+gc_seconds = [0.0, 0.006225094, 0.0]
+cutoff_A = 6.0
+median_s = 4.12436927
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 4.070872522
+bytes = [1.556304e7, 1.556304e7, 1.556304e7]
+median_allocations = 96914.0
+max_s = 4.141818638
+edges = 2112
+request = "EF"
+seconds = [4.070872522, 4.12436927, 4.141818638]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 14635328
+n = 3
+median_allocated_bytes = 1.8810152e7
+retained_density_bytes = 0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+allocations = [132757.0, 132757.0, 132757.0]
+median_gc_s = 0.0
+atom_projection_bytes = 4325376
+series = "primary"
+precision = "Float32"
+boundary = "public"
+atom_projection_bytes_per_atom = 2048
+fixture_sha256 = ""
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 4.055908514
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 4.055067181
+bytes = [1.8810152e7, 1.8810152e7, 1.8810152e7]
+median_allocations = 132757.0
+max_s = 4.131585059
+edges = 2112
+request = "EF"
+seconds = [4.055908514, 4.055067181, 4.131585059]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 14635328
+n = 3
+median_allocated_bytes = 1.5563312e7
+retained_density_bytes = 0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+allocations = [96917.0, 96917.0, 96917.0]
+median_gc_s = 0.0
+atom_projection_bytes = 4325376
+series = "primary"
+precision = "Float32"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 2048
+fixture_sha256 = ""
+gc_seconds = [0.0, 0.0, 0.005464071]
+cutoff_A = 6.0
+median_s = 4.118841099
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 4.052975093
+bytes = [1.5563312e7, 1.5563312e7, 1.5563312e7]
+median_allocations = 96917.0
+max_s = 4.15505628
+edges = 2112
+request = "EFV"
+seconds = [4.052975093, 4.118841099, 4.15505628]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 14635328
+n = 3
+median_allocated_bytes = 1.881052e7
+retained_density_bytes = 0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+allocations = [132762.0, 132762.0, 132762.0]
+median_gc_s = 0.0
+atom_projection_bytes = 4325376
+series = "primary"
+precision = "Float32"
+boundary = "public"
+atom_projection_bytes_per_atom = 2048
+fixture_sha256 = ""
+gc_seconds = [0.005527431, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 4.084752886
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 4.068890525
+bytes = [1.881052e7, 1.881052e7, 1.881052e7]
+median_allocations = 132762.0
+max_s = 4.094326424
+edges = 2112
+request = "EFV"
+seconds = [4.068890525, 4.094326424, 4.084752886]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 1576640
+n = 3
+median_allocated_bytes = 1.286768e6
+retained_density_bytes = 0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+allocations = [3462.0, 3462.0, 3462.0]
+median_gc_s = 0.0
+atom_projection_bytes = 0
+series = "projection ablation"
+precision = "Float64"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 0
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 0.818390025
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 0.816248586
+bytes = [1.286768e6, 1.286768e6, 1.286768e6]
+median_allocations = 3462.0
+max_s = 0.819037618
+edges = 10010
+request = "EFV"
+seconds = [0.818390025, 0.816248586, 0.819037618]
+projection_layers = [1]
+[[results]]
+workspace_bytes = 1576640
+n = 3
+median_allocated_bytes = 1.433888e6
+retained_density_bytes = 0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+allocations = [6027.0, 6027.0, 6027.0]
+median_gc_s = 0.0
+atom_projection_bytes = 0
+series = "projection ablation"
+precision = "Float64"
+boundary = "public"
+atom_projection_bytes_per_atom = 0
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 0.81460301
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 0.733865816
+bytes = [1.433888e6, 1.433888e6, 1.433888e6]
+median_allocations = 6027.0
+max_s = 0.817389911
+edges = 10010
+request = "EFV"
+seconds = [0.81460301, 0.817389911, 0.733865816]
+projection_layers = [1]
+[[results]]
+cutoff_A = 6.0
+n = 1
+unprofiled_s = 0.189864288
+atoms = 64
+density_policy = "replay"
+profiled_s = 0.19268398
+sampling_period_s = 0.001
+fixture = "diamond64"
+sampled_stacks = 179
+series = "projection ablation"
+precision = "Float64"
+boundary = "end_to_end_sampling"
+edges = 10010
+request = "E"
+unprofiled_s_per_call = 0.189864288
+projection_layers = [1]
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+
+    [results.stages.products_mix]
+    samples = 30
+    fraction = 0.16759776536312848
+    estimated_s_per_call = 0.03182083039106145
+
+    [results.stages.radial_mlp]
+    samples = 80
+    fraction = 0.44692737430167595
+    estimated_s_per_call = 0.0848555477094972
+
+    [results.stages.edge_geometry]
+    samples = 1
+    fraction = 0.00558659217877095
+    estimated_s_per_call = 0.001060694346368715
+
+    [results.stages.message_aggregation]
+    samples = 68
+    fraction = 0.37988826815642457
+    estimated_s_per_call = 0.07212721555307262
+
+    [results.hardware]
+    status = "counter helper not supplied"
+[[results]]
+cutoff_A = 6.0
+n = 1
+unprofiled_s = 0.72233187
+atoms = 64
+density_policy = "replay"
+profiled_s = 0.743920836
+sampling_period_s = 0.001
+fixture = "diamond64"
+sampled_stacks = 693
+series = "projection ablation"
+precision = "Float64"
+boundary = "end_to_end_sampling"
+edges = 10010
+request = "EFV"
+unprofiled_s_per_call = 0.72233187
+projection_layers = [1]
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+
+    [results.stages.message_adjoint]
+    samples = 89
+    fraction = 0.12842712842712842
+    estimated_s_per_call = 0.09276700783549782
+
+    [results.stages.reverse_message_recompute]
+    samples = 97
+    fraction = 0.13997113997113997
+    estimated_s_per_call = 0.10110561528138527
+
+    [results.stages.radial_mlp_adjoint]
+    samples = 70
+    fraction = 0.10101010101010101
+    estimated_s_per_call = 0.07296281515151515
+
+    [results.stages.radial_mlp]
+    samples = 77
+    fraction = 0.1111111111111111
+    estimated_s_per_call = 0.08025909666666665
+
+    [results.stages.edge_geometry]
+    samples = 1
+    fraction = 0.001443001443001443
+    estimated_s_per_call = 0.0010423259307359308
+
+    [results.stages.products_adjoint]
+    samples = 84
+    fraction = 0.12121212121212122
+    estimated_s_per_call = 0.08755537818181819
+
+    [results.stages.reverse_edge_basis]
+    samples = 3
+    fraction = 0.004329004329004329
+    estimated_s_per_call = 0.003126977792207792
+
+    [results.stages.other_force_virial_reverse]
+    samples = 28
+    fraction = 0.04040404040404041
+    estimated_s_per_call = 0.029185126060606064
+
+    [results.stages.reverse_radial_mlp_recompute]
+    samples = 137
+    fraction = 0.1976911976911977
+    estimated_s_per_call = 0.14279865251082252
+
+    [results.stages.products_mix]
+    samples = 40
+    fraction = 0.05772005772005772
+    estimated_s_per_call = 0.04169303722943723
+
+    [results.stages.message_aggregation]
+    samples = 67
+    fraction = 0.09668109668109669
+    estimated_s_per_call = 0.06983583735930736
+
+    [results.hardware]
+    status = "counter helper not supplied"
+[[results]]
+cutoff_A = 6.0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+series = "projection ablation"
+precision = "Float64"
+boundary = "density_replay"
+edges = 10010
+request = "EFV"
+seconds_by_layer = [[0.030976389000000003, 0.11870445500000001], [0.031063542000000003, 0.11848338600000001], [0.030965291000000002, 0.118988361]]
+projection_layers = [1]
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+[[results]]
+workspace_bytes = 1849024
+n = 3
+median_allocated_bytes = 1.2956e6
+retained_density_bytes = 0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+allocations = [3554.0, 3554.0, 3554.0]
+median_gc_s = 0.0
+atom_projection_bytes = 262144
+series = "projection ablation"
+precision = "Float64"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 4096
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 0.625673125
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 0.624793691
+bytes = [1.2956e6, 1.2956e6, 1.2956e6]
+median_allocations = 3554.0
+max_s = 0.627803883
+edges = 10010
+request = "EFV"
+seconds = [0.624793691, 0.627803883, 0.625673125]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 1849024
+n = 3
+median_allocated_bytes = 1.44272e6
+retained_density_bytes = 0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+allocations = [6119.0, 6119.0, 6119.0]
+median_gc_s = 0.0
+atom_projection_bytes = 262144
+series = "projection ablation"
+precision = "Float64"
+boundary = "public"
+atom_projection_bytes_per_atom = 4096
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 0.625036782
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 0.620603286
+bytes = [1.44272e6, 1.44272e6, 1.44272e6]
+median_allocations = 6119.0
+max_s = 0.626849099
+edges = 10010
+request = "EFV"
+seconds = [0.626849099, 0.625036782, 0.620603286]
+projection_layers = [1, 2]
+[[results]]
+cutoff_A = 6.0
+n = 1
+unprofiled_s = 0.158152925
+atoms = 64
+density_policy = "replay"
+profiled_s = 0.162502423
+sampling_period_s = 0.001
+fixture = "diamond64"
+sampled_stacks = 153
+series = "projection ablation"
+precision = "Float64"
+boundary = "end_to_end_sampling"
+edges = 10010
+request = "E"
+unprofiled_s_per_call = 0.158152925
+projection_layers = [1, 2]
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+
+    [results.stages.products_mix]
+    samples = 27
+    fraction = 0.17647058823529413
+    estimated_s_per_call = 0.027909339705882354
+
+    [results.stages.radial_mlp]
+    samples = 77
+    fraction = 0.5032679738562091
+    estimated_s_per_call = 0.079593302124183
+
+    [results.stages.edge_geometry]
+    samples = 1
+    fraction = 0.006535947712418301
+    estimated_s_per_call = 0.001033679248366013
+
+    [results.stages.message_aggregation]
+    samples = 48
+    fraction = 0.3137254901960784
+    estimated_s_per_call = 0.04961660392156863
+
+    [results.hardware]
+    status = "counter helper not supplied"
+[[results]]
+cutoff_A = 6.0
+n = 1
+unprofiled_s = 0.646699396
+atoms = 64
+density_policy = "replay"
+profiled_s = 0.643593904
+sampling_period_s = 0.001
+fixture = "diamond64"
+sampled_stacks = 602
+series = "projection ablation"
+precision = "Float64"
+boundary = "end_to_end_sampling"
+edges = 10010
+request = "EFV"
+unprofiled_s_per_call = 0.646699396
+projection_layers = [1, 2]
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+
+    [results.stages.message_adjoint]
+    samples = 85
+    fraction = 0.14119601328903655
+    estimated_s_per_call = 0.09131137651162792
+
+    [results.stages.reverse_message_recompute]
+    samples = 50
+    fraction = 0.08305647840531562
+    estimated_s_per_call = 0.05371257441860466
+
+    [results.stages.radial_mlp_adjoint]
+    samples = 77
+    fraction = 0.12790697674418605
+    estimated_s_per_call = 0.08271736460465116
+
+    [results.stages.radial_mlp]
+    samples = 70
+    fraction = 0.11627906976744186
+    estimated_s_per_call = 0.07519760418604651
+
+    [results.stages.edge_geometry]
+    samples = 2
+    fraction = 0.0033222591362126247
+    estimated_s_per_call = 0.002148502976744186
+
+    [results.stages.products_adjoint]
+    samples = 79
+    fraction = 0.13122923588039867
+    estimated_s_per_call = 0.08486586758139536
+
+    [results.stages.reverse_edge_basis]
+    samples = 5
+    fraction = 0.008305647840531562
+    estimated_s_per_call = 0.005371257441860466
+
+    [results.stages.other_force_virial_reverse]
+    samples = 27
+    fraction = 0.044850498338870434
+    estimated_s_per_call = 0.029004790186046514
+
+    [results.stages.reverse_radial_mlp_recompute]
+    samples = 126
+    fraction = 0.20930232558139536
+    estimated_s_per_call = 0.13535568753488372
+
+    [results.stages.products_mix]
+    samples = 43
+    fraction = 0.07142857142857142
+    estimated_s_per_call = 0.046192814
+
+    [results.stages.message_aggregation]
+    samples = 38
+    fraction = 0.06312292358803986
+    estimated_s_per_call = 0.040821556558139536
+
+    [results.hardware]
+    status = "counter helper not supplied"
+[[results]]
+cutoff_A = 6.0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+series = "projection ablation"
+precision = "Float64"
+boundary = "density_replay"
+edges = 10010
+request = "EFV"
+seconds_by_layer = [[0.031289501000000004, 0.08546816900000001], [0.030945312000000003, 0.086336786], [0.031465062, 0.08603083800000001]]
+projection_layers = [1, 2]
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+[[results]]
+workspace_bytes = 1366720
+n = 3
+median_allocated_bytes = 720640.0
+retained_density_bytes = 0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+allocations = [3312.0, 3312.0, 3312.0]
+median_gc_s = 0.0
+atom_projection_bytes = 0
+series = "projection ablation"
+precision = "Float32"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 0
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 0.507834327
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 0.507551625
+bytes = [720640.0, 720640.0, 720640.0]
+median_allocations = 3312.0
+max_s = 0.508578579
+edges = 10010
+request = "EFV"
+seconds = [0.508578579, 0.507834327, 0.507551625]
+projection_layers = [1]
+[[results]]
+workspace_bytes = 1366720
+n = 3
+median_allocated_bytes = 866880.0
+retained_density_bytes = 0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+allocations = [5877.0, 5877.0, 5877.0]
+median_gc_s = 0.0
+atom_projection_bytes = 0
+series = "projection ablation"
+precision = "Float32"
+boundary = "public"
+atom_projection_bytes_per_atom = 0
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 0.509948635
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 0.509290902
+bytes = [866880.0, 866880.0, 866880.0]
+median_allocations = 5877.0
+max_s = 0.514612482
+edges = 10010
+request = "EFV"
+seconds = [0.509948635, 0.514612482, 0.509290902]
+projection_layers = [1]
+[[results]]
+cutoff_A = 6.0
+n = 1
+unprofiled_s = 0.134032842
+atoms = 64
+density_policy = "replay"
+profiled_s = 0.138190838
+sampling_period_s = 0.001
+fixture = "diamond64"
+sampled_stacks = 129
+series = "projection ablation"
+precision = "Float32"
+boundary = "end_to_end_sampling"
+edges = 10010
+request = "E"
+unprofiled_s_per_call = 0.134032842
+projection_layers = [1]
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+
+    [results.stages.products_mix]
+    samples = 33
+    fraction = 0.2558139534883721
+    estimated_s_per_call = 0.03428747120930233
+
+    [results.stages.other]
+    samples = 1
+    fraction = 0.007751937984496124
+    estimated_s_per_call = 0.0010390142790697675
+
+    [results.stages.radial_mlp]
+    samples = 43
+    fraction = 0.3333333333333333
+    estimated_s_per_call = 0.044677614000000004
+
+    [results.stages.message_aggregation]
+    samples = 52
+    fraction = 0.40310077519379844
+    estimated_s_per_call = 0.05402874251162791
+
+    [results.hardware]
+    status = "counter helper not supplied"
+[[results]]
+cutoff_A = 6.0
+n = 1
+unprofiled_s = 0.509615413
+atoms = 64
+density_policy = "replay"
+profiled_s = 0.52412637
+sampling_period_s = 0.001
+fixture = "diamond64"
+sampled_stacks = 490
+series = "projection ablation"
+precision = "Float32"
+boundary = "end_to_end_sampling"
+edges = 10010
+request = "EFV"
+unprofiled_s_per_call = 0.509615413
+projection_layers = [1]
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+
+    [results.stages.message_adjoint]
+    samples = 89
+    fraction = 0.1816326530612245
+    estimated_s_per_call = 0.09256279950408164
+
+    [results.stages.reverse_message_recompute]
+    samples = 61
+    fraction = 0.12448979591836734
+    estimated_s_per_call = 0.06344191876122449
+
+    [results.stages.radial_mlp_adjoint]
+    samples = 34
+    fraction = 0.06938775510204082
+    estimated_s_per_call = 0.03536106947346939
+
+    [results.stages.radial_mlp]
+    samples = 41
+    fraction = 0.0836734693877551
+    estimated_s_per_call = 0.04264128965918368
+
+    [results.stages.products_adjoint]
+    samples = 79
+    fraction = 0.16122448979591836
+    estimated_s_per_call = 0.08216248495306122
+
+    [results.stages.gc]
+    samples = 1
+    fraction = 0.0020408163265306124
+    estimated_s_per_call = 0.001040031455102041
+
+    [results.stages.reverse_edge_basis]
+    samples = 3
+    fraction = 0.006122448979591836
+    estimated_s_per_call = 0.0031200943653061225
+
+    [results.stages.other_force_virial_reverse]
+    samples = 10
+    fraction = 0.02040816326530612
+    estimated_s_per_call = 0.010400314551020407
+
+    [results.stages.reverse_radial_mlp_recompute]
+    samples = 86
+    fraction = 0.17551020408163265
+    estimated_s_per_call = 0.08944270513877552
+
+    [results.stages.products_mix]
+    samples = 36
+    fraction = 0.07346938775510205
+    estimated_s_per_call = 0.03744113238367348
+
+    [results.stages.message_aggregation]
+    samples = 50
+    fraction = 0.10204081632653061
+    estimated_s_per_call = 0.052001572755102046
+
+    [results.hardware]
+    status = "counter helper not supplied"
+[[results]]
+cutoff_A = 6.0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+series = "projection ablation"
+precision = "Float32"
+boundary = "density_replay"
+edges = 10010
+request = "EFV"
+seconds_by_layer = [[0.02348667, 0.074918439], [0.023359652, 0.074342923], [0.023344491000000002, 0.074675172]]
+projection_layers = [1]
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+[[results]]
+workspace_bytes = 1508032
+n = 3
+median_allocated_bytes = 729472.0
+retained_density_bytes = 0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+allocations = [3404.0, 3404.0, 3404.0]
+median_gc_s = 0.0
+atom_projection_bytes = 131072
+series = "projection ablation"
+precision = "Float32"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 2048
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 0.473222971
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 0.47281908
+bytes = [729472.0, 729472.0, 729472.0]
+median_allocations = 3404.0
+max_s = 0.473292402
+edges = 10010
+request = "EFV"
+seconds = [0.473292402, 0.47281908, 0.473222971]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 1508032
+n = 3
+median_allocated_bytes = 875712.0
+retained_density_bytes = 0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+allocations = [5969.0, 5969.0, 5969.0]
+median_gc_s = 0.0
+atom_projection_bytes = 131072
+series = "projection ablation"
+precision = "Float32"
+boundary = "public"
+atom_projection_bytes_per_atom = 2048
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+gc_seconds = [0.0, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 0.472155457
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 0.470884373
+bytes = [875712.0, 875712.0, 875712.0]
+median_allocations = 5969.0
+max_s = 0.472270038
+edges = 10010
+request = "EFV"
+seconds = [0.472155457, 0.472270038, 0.470884373]
+projection_layers = [1, 2]
+[[results]]
+cutoff_A = 6.0
+n = 1
+unprofiled_s = 0.123584571
+atoms = 64
+density_policy = "replay"
+profiled_s = 0.125667039
+sampling_period_s = 0.001
+fixture = "diamond64"
+sampled_stacks = 117
+series = "projection ablation"
+precision = "Float32"
+boundary = "end_to_end_sampling"
+edges = 10010
+request = "E"
+unprofiled_s_per_call = 0.123584571
+projection_layers = [1, 2]
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+
+    [results.stages.products_mix]
+    samples = 36
+    fraction = 0.3076923076923077
+    estimated_s_per_call = 0.03802602184615385
+
+    [results.stages.radial_mlp]
+    samples = 45
+    fraction = 0.38461538461538464
+    estimated_s_per_call = 0.047532527307692314
+
+    [results.stages.edge_geometry]
+    samples = 1
+    fraction = 0.008547008547008548
+    estimated_s_per_call = 0.0010562783846153848
+
+    [results.stages.message_aggregation]
+    samples = 35
+    fraction = 0.29914529914529914
+    estimated_s_per_call = 0.03696974346153846
+
+    [results.hardware]
+    status = "counter helper not supplied"
+[[results]]
+cutoff_A = 6.0
+n = 1
+unprofiled_s = 0.47287659
+atoms = 64
+density_policy = "replay"
+profiled_s = 0.487603837
+sampling_period_s = 0.001
+fixture = "diamond64"
+sampled_stacks = 458
+series = "projection ablation"
+precision = "Float32"
+boundary = "end_to_end_sampling"
+edges = 10010
+request = "EFV"
+unprofiled_s_per_call = 0.47287659
+projection_layers = [1, 2]
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+
+    [results.stages.message_adjoint]
+    samples = 90
+    fraction = 0.1965065502183406
+    estimated_s_per_call = 0.09292334737991266
+
+    [results.stages.reverse_message_recompute]
+    samples = 47
+    fraction = 0.10262008733624454
+    estimated_s_per_call = 0.048526636965065505
+
+    [results.stages.radial_mlp_adjoint]
+    samples = 33
+    fraction = 0.07205240174672489
+    estimated_s_per_call = 0.03407189403930131
+
+    [results.stages.radial_mlp]
+    samples = 38
+    fraction = 0.08296943231441048
+    estimated_s_per_call = 0.03923430222707423
+
+    [results.stages.edge_geometry]
+    samples = 1
+    fraction = 0.002183406113537118
+    estimated_s_per_call = 0.001032481637554585
+
+    [results.stages.products_adjoint]
+    samples = 76
+    fraction = 0.16593886462882096
+    estimated_s_per_call = 0.07846860445414847
+
+    [results.stages.reverse_edge_basis]
+    samples = 3
+    fraction = 0.006550218340611353
+    estimated_s_per_call = 0.0030974449126637553
+
+    [results.stages.other_force_virial_reverse]
+    samples = 13
+    fraction = 0.028384279475982533
+    estimated_s_per_call = 0.013422261288209607
+
+    [results.stages.reverse_radial_mlp_recompute]
+    samples = 77
+    fraction = 0.16812227074235808
+    estimated_s_per_call = 0.07950108609170306
+
+    [results.stages.products_mix]
+    samples = 32
+    fraction = 0.06986899563318777
+    estimated_s_per_call = 0.03303941240174672
+
+    [results.stages.message_aggregation]
+    samples = 48
+    fraction = 0.10480349344978165
+    estimated_s_per_call = 0.049559118602620085
+
+    [results.hardware]
+    status = "counter helper not supplied"
+[[results]]
+cutoff_A = 6.0
+atoms = 64
+density_policy = "replay"
+fixture = "diamond64"
+series = "projection ablation"
+precision = "Float32"
+boundary = "density_replay"
+edges = 10010
+request = "EFV"
+seconds_by_layer = [[0.023241044000000002, 0.062821842], [0.023192419000000002, 0.062429512000000006], [0.023345324, 0.062942686]]
+projection_layers = [1, 2]
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+[[results]]
+workspace_bytes = 15424832
+n = 3
+median_allocated_bytes = 2.5469616e7
+retained_density_bytes = 0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+allocations = [96078.0, 96078.0, 96078.0]
+median_gc_s = 0.002762131
+atom_projection_bytes = 0
+series = "projection ablation"
+precision = "Float64"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 0
+fixture_sha256 = ""
+gc_seconds = [0.117032946, 0.0, 0.002762131]
+cutoff_A = 6.0
+median_s = 5.323057535
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 4.458759941
+bytes = [2.5469616e7, 2.5469616e7, 2.5469616e7]
+median_allocations = 96078.0
+max_s = 5.491526262
+edges = 2112
+request = "EFV"
+seconds = [4.458759941, 5.491526262, 5.323057535]
+projection_layers = [1]
+[[results]]
+workspace_bytes = 15424832
+n = 3
+median_allocated_bytes = 2.8742232e7
+retained_density_bytes = 0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+allocations = [131923.0, 131923.0, 131923.0]
+median_gc_s = 0.002490128
+atom_projection_bytes = 0
+series = "projection ablation"
+precision = "Float64"
+boundary = "public"
+atom_projection_bytes_per_atom = 0
+fixture_sha256 = ""
+gc_seconds = [0.003410043, 0.002490128, 0.0]
+cutoff_A = 6.0
+median_s = 4.948937216
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 4.717123307
+bytes = [2.8742232e7, 2.8742232e7, 2.8742232e7]
+median_allocations = 131923.0
+max_s = 5.626981479
+edges = 2112
+request = "EFV"
+seconds = [5.626981479, 4.948937216, 4.717123307]
+projection_layers = [1]
+[[results]]
+cutoff_A = 6.0
+n = 1
+unprofiled_s = 1.811940305
+atoms = 2112
+density_policy = "replay"
+profiled_s = 1.777025661
+sampling_period_s = 0.001
+fixture = "dimers2112"
+sampled_stacks = 1719
+series = "projection ablation"
+precision = "Float64"
+boundary = "end_to_end_sampling"
+edges = 2112
+request = "E"
+unprofiled_s_per_call = 1.811940305
+projection_layers = [1]
+fixture_sha256 = ""
+
+    [results.stages.graph]
+    samples = 1
+    fraction = 0.0005817335660267597
+    estimated_s_per_call = 0.0010540664950552646
+
+    [results.stages.readout_energy]
+    samples = 1
+    fraction = 0.0005817335660267597
+    estimated_s_per_call = 0.0010540664950552646
+
+    [results.stages.gc]
+    samples = 1
+    fraction = 0.0005817335660267597
+    estimated_s_per_call = 0.0010540664950552646
+
+    [results.stages.products_mix]
+    samples = 1604
+    fraction = 0.9331006399069226
+    estimated_s_per_call = 1.6907226580686445
+
+    [results.stages.other]
+    samples = 1
+    fraction = 0.0005817335660267597
+    estimated_s_per_call = 0.0010540664950552646
+
+    [results.stages.radial_mlp]
+    samples = 23
+    fraction = 0.013379872018615475
+    estimated_s_per_call = 0.024243529386271088
+
+    [results.stages.edge_geometry]
+    samples = 1
+    fraction = 0.0005817335660267597
+    estimated_s_per_call = 0.0010540664950552646
+
+    [results.stages.message_aggregation]
+    samples = 87
+    fraction = 0.0506108202443281
+    estimated_s_per_call = 0.09170378506980803
+
+    [results.hardware]
+    status = "counter helper not supplied"
+[[results]]
+cutoff_A = 6.0
+n = 1
+unprofiled_s = 4.371082096
+atoms = 2112
+density_policy = "replay"
+profiled_s = 4.341763673
+sampling_period_s = 0.001
+fixture = "dimers2112"
+sampled_stacks = 4186
+series = "projection ablation"
+precision = "Float64"
+boundary = "end_to_end_sampling"
+edges = 2112
+request = "EFV"
+unprofiled_s_per_call = 4.371082096
+projection_layers = [1]
+fixture_sha256 = ""
+
+    [results.stages.readout_energy]
+    samples = 5
+    fraction = 0.0011944577161968467
+    estimated_s_per_call = 0.005221072737697086
+
+    [results.stages.message_adjoint]
+    samples = 23
+    fraction = 0.005494505494505495
+    estimated_s_per_call = 0.0240169345934066
+
+    [results.stages.reverse_message_recompute]
+    samples = 141
+    fraction = 0.03368370759675107
+    estimated_s_per_call = 0.1472342512030578
+
+    [results.stages.radial_mlp_adjoint]
+    samples = 20
+    fraction = 0.004777830864787387
+    estimated_s_per_call = 0.020884290950788344
+
+    [results.stages.radial_mlp]
+    samples = 19
+    fraction = 0.004538939321548017
+    estimated_s_per_call = 0.019840076403248925
+
+    [results.stages.edge_geometry]
+    samples = 1
+    fraction = 0.00023889154323936931
+    estimated_s_per_call = 0.0010442145475394171
+
+    [results.stages.graph]
+    samples = 2
+    fraction = 0.00047778308647873863
+    estimated_s_per_call = 0.0020884290950788343
+
+    [results.stages.products_adjoint]
+    samples = 2618
+    fraction = 0.6254180602006689
+    estimated_s_per_call = 2.7337536854581943
+
+    [results.stages.gc]
+    samples = 7
+    fraction = 0.0016722408026755853
+    estimated_s_per_call = 0.00730950183277592
+
+    [results.stages.reverse_edge_basis]
+    samples = 1
+    fraction = 0.00023889154323936931
+    estimated_s_per_call = 0.0010442145475394171
+
+    [results.stages.other]
+    samples = 2
+    fraction = 0.00047778308647873863
+    estimated_s_per_call = 0.0020884290950788343
+
+    [results.stages.reverse_radial_mlp_recompute]
+    samples = 34
+    fraction = 0.008122312470138558
+    estimated_s_per_call = 0.035503294616340185
+
+    [results.stages.other_force_virial_reverse]
+    samples = 9
+    fraction = 0.002150023889154324
+    estimated_s_per_call = 0.009397930927854755
+
+    [results.stages.products_mix]
+    samples = 1208
+    fraction = 0.28858098423315814
+    estimated_s_per_call = 1.2614111734276159
+
+    [results.stages.message_aggregation]
+    samples = 96
+    fraction = 0.022933588150979456
+    estimated_s_per_call = 0.10024459656378405
+
+    [results.hardware]
+    status = "counter helper not supplied"
+[[results]]
+cutoff_A = 6.0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+series = "projection ablation"
+precision = "Float64"
+boundary = "density_replay"
+edges = 2112
+request = "EFV"
+seconds_by_layer = [[0.02684637, 0.07996009700000001], [0.026420322000000003, 0.079836526], [0.026641835000000003, 0.07973207800000001]]
+projection_layers = [1]
+fixture_sha256 = ""
+[[results]]
+workspace_bytes = 24413504
+n = 3
+median_allocated_bytes = 2.5754944e7
+retained_density_bytes = 0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+allocations = [101163.0, 101163.0, 101163.0]
+median_gc_s = 0.00273538
+atom_projection_bytes = 8650752
+series = "projection ablation"
+precision = "Float64"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 4096
+fixture_sha256 = ""
+gc_seconds = [0.00273538, 0.0, 0.00296002]
+cutoff_A = 6.0
+median_s = 5.375962222
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 4.336013312
+bytes = [2.5754944e7, 2.5754944e7, 2.5754944e7]
+median_allocations = 101163.0
+max_s = 5.748483506
+edges = 2112
+request = "EFV"
+seconds = [4.336013312, 5.375962222, 5.748483506]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 24413504
+n = 3
+median_allocated_bytes = 2.902756e7
+retained_density_bytes = 0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+allocations = [137008.0, 137008.0, 137008.0]
+median_gc_s = 0.002309978
+atom_projection_bytes = 8650752
+series = "projection ablation"
+precision = "Float64"
+boundary = "public"
+atom_projection_bytes_per_atom = 4096
+fixture_sha256 = ""
+gc_seconds = [0.0, 0.002309978, 0.002479128]
+cutoff_A = 6.0
+median_s = 5.577828685
+species_projection_bytes = 91136
+layer_density_bytes_per_atom = [16384, 16384]
+min_s = 5.220029182
+bytes = [2.902756e7, 2.902756e7, 2.902756e7]
+median_allocations = 137008.0
+max_s = 5.707927493
+edges = 2112
+request = "EFV"
+seconds = [5.707927493, 5.577828685, 5.220029182]
+projection_layers = [1, 2]
+[[results]]
+cutoff_A = 6.0
+n = 1
+unprofiled_s = 1.828181331
+atoms = 2112
+density_policy = "replay"
+profiled_s = 1.84773681
+sampling_period_s = 0.001
+fixture = "dimers2112"
+sampled_stacks = 1784
+series = "projection ablation"
+precision = "Float64"
+boundary = "end_to_end_sampling"
+edges = 2112
+request = "E"
+unprofiled_s_per_call = 1.828181331
+projection_layers = [1, 2]
+fixture_sha256 = ""
+
+    [results.stages.graph]
+    samples = 2
+    fraction = 0.0011210762331838565
+    estimated_s_per_call = 0.002049530640134529
+
+    [results.stages.readout_energy]
+    samples = 1
+    fraction = 0.0005605381165919282
+    estimated_s_per_call = 0.0010247653200672645
+
+    [results.stages.gc]
+    samples = 4
+    fraction = 0.002242152466367713
+    estimated_s_per_call = 0.004099061280269058
+
+    [results.stages.products_mix]
+    samples = 1667
+    fraction = 0.9344170403587444
+    estimated_s_per_call = 1.70828378855213
+
+    [results.stages.radial_mlp]
+    samples = 17
+    fraction = 0.00952914798206278
+    estimated_s_per_call = 0.017421010441143497
+
+    [results.stages.message_aggregation]
+    samples = 93
+    fraction = 0.052130044843049325
+    estimated_s_per_call = 0.09530317476625559
+
+    [results.hardware]
+    status = "counter helper not supplied"
+[[results]]
+cutoff_A = 6.0
+n = 1
+unprofiled_s = 5.747036252
+atoms = 2112
+density_policy = "replay"
+profiled_s = 5.859534298
+sampling_period_s = 0.001
+fixture = "dimers2112"
+sampled_stacks = 5664
+series = "projection ablation"
+precision = "Float64"
+boundary = "end_to_end_sampling"
+edges = 2112
+request = "EFV"
+unprofiled_s_per_call = 5.747036252
+projection_layers = [1, 2]
+fixture_sha256 = ""
+
+    [results.stages.readout_energy]
+    samples = 6
+    fraction = 0.001059322033898305
+    estimated_s_per_call = 0.006087962131355932
+
+    [results.stages.message_adjoint]
+    samples = 23
+    fraction = 0.004060734463276836
+    estimated_s_per_call = 0.02333718817019774
+
+    [results.stages.reverse_message_recompute]
+    samples = 132
+    fraction = 0.023305084745762712
+    estimated_s_per_call = 0.1339351668898305
+
+    [results.stages.radial_mlp_adjoint]
+    samples = 18
+    fraction = 0.0031779661016949155
+    estimated_s_per_call = 0.0182638863940678
+
+    [results.stages.radial_mlp]
+    samples = 21
+    fraction = 0.003707627118644068
+    estimated_s_per_call = 0.021307867459745763
+
+    [results.stages.edge_geometry]
+    samples = 1
+    fraction = 0.00017655367231638418
+    estimated_s_per_call = 0.0010146603552259887
+
+    [results.stages.graph]
+    samples = 3
+    fraction = 0.0005296610169491525
+    estimated_s_per_call = 0.003043981065677966
+
+    [results.stages.products_adjoint]
+    samples = 3641
+    fraction = 0.6428319209039548
+    estimated_s_per_call = 3.6943783533778247
+
+    [results.stages.gc]
+    samples = 3
+    fraction = 0.0005296610169491525
+    estimated_s_per_call = 0.003043981065677966
+
+    [results.stages.reverse_edge_basis]
+    samples = 2
+    fraction = 0.00035310734463276836
+    estimated_s_per_call = 0.0020293207104519775
+
+    [results.stages.other]
+    samples = 2
+    fraction = 0.00035310734463276836
+    estimated_s_per_call = 0.0020293207104519775
+
+    [results.stages.reverse_radial_mlp_recompute]
+    samples = 33
+    fraction = 0.005826271186440678
+    estimated_s_per_call = 0.03348379172245763
+
+    [results.stages.other_force_virial_reverse]
+    samples = 11
+    fraction = 0.001942090395480226
+    estimated_s_per_call = 0.011161263907485876
+
+    [results.stages.products_mix]
+    samples = 1692
+    fraction = 0.298728813559322
+    estimated_s_per_call = 1.7168053210423728
+
+    [results.stages.message_aggregation]
+    samples = 76
+    fraction = 0.013418079096045197
+    estimated_s_per_call = 0.07711418699717514
+
+    [results.hardware]
+    status = "counter helper not supplied"
+[[results]]
+cutoff_A = 6.0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+series = "projection ablation"
+precision = "Float64"
+boundary = "density_replay"
+edges = 2112
+request = "EFV"
+seconds_by_layer = [[0.027590125, 0.073642596], [0.027323989000000003, 0.072962886], [0.027527736, 0.072524408]]
+projection_layers = [1, 2]
+fixture_sha256 = ""
+[[results]]
+workspace_bytes = 9972032
+n = 3
+median_allocated_bytes = 1.5277984e7
+retained_density_bytes = 0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+allocations = [91832.0, 91832.0, 91832.0]
+median_gc_s = 0.0
+atom_projection_bytes = 0
+series = "projection ablation"
+precision = "Float32"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 0
+fixture_sha256 = ""
+gc_seconds = [0.0, 0.005933331, 0.0]
+cutoff_A = 6.0
+median_s = 4.163524853
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 4.153377778
+bytes = [1.5277984e7, 1.5277984e7, 1.5277984e7]
+median_allocations = 91832.0
+max_s = 4.16560914
+edges = 2112
+request = "EFV"
+seconds = [4.163524853, 4.153377778, 4.16560914]
+projection_layers = [1]
+[[results]]
+workspace_bytes = 9972032
+n = 3
+median_allocated_bytes = 1.8525192e7
+retained_density_bytes = 0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+allocations = [127677.0, 127677.0, 127677.0]
+median_gc_s = 0.0
+atom_projection_bytes = 0
+series = "projection ablation"
+precision = "Float32"
+boundary = "public"
+atom_projection_bytes_per_atom = 0
+fixture_sha256 = ""
+gc_seconds = [0.00293118, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 4.153587088
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 4.06902657
+bytes = [1.8525192e7, 1.8525192e7, 1.8525192e7]
+median_allocations = 127677.0
+max_s = 4.158480746
+edges = 2112
+request = "EFV"
+seconds = [4.158480746, 4.06902657, 4.153587088]
+projection_layers = [1]
+[[results]]
+cutoff_A = 6.0
+n = 1
+unprofiled_s = 1.245967057
+atoms = 2112
+density_policy = "replay"
+profiled_s = 1.269962081
+sampling_period_s = 0.001
+fixture = "dimers2112"
+sampled_stacks = 1229
+series = "projection ablation"
+precision = "Float32"
+boundary = "end_to_end_sampling"
+edges = 2112
+request = "E"
+unprofiled_s_per_call = 1.245967057
+projection_layers = [1]
+fixture_sha256 = ""
+
+    [results.stages.graph]
+    samples = 2
+    fraction = 0.0016273393002441008
+    estimated_s_per_call = 0.002027611158665582
+
+    [results.stages.readout_energy]
+    samples = 1
+    fraction = 0.0008136696501220504
+    estimated_s_per_call = 0.001013805579332791
+
+    [results.stages.gc]
+    samples = 6
+    fraction = 0.004882017900732303
+    estimated_s_per_call = 0.006082833475996746
+
+    [results.stages.products_mix]
+    samples = 1164
+    fraction = 0.9471114727420668
+    estimated_s_per_call = 1.1800696943433688
+
+    [results.stages.other]
+    samples = 1
+    fraction = 0.0008136696501220504
+    estimated_s_per_call = 0.001013805579332791
+
+    [results.stages.radial_mlp]
+    samples = 10
+    fraction = 0.008136696501220505
+    estimated_s_per_call = 0.01013805579332791
+
+    [results.stages.edge_geometry]
+    samples = 1
+    fraction = 0.0008136696501220504
+    estimated_s_per_call = 0.001013805579332791
+
+    [results.stages.message_aggregation]
+    samples = 44
+    fraction = 0.03580146460537022
+    estimated_s_per_call = 0.0446074454906428
+
+    [results.hardware]
+    status = "counter helper not supplied"
+[[results]]
+cutoff_A = 6.0
+n = 1
+unprofiled_s = 4.054423618
+atoms = 2112
+density_policy = "replay"
+profiled_s = 4.188817853
+sampling_period_s = 0.001
+fixture = "dimers2112"
+sampled_stacks = 4052
+series = "projection ablation"
+precision = "Float32"
+boundary = "end_to_end_sampling"
+edges = 2112
+request = "EFV"
+unprofiled_s_per_call = 4.054423618
+projection_layers = [1]
+fixture_sha256 = ""
+
+    [results.stages.readout_energy]
+    samples = 4
+    fraction = 0.0009871668311944718
+    estimated_s_per_call = 0.004002392515301086
+
+    [results.stages.message_adjoint]
+    samples = 16
+    fraction = 0.003948667324777887
+    estimated_s_per_call = 0.016009570061204344
+
+    [results.stages.reverse_message_recompute]
+    samples = 89
+    fraction = 0.021964461994077
+    estimated_s_per_call = 0.08905323346544917
+
+    [results.stages.radial_mlp_adjoint]
+    samples = 8
+    fraction = 0.0019743336623889436
+    estimated_s_per_call = 0.008004785030602172
+
+    [results.stages.radial_mlp]
+    samples = 10
+    fraction = 0.0024679170779861796
+    estimated_s_per_call = 0.010005981288252716
+
+    [results.stages.graph]
+    samples = 1
+    fraction = 0.00024679170779861795
+    estimated_s_per_call = 0.0010005981288252715
+
+    [results.stages.products_adjoint]
+    samples = 2681
+    fraction = 0.6616485686080947
+    estimated_s_per_call = 2.682603583380553
+
+    [results.stages.gc]
+    samples = 1
+    fraction = 0.00024679170779861795
+    estimated_s_per_call = 0.0010005981288252715
+
+    [results.stages.other]
+    samples = 1
+    fraction = 0.00024679170779861795
+    estimated_s_per_call = 0.0010005981288252715
+
+    [results.stages.other_force_virial_reverse]
+    samples = 8
+    fraction = 0.0019743336623889436
+    estimated_s_per_call = 0.008004785030602172
+
+    [results.stages.reverse_radial_mlp_recompute]
+    samples = 13
+    fraction = 0.0032082922013820336
+    estimated_s_per_call = 0.013007775674728531
+
+    [results.stages.products_mix]
+    samples = 1176
+    fraction = 0.29022704837117475
+    estimated_s_per_call = 1.1767033994985194
+
+    [results.stages.message_aggregation]
+    samples = 44
+    fraction = 0.01085883514313919
+    estimated_s_per_call = 0.04402631766831195
+
+    [results.hardware]
+    status = "counter helper not supplied"
+[[results]]
+cutoff_A = 6.0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+series = "projection ablation"
+precision = "Float32"
+boundary = "density_replay"
+edges = 2112
+request = "EFV"
+seconds_by_layer = [[0.015373294000000001, 0.040757952], [0.015873306, 0.040448318000000004], [0.015915057, 0.04115813]]
+projection_layers = [1]
+fixture_sha256 = ""
+[[results]]
+workspace_bytes = 14635328
+n = 3
+median_allocated_bytes = 1.5563312e7
+retained_density_bytes = 0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+allocations = [96917.0, 96917.0, 96917.0]
+median_gc_s = 0.0
+atom_projection_bytes = 4325376
+series = "projection ablation"
+precision = "Float32"
+boundary = "prepared"
+atom_projection_bytes_per_atom = 2048
+fixture_sha256 = ""
+gc_seconds = [0.004657536, 0.0, 0.0]
+cutoff_A = 6.0
+median_s = 4.098549524
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 4.022971667
+bytes = [1.5563312e7, 1.5563312e7, 1.5563312e7]
+median_allocations = 96917.0
+max_s = 4.136769419
+edges = 2112
+request = "EFV"
+seconds = [4.022971667, 4.136769419, 4.098549524]
+projection_layers = [1, 2]
+[[results]]
+workspace_bytes = 14635328
+n = 3
+median_allocated_bytes = 1.881052e7
+retained_density_bytes = 0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+allocations = [132762.0, 132762.0, 132762.0]
+median_gc_s = 0.0
+atom_projection_bytes = 4325376
+series = "projection ablation"
+precision = "Float32"
+boundary = "public"
+atom_projection_bytes_per_atom = 2048
+fixture_sha256 = ""
+gc_seconds = [0.0, 0.003116621, 0.0]
+cutoff_A = 6.0
+median_s = 4.062594987
+species_projection_bytes = 45568
+layer_density_bytes_per_atom = [8192, 8192]
+min_s = 4.048226427
+bytes = [1.881052e7, 1.881052e7, 1.881052e7]
+median_allocations = 132762.0
+max_s = 4.078099542
+edges = 2112
+request = "EFV"
+seconds = [4.048226427, 4.062594987, 4.078099542]
+projection_layers = [1, 2]
+[[results]]
+cutoff_A = 6.0
+n = 1
+unprofiled_s = 1.240110186
+atoms = 2112
+density_policy = "replay"
+profiled_s = 1.268803818
+sampling_period_s = 0.001
+fixture = "dimers2112"
+sampled_stacks = 1230
+series = "projection ablation"
+precision = "Float32"
+boundary = "end_to_end_sampling"
+edges = 2112
+request = "E"
+unprofiled_s_per_call = 1.240110186
+projection_layers = [1, 2]
+fixture_sha256 = ""
+
+    [results.stages.graph]
+    samples = 1
+    fraction = 0.0008130081300813008
+    estimated_s_per_call = 0.001008219663414634
+
+    [results.stages.products_mix]
+    samples = 1184
+    fraction = 0.9626016260162602
+    estimated_s_per_call = 1.1937320814829269
+
+    [results.stages.other]
+    samples = 1
+    fraction = 0.0008130081300813008
+    estimated_s_per_call = 0.001008219663414634
+
+    [results.stages.radial_mlp]
+    samples = 6
+    fraction = 0.004878048780487805
+    estimated_s_per_call = 0.006049317980487804
+
+    [results.stages.message_aggregation]
+    samples = 38
+    fraction = 0.030894308943089432
+    estimated_s_per_call = 0.0383123472097561
+
+    [results.hardware]
+    status = "counter helper not supplied"
+[[results]]
+cutoff_A = 6.0
+n = 1
+unprofiled_s = 4.075902114
+atoms = 2112
+density_policy = "replay"
+profiled_s = 4.185092009
+sampling_period_s = 0.001
+fixture = "dimers2112"
+sampled_stacks = 4051
+series = "projection ablation"
+precision = "Float32"
+boundary = "end_to_end_sampling"
+edges = 2112
+request = "EFV"
+unprofiled_s_per_call = 4.075902114
+projection_layers = [1, 2]
+fixture_sha256 = ""
+
+    [results.stages.readout_energy]
+    samples = 1
+    fraction = 0.00024685262898049864
+    estimated_s_per_call = 0.001006147152308072
+
+    [results.stages.message_adjoint]
+    samples = 20
+    fraction = 0.004937052579609973
+    estimated_s_per_call = 0.02012294304616144
+
+    [results.stages.reverse_message_recompute]
+    samples = 75
+    fraction = 0.0185139471735374
+    estimated_s_per_call = 0.07546103642310541
+
+    [results.stages.radial_mlp_adjoint]
+    samples = 13
+    fraction = 0.0032090841767464825
+    estimated_s_per_call = 0.013079912980004937
+
+    [results.stages.radial_mlp]
+    samples = 11
+    fraction = 0.0027153789187854853
+    estimated_s_per_call = 0.011067618675388793
+
+    [results.stages.edge_geometry]
+    samples = 1
+    fraction = 0.00024685262898049864
+    estimated_s_per_call = 0.001006147152308072
+
+    [results.stages.graph]
+    samples = 2
+    fraction = 0.0004937052579609973
+    estimated_s_per_call = 0.002012294304616144
+
+    [results.stages.products_adjoint]
+    samples = 2680
+    fraction = 0.6615650456677363
+    estimated_s_per_call = 2.696474368185633
+
+    [results.stages.gc]
+    samples = 1
+    fraction = 0.00024685262898049864
+    estimated_s_per_call = 0.001006147152308072
+
+    [results.stages.other]
+    samples = 2
+    fraction = 0.0004937052579609973
+    estimated_s_per_call = 0.002012294304616144
+
+    [results.stages.reverse_radial_mlp_recompute]
+    samples = 27
+    fraction = 0.0066650209824734635
+    estimated_s_per_call = 0.027165973112317946
+
+    [results.stages.other_force_virial_reverse]
+    samples = 4
+    fraction = 0.0009874105159219946
+    estimated_s_per_call = 0.004024588609232288
+
+    [results.stages.products_mix]
+    samples = 1166
+    fraction = 0.28783016539126144
+    estimated_s_per_call = 1.173167579591212
+
+    [results.stages.message_aggregation]
+    samples = 48
+    fraction = 0.011848926191063935
+    estimated_s_per_call = 0.04829506331078746
+
+    [results.hardware]
+    status = "counter helper not supplied"
+[[results]]
+cutoff_A = 6.0
+atoms = 2112
+density_policy = "replay"
+fixture = "dimers2112"
+series = "projection ablation"
+precision = "Float32"
+boundary = "density_replay"
+edges = 2112
+request = "EFV"
+seconds_by_layer = [[0.015367613, 0.038082011], [0.015247276, 0.038397921], [0.015330892, 0.037966471]]
+projection_layers = [1, 2]
+fixture_sha256 = ""

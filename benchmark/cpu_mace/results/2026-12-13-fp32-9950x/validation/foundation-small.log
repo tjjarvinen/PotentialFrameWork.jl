@@ -1,0 +1,47 @@
+warm_load_and_construct_s=0.030300178 bytes=65040720
+diamond_2 atoms=2 directed_edges=312
+displacement (Å) max_error=0.0
+energy (eV) max_error=0.0
+interaction (eV) max_error=0.0
+force (eV/Å) max_error=1.4210854715202004e-14
+virial (eV) max_error=1.5987211554602254e-14
+diamond_16 atoms=16 directed_edges=2496
+displacement (Å) max_error=0.0
+energy (eV) max_error=2.842170943040401e-14
+interaction (eV) max_error=5.023759186428833e-15
+force (eV/Å) max_error=1.7763568394002505e-14
+virial (eV) max_error=9.947598300641403e-14
+diamond_54 atoms=54 directed_edges=8452
+displacement (Å) max_error=0.0
+energy (eV) max_error=5.684341886080802e-14
+interaction (eV) max_error=1.6431300764452317e-14
+force (eV/Å) max_error=1.9539925233402755e-14
+virial (eV) max_error=3.197442310920451e-13
+diamond_64 atoms=64 directed_edges=10010
+displacement (Å) max_error=0.0
+energy (eV) max_error=0.0
+interaction (eV) max_error=5.773159728050814e-15
+force (eV/Å) max_error=2.042810365310288e-14
+virial (eV) max_error=2.5579538487363607e-13
+diamond_216 atoms=216 directed_edges=33892
+displacement (Å) max_error=0.0
+energy (eV) max_error=9.549694368615746e-12
+interaction (eV) max_error=3.552713678800501e-14
+force (eV/Å) max_error=3.907985046680551e-14
+virial (eV) max_error=1.3073986337985843e-12
+diamond_512 atoms=512 directed_edges=80120
+displacement (Å) max_error=0.0
+energy (eV) max_error=1.5916157281026244e-11
+interaction (eV) max_error=3.410605131648481e-13
+force (eV/Å) max_error=4.973799150320701e-14
+virial (eV) max_error=6.821210263296962e-12
+mixed atoms=16 directed_edges=2500
+displacement (Å) max_error=0.0
+energy (eV) max_error=1.4210854715202004e-14
+interaction (eV) max_error=1.4210854715202004e-14
+force (eV/Å) max_error=2.1316282072803006e-14
+virial (eV) max_error=6.110667527536862e-13
+position FD (eV) max_error=7.066560669954924e-10
+strain FD (eV) max_error=4.187224789120592e-9
+Test Summary:                | Pass  Total   Time
+Foundation checkpoint parity |   52     52  12.8s

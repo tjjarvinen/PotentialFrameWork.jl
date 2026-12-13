@@ -1,0 +1,205 @@
+[metadata]
+model_sha256 = "83a9abb43ad93768cdffea9d0fa7b79d391cb254954d3a0c20556cb156538fce"
+compute_dtype = "matched FP64 and FP32"
+cpu_affinity = "pid 4's current affinity list: 10"
+cpu = "znver5"
+julia = "1.13.5"
+julia_threads = 1
+blas = "LBTConfig([ILP64] libopenblas64_.so)"
+blas_threads = 1
+os = "Linux"
+conversion_cold_bytes = 93408936
+metal_checkpoint_sha256 = "2f2be696351ac9e94fbe01cdfb6f017679acdbd2db7645209ef55fec9826b012"
+model_id = "mace-mp-0-medium"
+metal_model_sha256 = "8dcf82b43f587f3a8f326f9c0142dc498c0d9822dbdfc0ea1fdd42435818d134"
+topology = "reuse_topology=false on end-to-end calls; immutable geometry in prepared calls"
+conversion_cold_seconds = 1.026311424
+checkpoint_sha256 = "01bfe22100139f424713cf921144e5509cbe353d67aa9fa1be9c6e1e0ed35845"
+backend = "PFW"
+arch = "x86_64"
+
+    [metadata.packages]
+    AtomsBase = "0.5.3"
+    PotentialFrameWork = "0.1.0-DEV"
+    ExtXYZ = "0.4.4"
+    AtomsCalculators = "0.2.3"
+    HDF5 = "0.17.5"
+
+    [metadata.conversion]
+    gc_seconds = [0.0, 0.0, 0.0]
+    median_s = 0.002973942
+    n = 3
+    median_allocated_bytes = 1.8944392e7
+    min_s = 0.002828401
+    bytes = [1.8944392e7, 1.8944392e7, 1.8944392e7]
+    allocations = [267.0, 267.0, 267.0]
+    median_allocations = 267.0
+    max_s = 0.003003622
+    median_gc_s = 0.0
+    seconds = [0.002828401, 0.003003622, 0.002973942]
+
+    [metadata.thread_env]
+    OMP_NUM_THREADS = "1"
+    MKL_NUM_THREADS = "1"
+    OPENBLAS_NUM_THREADS = "1"
+
+    [metadata.targets]
+    virial_max_eV = 0.02
+    interaction_eV_per_atom = 0.0001
+    force_max_eV_per_A = 0.0005
+    force_rms_eV_per_A = 0.0001
+    virial_rms_eV = 0.005
+    nearby_delta_eV = 0.0005
+
+[[results]]
+total_addition_rounding_eV = 0.0
+n = 3
+interaction_error_eV = 0.0023126451169446227
+median_allocated_bytes = 1.5562144e7
+atoms = 2112
+fixture = "dimers2112"
+allocations = [96910.0, 96910.0, 96910.0]
+reference_error_eV = -0.004833697817957727
+median_gc_s = 0.0
+precision = "homogeneous Float32"
+boundary = "shared prepared FP64 graph"
+force_rms_eV_per_A = 1.0473543037750104e-7
+gc_seconds = [0.018236291, 0.0, 0.0]
+median_s = 4.289748094
+total_error_eV = -0.0025210527019225992
+min_s = 4.279605615
+bytes = [1.5562144e7, 1.5562144e7, 1.5562144e7]
+median_allocations = 96910.0
+interaction_eV_per_atom = 1.0950024227957493e-6
+max_s = 4.290939809
+force_max_eV_per_A = 1.8140709645564357e-7
+virial_max_eV = 0.2657186987817113
+edges = 2112
+request = "EFV"
+pass = false
+seconds = [4.279605615, 4.290939809, 4.289748094]
+virial_rms_eV = 0.08857289959390377
+
+    [results.fp64]
+    total_eV = -10542.419353947298
+    reference_eV = -17752.571338177182
+    interaction_eV = 7210.151984229883
+
+    [results.fp32]
+    total_eV = -10542.421875
+    reference_eV = -17752.576171875
+    interaction_eV = 7210.154296875
+[[results]]
+total_addition_rounding_eV = 0.0
+n = 3
+interaction_error_eV = 0.0023126451169446227
+median_allocated_bytes = 1.556224e7
+atoms = 2112
+fixture = "dimers2112"
+allocations = [96910.0, 96910.0, 96910.0]
+reference_error_eV = -0.004833697817957727
+median_gc_s = 0.0
+precision = "Float32 with Float64 virial accumulation"
+boundary = "shared prepared FP64 graph"
+force_rms_eV_per_A = 1.0473543037750104e-7
+gc_seconds = [0.0, 0.011515985, 0.0]
+median_s = 4.310466865
+total_error_eV = -0.0025210527019225992
+min_s = 4.304708763
+bytes = [1.556224e7, 1.556224e7, 1.556224e7]
+median_allocations = 96910.0
+interaction_eV_per_atom = 1.0950024227957493e-6
+max_s = 4.311217777
+force_max_eV_per_A = 1.8140709645564357e-7
+virial_max_eV = 0.0012032982886012178
+edges = 2112
+request = "EFV"
+pass = true
+seconds = [4.310466865, 4.311217777, 4.304708763]
+virial_rms_eV = 0.0004010994295337393
+
+    [results.fp64]
+    total_eV = -10542.419353947298
+    reference_eV = -17752.571338177182
+    interaction_eV = 7210.151984229883
+
+    [results.fp32]
+    total_eV = -10542.421875
+    reference_eV = -17752.576171875
+    interaction_eV = 7210.154296875
+[[results]]
+total_addition_rounding_eV = 1.52587890625e-5
+n = 3
+interaction_error_eV = -0.000214836733903212
+median_allocated_bytes = 1.93328e6
+atoms = 256
+fixture = "cu_compressed"
+allocations = [9595.0, 9595.0, 9595.0]
+reference_error_eV = -4.82292578567467e-5
+median_gc_s = 0.0
+precision = "homogeneous Float32"
+boundary = "shared prepared FP64 graph"
+force_rms_eV_per_A = 3.455758969852393e-7
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 1.413552341
+total_error_eV = -0.0002478072026406153
+min_s = 1.411480143
+bytes = [1.93328e6, 1.93328e6, 1.93328e6]
+median_allocations = 9595.0
+interaction_eV_per_atom = 8.392059918094219e-7
+max_s = 1.413661441
+force_max_eV_per_A = 1.2524052686974017e-6
+virial_max_eV = 0.16756911855100043
+edges = 22016
+request = "EFV"
+pass = false
+seconds = [1.411480143, 1.413661441, 1.413552341]
+virial_rms_eV = 0.09669911365381706
+
+    [results.fp64]
+    total_eV = -849.3442346146724
+    reference_eV = -153.66616575999996
+    interaction_eV = -695.6780688546723
+
+    [results.fp32]
+    total_eV = -849.344482421875
+    reference_eV = -153.6662139892578
+    interaction_eV = -695.6782836914062
+[[results]]
+total_addition_rounding_eV = 1.52587890625e-5
+n = 3
+interaction_error_eV = -0.000214836733903212
+median_allocated_bytes = 1.933376e6
+atoms = 256
+fixture = "cu_compressed"
+allocations = [9595.0, 9595.0, 9595.0]
+reference_error_eV = -4.82292578567467e-5
+median_gc_s = 0.0
+precision = "Float32 with Float64 virial accumulation"
+boundary = "shared prepared FP64 graph"
+force_rms_eV_per_A = 3.455758969852393e-7
+gc_seconds = [0.0, 0.0, 0.0]
+median_s = 1.412819539
+total_error_eV = -0.0002478072026406153
+min_s = 1.407230776
+bytes = [1.933376e6, 1.933376e6, 1.933376e6]
+median_allocations = 9595.0
+interaction_eV_per_atom = 8.392059918094219e-7
+max_s = 1.417082355
+force_max_eV_per_A = 1.2524052686974017e-6
+virial_max_eV = 0.002356833281510262
+edges = 22016
+request = "EFV"
+pass = true
+seconds = [1.407230776, 1.412819539, 1.417082355]
+virial_rms_eV = 0.0013593519635368438
+
+    [results.fp64]
+    total_eV = -849.3442346146724
+    reference_eV = -153.66616575999996
+    interaction_eV = -695.6780688546723
+
+    [results.fp32]
+    total_eV = -849.344482421875
+    reference_eV = -153.6662139892578
+    interaction_eV = -695.6782836914062

@@ -1,15 +1,16 @@
-struct DensePullbackScratch
-    activations::Vector{Vector{Float64}}
-    bars::Vector{Vector{Float64}}
-    preactivation::Vector{Float64}
+struct DensePullbackScratch{T}
+    activations::Vector{Vector{T}}
+    bars::Vector{Vector{T}}
+    preactivation::Vector{T}
 end
 
-function DensePullbackScratch(stages, activations=[zeros(size(stage.weights, 1)) for stage in stages];
-                              recompute=true)
+function DensePullbackScratch(stages::Vector{DenseStage{T}},
+                              activations=[zeros(T, size(stage.weights, 1)) for stage in stages];
+                              recompute=true) where {T}
     widths = [size(stage.weights, 1) for stage in stages]
     width = recompute ? maximum((widths[k] for k in eachindex(stages) if !iszero(stages[k].silu_scale)); init=0) : 0
     DensePullbackScratch(activations,
-        [zeros(n) for n in (size(first(stages).weights, 2), widths...)], zeros(width))
+        [zeros(T, n) for n in (size(first(stages).weights, 2), widths...)], zeros(T, width))
 end
 
 # Readouts use the recomputation path. Radial pullbacks can supply SiLU slopes.
@@ -66,20 +67,20 @@ function contract_pullback!(density_bar, orders, density, species, bar)
     end
 end
 
-function update_pullback!(density_bar, contracted_bar, center_bar, update, density, species, out_bar)
+function update_pullback!(density_bar, contracted_bar, center_bar, update::LocalUpdate{T}, density, species, out_bar) where {T}
     fill!(density_bar, 0)
     for b in eachindex(out_bar)
         mul!(contracted_bar[b], out_bar[b], update.mix[b])
         contract_pullback!(density_bar, update.orders[b], density, species, contracted_bar[b])
         if !isnothing(center_bar) && !isnothing(update.residual) && update.residual_input[b] != 0
-            mul!(center_bar[update.residual_input[b]], out_bar[b], view(update.residual[b], :, :, species), 1.0, 1.0)
+            mul!(center_bar[update.residual_input[b]], out_bar[b], view(update.residual[b], :, :, species), one(T), one(T))
         end
     end
 end
 
 function interaction_pullback!(scratch, interaction, density_bar, species, cached_density=nothing)
     offset = 0
-    denominator_bar = 0.0
+    denominator_bar = zero(scratch.denominator)
     for b in eachindex(interaction.density)
         p = scratch.post[b]
         q = view(density_bar, offset+1:offset+size(p, 1), :)
@@ -94,7 +95,7 @@ function interaction_pullback!(scratch, interaction, density_bar, species, cache
         end
         for (m, target) in enumerate(interaction.post_targets)
             target == b || continue
-            mul!(scratch.message[m], q, interaction.post[m], inv(scratch.denominator), 0.0)
+            mul!(scratch.message[m], q, interaction.post[m], inv(scratch.denominator), zero(scratch.denominator))
         end
         offset += size(p, 1)
     end
@@ -103,10 +104,10 @@ end
 
 cutoff_derivative(basis, r) = cutoff_derivative(basis.cutoff, basis.cutoff_power, r)
 
-function cutoff_derivative(cutoff, p, r)
-    r >= cutoff && return 0.0
+function cutoff_derivative(cutoff, p, r::T) where {T}
+    r >= cutoff && return zero(r)
     q = r / cutoff
-    -p*(p+1)*(p+2)/2 * q^(p-1) * (1-q)^2 / cutoff
+    T(-p*(p+1)*(p+2))/2 * q^(p-1) * (1-q)^2 / cutoff
 end
 
 @inline function basis_channel_derivative(basis, frequency, distance, distance_derivative,
@@ -131,16 +132,16 @@ end
 
 # Differentiate the Cartesian polynomials in harmonics! on the unit sphere,
 # then apply the Jacobian of d / norm(d).
-function harmonic_pullback(bar, unit, r)
+function harmonic_pullback(bar, unit, r::T) where {T}
     length(bar) == 1 && return zero(unit)
     x, y, z = unit
-    dx = SVector(1.0, 0.0, 0.0)
-    dy = SVector(0.0, 1.0, 0.0)
-    dz = SVector(0.0, 0.0, 1.0)
-    s1 = sqrt(3.0)
+    dx = SVector(one(T), zero(T), zero(T))
+    dy = SVector(zero(T), one(T), zero(T))
+    dz = SVector(zero(T), zero(T), one(T))
+    s1 = sqrt(T(3))
     g = s1 * SVector(bar[2], bar[3], bar[4])
     if length(bar) >= 9
-        s2 = sqrt(5.0)
+        s2 = sqrt(T(5))
         da = s1*(z*dx + x*dz)
         db = s1*(z*dz - x*dx)
         dy2 = 2y*dy
@@ -148,7 +149,7 @@ function harmonic_pullback(bar, unit, r)
         g += s2 * (bar[5]*da + bar[6]*s1*(y*dx + x*dy) +
                    bar[7]*(dy2 - dx2z2/2) + bar[8]*s1*(z*dy + y*dz) + bar[9]*db)
         if length(bar) >= 16
-            s3 = sqrt(7.0)
+            s3 = sqrt(T(7))
             a = s1*x*z
             b = s1*(z*z-x*x)/2
             y2 = y*y
@@ -156,42 +157,42 @@ function harmonic_pullback(bar, unit, r)
             t = 4y2 - x2z2
             dt = 4dy2 - dx2z2
             g += s3 * (
-                bar[10]*sqrt(5/6)*(z*da + a*dz + x*db + b*dx) +
-                bar[11]*sqrt(5.0)*(y*da + a*dy) +
-                bar[12]*sqrt(3/8)*(t*dx + x*dt) +
+                bar[10]*sqrt(T(5)/6)*(z*da + a*dz + x*db + b*dx) +
+                bar[11]*sqrt(T(5))*(y*da + a*dy) +
+                bar[12]*sqrt(T(3)/8)*(t*dx + x*dt) +
                 bar[13]*((2y2 - 3x2z2)*dy + y*(2dy2 - 3dx2z2))/2 +
-                bar[14]*sqrt(3/8)*(t*dz + z*dt) +
-                bar[15]*sqrt(5.0)*(y*db + b*dy) +
-                bar[16]*sqrt(5/6)*(z*db + b*dz - x*da - a*dx))
+                bar[14]*sqrt(T(3)/8)*(t*dz + z*dt) +
+                bar[15]*sqrt(T(5))*(y*db + b*dy) +
+                bar[16]*sqrt(T(5)/6)*(z*db + b*dz - x*da - a*dx))
         end
     end
     (g - unit*dot(unit, g)) / r
 end
 
-struct LayerPullbackScratch{F}
-    forward::InteractionScratch
-    density_bar::Matrix{Float64}
-    contracted_bar::Features
-    lifted_bar::Features
-    harmonic_bar::Vector{Float64}
-    radial::DensePullbackScratch
-    readout::DensePullbackScratch
-    site_bar::Features
+struct LayerPullbackScratch{T,F}
+    forward::InteractionScratch{T}
+    density_bar::Matrix{T}
+    contracted_bar::Features{T}
+    lifted_bar::Features{T}
+    harmonic_bar::Vector{T}
+    radial::DensePullbackScratch{T}
+    readout::DensePullbackScratch{T}
+    site_bar::Features{T}
     factors::F
 end
 
-activation_factors(stages) = Union{Nothing,Vector{Float64}}[
-    iszero(stage.silu_scale) ? nothing : zeros(size(stage.weights, 1)) for stage in stages
+activation_factors(stages::Vector{DenseStage{T}}) where {T} = Union{Nothing,Vector{T}}[
+    iszero(stage.silu_scale) ? nothing : zeros(T, size(stage.weights, 1)) for stage in stages
 ]
 
-function LayerPullbackScratch(layer, basis, readout, reuse_silu=true, exact=true)
+function LayerPullbackScratch(layer::MACELayer{T}, basis, readout, reuse_silu=true, exact=true) where {T}
     interaction, update = layer.interaction, layer.update
     forward = InteractionScratch(interaction, basis)
     radial = DensePullbackScratch(interaction.radial, forward.mlp; recompute=exact && !reuse_silu)
     factors = exact && reuse_silu ? activation_factors(interaction.radial) : nothing
-    LayerPullbackScratch(forward, similar(forward.density), features(update.contracted),
-        features(interaction.lifted), similar(forward.harmonic), radial,
-        DensePullbackScratch(readout), features(update.output), factors)
+    LayerPullbackScratch(forward, similar(forward.density), features(update.contracted, T),
+        features(interaction.lifted, T), similar(forward.harmonic), radial,
+        DensePullbackScratch(readout), features(update.output, T), factors)
 end
 
 function tensor_product_pullback!(scratch, interaction, lifted, radial, envelope)
@@ -208,7 +209,7 @@ function tensor_product_pullback!(scratch, interaction, lifted, radial, envelope
             o, a = term.output, term.input
             j = start+term.harmonic
             h = forward.harmonic[j]
-            harmonic_seed = 0.0
+            harmonic_seed = zero(h)
             for c in axes(input, 2)
                 k = path.radial_start+c-1
                 weight = term.coefficient * message_bar[o,c]
@@ -224,20 +225,20 @@ function tensor_product_pullback!(scratch, interaction, lifted, radial, envelope
 end
 
 """Accumulate a sender feature cotangent and return the e3nn displacement cotangent."""
-function edge_pullback!(scratch, interaction, basis, sender, sender_bar, displacement,
-                        sender_z, receiver_z, denominator_bar, projected=nothing, mode=nothing)
+function edge_pullback!(scratch, interaction, basis, sender, sender_bar, displacement::SVector{3,T},
+                        sender_z, receiver_z, denominator_bar, projected=nothing, mode=nothing) where {T}
     forward = scratch.forward
     r, envelope, radial = edge_intermediates!(forward, interaction, basis, displacement, sender_z, receiver_z, mode, scratch.factors)
     lifted = sender_projection!(forward, interaction, sender, projected)
-    radial_bar = tensor_product_pullback!(scratch, interaction, lifted, radial, basis.envelope_at_basis ? 1.0 : envelope)
-    envelope_bar = 0.0
+    radial_bar = tensor_product_pullback!(scratch, interaction, lifted, radial, basis.envelope_at_basis ? one(T) : envelope)
+    envelope_bar = zero(T)
     if !basis.envelope_at_basis
         envelope_bar = dot(radial_bar, radial)
         radial_bar .*= envelope
     end
     if !isnothing(sender_bar)
         for b in eachindex(sender_bar)
-            mul!(sender_bar[b], scratch.lifted_bar[b], interaction.lift[b], 1.0, 1.0)
+            mul!(sender_bar[b], scratch.lifted_bar[b], interaction.lift[b], one(T), one(T))
         end
     end
     gradient = radial_network_pullback!(scratch, interaction, basis, r, envelope, envelope_bar,

@@ -403,3 +403,11 @@ JULIA_LOAD_PATH="$start:$bench_project:@stdlib" \
 taskset -c 4 julia --threads=1 "$verify" compare mace-mp-0-medium \
   "$run_dir/models/medium.h5" "$run_dir/start-medium.h5" diamond64 water0000 cu_compressed dimers2112
 ```
+
+## Model precision comparison
+
+The [FP32 milestone results](results/2026-12-13-fp32-9950x/results.md)
+compare direct-radial FP64 and FP32 models with FP64 input geometry,
+density replay and both public and prepared requests. The
+[commands](results/2026-12-13-fp32-9950x/reproduce.md) reproduce the
+accuracy, latency and sender projection comparisons.

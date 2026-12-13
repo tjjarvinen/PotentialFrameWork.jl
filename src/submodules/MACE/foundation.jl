@@ -61,7 +61,7 @@ end
 function model_stages(f, prefix, in_width; out_width=nothing)
     acts = model_array(f, prefix * "_activations", Float64, ("stage",))
     check_model(f, !isempty(acts) && iszero(last(acts)) && all(>=(0), acts), "activations of $prefix")
-    stages = DenseStage[]
+    stages = DenseStage{Float64}[]
     for (j, act) in enumerate(acts)
         W = model_array(f, prefix * string(j), Float64, CHANNEL_AXES)
         check_model(f, size(W, 2) == in_width && size(W, 1) > 0, "widths of $prefix/$j")
@@ -75,7 +75,7 @@ end
 function model_paths(f, prefix, up, edge, message)
     indices = model_array(f, prefix * "paths", Int64, ("path", "input_edge_output_radial_start"))
     check_model(f, size(indices, 2) == 4 && size(indices, 1) > 0, "tensor-product paths in $prefix")
-    paths = TPPath[]
+    paths = TPPath{Float64}[]
     offset = 1
     for (p, row) in enumerate(eachrow(indices))
         a, b, o, start = row
@@ -102,7 +102,7 @@ function model_orders(f, prefix, density, contracted, species)
         degree = degrees[b]
         check_model(f, 1 <= degree <= 3 && contracted[b].channels == channels,
                     "contraction order or channels in $prefix block $b")
-        orders = SupportedOrder[]
+        orders = SupportedOrder{Float64}[]
         for d in 1:degree
             axes = ("out_component", ntuple(k -> "angular$k", d)..., "path")
             U = model_array(f, prefix * "U$(b)_$d", Float64, axes)

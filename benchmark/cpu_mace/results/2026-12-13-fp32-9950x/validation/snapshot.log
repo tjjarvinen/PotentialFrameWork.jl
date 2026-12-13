@@ -1,0 +1,24 @@
+energy max_error=0.0
+interaction max_error=0.0
+forces max_error=0.0
+virial max_error=0.0
+Test Summary:                                        | Pass  Total  Time
+mace-mp-0-medium diamond64 against starting checkout |    4      4  0.3s
+energy max_error=0.0
+interaction max_error=0.0
+forces max_error=0.0
+virial max_error=0.0
+Test Summary:                                        | Pass  Total  Time
+mace-mp-0-medium water0000 against starting checkout |    4      4  0.0s
+energy max_error=0.0
+interaction max_error=0.0
+forces max_error=0.0
+virial max_error=0.0
+Test Summary:                                         | Pass  Total  Time
+mace-mp-0-medium dimers2112 against starting checkout |    4      4  0.0s
+energy max_error=0.0
+interaction max_error=0.0
+forces max_error=0.0
+virial max_error=0.0
+Test Summary:                                              | Pass  Total  Time
+mace-mp-0b3-medium cu_compressed against starting checkout |    4      4  0.3s

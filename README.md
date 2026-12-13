@@ -456,8 +456,19 @@ as a serial Float64 AtomsCalculators calculator. Use
 and load it from cache on subsequent calls. See the [milestone report](docs/implementation/CPU-MACE-MILESTONE-4.md)
 for model IDs, the conversion workflow and verification results.
 
-Exact FP64 radial evaluation is the default. Force and virial calls can
-optionally retain site densities in a reusable workspace. Pass
+Direct radial evaluation uses the model's precision. To evaluate an existing
+checkpoint in FP32, call `calc32 = convert_precision(Float32, calc64)` and pass
+`calc32` to the usual AtomsCalculators methods. For a bare model, construct the
+calculator with `MACECalculator(convert_precision(Float32, model64))`.
+Ordinary FP64 AtomsBase systems work with either calculator. The directed
+image graph and each complete displacement are formed in FP64, then the
+displacement is converted to the model's scalar type before radial and angular
+evaluation. Energy, forces and virial are accumulated in that type and carry
+their usual units. CPU MACE supports Float32 and Float64. Spline construction
+requires an FP64 direct-radial calculator.
+[FP32 accuracy and benchmark results](benchmark/cpu_mace/results/2026-12-13-fp32-9950x/results.md)
+
+Force and virial calls can optionally retain site densities in a reusable workspace. Pass
 `density_layers=(2, 1)` to try layer 2 first and layer 1 with the remaining
 budget. The default budget for a cache request is 64 MiB per workspace.
 `density_budget=0` selects replay. Energy-only requests release retained

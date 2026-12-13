@@ -4,24 +4,26 @@ import AtomsCalculators
 
 const TestMACE = PotentialFrameWork.MACE
 
-function two_hop_mace()
+function two_hop_mace(::Type{T}=Float64; multispecies=false) where {T}
     M = TestMACE
     scalar = [M.Irrep(0, 1, 1)]
     vector = M.Irrep(1, -1, 1)
     angular = [only(scalar), vector]
-    one_channel = [ones(1,1)]
-    two_channels = [ones(1,1), ones(1,1)]
-    linear(w) = [M.DenseStage(reshape(w, :, 1), 0.0)]
+    species = multispecies ? [1, 2] : [1]
+    nz = length(species)
+    one_channel = [ones(T,1,1)]
+    two_channels = [ones(T,1,1), ones(T,1,1)]
+    linear(w) = [M.DenseStage(reshape(T.(w), :, 1), zero(T))]
     function order(coefficients)
-        [M.ContractionOrder(reshape(coefficients, 1, :, 1), ones(1,1,1))]
+        [M.ContractionOrder(reshape(T.(coefficients), 1, :, 1), ones(T,1,1,nz))]
     end
     # 0e × 1o -> 1o and degree-one local projection from the vector density.
-    C1 = zeros(3,1,3)
+    C1 = zeros(T,3,1,3)
     for k in 1:3
         C1[k,1,k] = 1.0
     end
     # The vector degree-one projection is an identity across its components.
-    U1 = zeros(3,4,1)
+    U1 = zeros(T,3,4,1)
     for k in 1:3
         U1[k,k+1,1] = 1.0
     end
@@ -29,22 +31,24 @@ function two_hop_mace()
         M.Interaction(scalar, scalar, angular, angular, angular, one_channel,
                       [M.TPPath(1,2,2,1,C1)], linear([1.0]), two_channels, 1.0, nothing),
         M.LocalUpdate(angular, angular,
-                      [order([1.0,0.0,0.0,0.0]), [M.ContractionOrder(U1, ones(1,1,1))]],
+                      [order([1.0,0.0,0.0,0.0]), [M.ContractionOrder(U1, ones(T,1,1,nz))]],
                       two_channels, nothing),
     )
     # 1o × 1o -> 0e is a dot product. The scalar sender block is unused.
-    C2 = zeros(1,3,3)
+    C2 = zeros(T,1,3,3)
     for k in 1:3
-        C2[1,k,k] = 1 / sqrt(3.0)
+        C2[1,k,k] = 1 / sqrt(T(3))
     end
     second = M.MACELayer(
         M.Interaction(angular, angular, angular, scalar, scalar, two_channels,
                       [M.TPPath(2,2,1,1,C2)], linear([1.0]), one_channel, 1.0, nothing),
         M.LocalUpdate(scalar, scalar, [order([1.0])], one_channel, nothing),
     )
-    basis = M.RadialBasis(1.65, [1.0], 1.0, 5, true)
-    M.MACECalculator(M.MACEModel([1], basis, (first,second), ones(1,1),
-                                 (linear([0.0]), linear([1.0])), [0.0], 1.0, 0.0))
+    basis = M.RadialBasis(T(1.65), T[1], one(T), 5, true)
+    embedding = multispecies ? T[1 1.2] : ones(T,1,1)
+    atomic = multispecies ? T[-1, -2] : T[0]
+    M.MACECalculator(M.MACEModel(species, basis, (first,second), embedding,
+                                 (linear([0.0]), linear([1.0])), atomic, one(T), zero(T)))
 end
 
 @testset "MACE periodic workspace and mixed boundaries" begin
@@ -304,6 +308,8 @@ end
 
     kwargs = (; species=[1], distance_domain=(0.2, 1.65), validation_systems=[sys])
     spline = M.spline_calculator(calc; kwargs...)
+    @test_throws ArgumentError convert_precision(Float32, spline)
+    @test_throws ArgumentError M.spline_calculator(convert_precision(Float32, calc); kwargs...)
     report = M.spline_report(spline)
     @test report.tables_per_layer == 1
     @test max(report.value_errors...) <= report.radial_atol
@@ -348,4 +354,85 @@ end
     calc.model.layers[2].interaction.radial[1].weights[1] *= 2
     @test AC.energy_forces_virial(sys, spline) == result
     @test AC.energy_forces_virial(sys, calc) != exact
+end
+
+@testset "MACE model precision and shared workspace" begin
+    M, AC = TestMACE, AtomsCalculators
+    source = two_hop_mace(; multispecies=true)
+    model = convert_precision(Float32, source.model)
+    calc = M.MACECalculator(model)
+    native = two_hop_mace(Float32; multispecies=true)
+    @test convert_precision(Float32, source).model.embedding == model.embedding
+    @test_throws ArgumentError convert_precision(BigFloat, source)
+    @test_throws ArgumentError convert_precision(Float16, model)
+    @test M.model_precision(convert_precision(Float64, model)) === Float64
+    @test model.species == source.model.species && model.species !== source.model.species
+    @test eltype(model.atomic_energies) === Float32
+    @test model.basis.cutoff isa Float32 && eltype(model.basis.frequencies) === Float32
+    @test model.scale isa Float32 && model.shift isa Float32
+    @test eltype(model.embedding) === Float32
+    for (layer, readout) in zip(model.layers, model.readouts)
+        i, u = layer.interaction, layer.update
+        @test i.average_neighbors isa Float32
+        @test first(first(i.paths).terms).coefficient isa Float32
+        @test all(w -> eltype(w) === Float32, vcat(i.lift, i.post, u.mix))
+        @test all(s -> s.silu_scale isa Float32 && eltype(s.weights) === Float32, vcat(i.radial, readout))
+        @test all(o -> eltype(o.weights) === Float32 && first(o.terms).coefficient isa Float32,
+                  Iterators.flatten(u.orders))
+        reverse = M.LayerPullbackScratch(layer, model.basis, readout)
+        @test all(x -> eltype(x) === Float32, (reverse.forward.radial, reverse.forward.harmonic,
+            reverse.forward.density, reverse.density_bar, reverse.harmonic_bar, reverse.radial.bars[1]))
+        @test reverse.forward.denominator isa Float32
+    end
+
+    H = [1.45 0 0; 0 4 0; 0 0 4]
+    X = [0.1 1.24; 0.1 0.3; 0.0 0.1]
+    make_system(P, cell=H) = AtomsBase.atomic_system(
+        [z => SVector{3}(p)*u"Å" for (z,p) in zip((:H,:He), eachcol(P))],
+        ntuple(i -> SVector{3}(cell[:,i])*u"Å", 3), (true, false, false))
+    sys = make_system(X)
+    @test ustrip(u"Å", AtomsBase.position(sys, 1)[1]) isa Float64
+    ws = M.MACEWorkspace()
+    ref = AC.energy_forces_virial(sys, source; workspace=ws, density_layers=(1,2))
+    result = AC.energy_forces_virial(sys, calc; workspace=ws, density_layers=(1,2))
+    cache = ws.densities[1]
+    @test cache isa M.SiteDensityCache{Float32}
+    @test ws.species_projections isa Vector{M.Features{Float32}}
+    @test ws.atom_projections isa Vector{M.Features{Float32}}
+    @test M.density_cache_bytes(ws) == 40
+    @test AC.energy_forces_virial(sys, native) == result
+    @test AC.energy_forces_virial(sys, calc; workspace=ws, density_layers=(1,2)) == result
+    @test ws.densities[1] === cache
+    @test ustrip(u"eV", result.energy) isa Float32
+    @test ustrip(u"eV/Å", first(result.forces)[1]) isa Float32
+    @test ustrip(u"eV", result.virial[1]) isa Float32
+    @test AC.zero_energy(sys, calc) === 0f0u"eV"
+    @test AC.promote_force_type(sys, calc) === eltype(result.forces)
+    @test result.energy ≈ ref.energy atol=4e-6u"eV" rtol=0
+    @test maximum(abs, Iterators.flatten(result.forces - ref.forces)) <= 4e-6u"eV/Å"
+    @test maximum(abs, result.virial - ref.virial) <= 4e-6u"eV"
+    @test AC.potential_energy(sys, calc; workspace=ws) === result.energy
+    @test AC.forces(sys, calc; workspace=ws) == result.forces
+    @test AC.virial(sys, calc; workspace=ws) == result.virial
+
+    diagnostics = M.mace_diagnostics(sys, calc; workspace=ws)
+    edge = first(first(diagnostics.traces[1]).edges)
+    @test eltype(edge.displacement) === Float32
+    @test all(x -> eltype(x) === Float32, (edge.harmonics, edge.radial, edge.radial_weights,
+        first(diagnostics.traces[1]).density, first(first(diagnostics.features[1]))))
+    channels = M.species_channels(sys, model)
+    graph = ws.workgroups
+    @test M.evaluate_mace(model, graph, channels, false; workspace=ws)*u"eV" === result.energy
+    prepared = M.reverse_mace!(model, graph; workspace=ws, forward_ready=true)
+    @test prepared.forces .* u"eV/Å" == result.forces
+    @test prepared.virial * u"eV" == result.virial
+
+    rebuilt = make_system(1.03X, 1.06H)
+    @test AC.energy_forces_virial(rebuilt, calc; workspace=ws) == AC.energy_forces_virial(rebuilt, calc)
+    @test AC.energy_forces_virial(sys, source; workspace=ws, density_layers=(1,2)) == ref
+    @test ws.densities[1] isa M.SiteDensityCache{Float64}
+    @test AC.energy_forces_virial(sys, calc; workspace=ws) == result
+    model.embedding[1] *= 2
+    @test AC.energy_forces_virial(sys, source) == ref
+    @test AC.energy_forces_virial(sys, calc; workspace=ws) != result
 end
