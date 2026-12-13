@@ -51,8 +51,6 @@ You can use the calculator in [Molly](https://github.com/JuliaMolSim/Molly.jl) t
 [i-PI](https://ipi-code.org/) interface with [IPICalculator.jl](https://github.com/JuliaMolSim/IPICalculator.jl).
 This allows the calculator be used as an [ASE](https://ase-lib.org/) calculator in python.
 
-You can use AtomsSystems to buil
-
 ## Benchmarks and documentation
 
 - [CPU MACE benchmark guide](benchmark/cpu_mace/README.md) covers the test
