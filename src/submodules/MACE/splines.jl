@@ -278,6 +278,7 @@ function spline_calculator(exact::MACECalculator; species, distance_domain, vali
                            adaptive::Bool=true, max_refinements::Int=20)
     isnothing(exact.radial_mode) || throw(ArgumentError("build MACE splines from an exact calculator"))
     model = mace_model(exact)
+    model_precision(model) === Float64 || throw(ArgumentError("MACE splines require an FP64 direct-radial calculator"))
     lower, upper = Float64.(distance_domain)
     0 < lower < upper <= model.basis.cutoff || throw(ArgumentError("invalid MACE spline distance domain"))
     2 <= initial_intervals <= max_intervals && max_bytes >= 0 && max_refinements >= 0 ||

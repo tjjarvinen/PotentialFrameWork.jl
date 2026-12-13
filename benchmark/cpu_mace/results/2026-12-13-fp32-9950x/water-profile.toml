@@ -1,0 +1,325 @@
+[metadata]
+model_sha256 = "83a9abb43ad93768cdffea9d0fa7b79d391cb254954d3a0c20556cb156538fce"
+compute_dtype = "matched FP64 and FP32"
+cpu_affinity = "pid 4's current affinity list: 10"
+cpu = "znver5"
+julia = "1.13.5"
+julia_threads = 1
+blas = "LBTConfig([ILP64] libopenblas64_.so)"
+blas_threads = 1
+os = "Linux"
+conversion_cold_bytes = 93474352
+metal_checkpoint_sha256 = "2f2be696351ac9e94fbe01cdfb6f017679acdbd2db7645209ef55fec9826b012"
+model_id = "mace-mp-0-medium"
+metal_model_sha256 = "8dcf82b43f587f3a8f326f9c0142dc498c0d9822dbdfc0ea1fdd42435818d134"
+topology = "reuse_topology=false on end-to-end calls; immutable geometry in prepared calls"
+conversion_cold_seconds = 1.002123997
+checkpoint_sha256 = "01bfe22100139f424713cf921144e5509cbe353d67aa9fa1be9c6e1e0ed35845"
+backend = "PFW"
+arch = "x86_64"
+
+    [metadata.packages]
+    AtomsBase = "0.5.3"
+    PotentialFrameWork = "0.1.0-DEV"
+    ExtXYZ = "0.4.4"
+    AtomsCalculators = "0.2.3"
+    HDF5 = "0.17.5"
+
+    [metadata.conversion]
+    gc_seconds = [0.0, 0.0, 0.0]
+    median_s = 0.00263222
+    n = 3
+    median_allocated_bytes = 1.8944392e7
+    min_s = 0.002628719
+    bytes = [1.8944392e7, 1.8944392e7, 1.8944392e7]
+    allocations = [267.0, 267.0, 267.0]
+    median_allocations = 267.0
+    max_s = 0.0027429
+    median_gc_s = 0.0
+    seconds = [0.0027429, 0.002628719, 0.00263222]
+
+    [metadata.thread_env]
+    OMP_NUM_THREADS = "1"
+    MKL_NUM_THREADS = "1"
+    OPENBLAS_NUM_THREADS = "1"
+
+    [metadata.targets]
+    virial_max_eV = 0.02
+    interaction_eV_per_atom = 0.0001
+    force_max_eV_per_A = 0.0005
+    force_rms_eV_per_A = 0.0001
+    virial_rms_eV = 0.005
+    nearby_delta_eV = 0.0005
+
+[[results]]
+n = 1
+unprofiled_s = 1.467653719
+atoms = 663
+density_policy = "replay"
+profiled_s = 1.462889143
+sampling_period_s = 0.001
+fixture = "water0000"
+sampled_stacks = 1410
+precision = "Float64"
+boundary = "end_to_end_sampling"
+edges = 50006
+request = "E"
+unprofiled_s_per_call = 1.467653719
+projection_layers = [1, 2]
+
+    [results.stages.graph]
+    samples = 2
+    fraction = 0.0014184397163120568
+    estimated_s_per_call = 0.0020817783248226955
+
+    [results.stages.readout_energy]
+    samples = 1
+    fraction = 0.0007092198581560284
+    estimated_s_per_call = 0.0010408891624113477
+
+    [results.stages.products_mix]
+    samples = 771
+    fraction = 0.5468085106382978
+    estimated_s_per_call = 0.8025255442191489
+
+    [results.stages.other]
+    samples = 1
+    fraction = 0.0007092198581560284
+    estimated_s_per_call = 0.0010408891624113477
+
+    [results.stages.edge_basis]
+    samples = 3
+    fraction = 0.002127659574468085
+    estimated_s_per_call = 0.0031226674872340426
+
+    [results.stages.radial_mlp]
+    samples = 354
+    fraction = 0.251063829787234
+    estimated_s_per_call = 0.368474763493617
+
+    [results.stages.edge_geometry]
+    samples = 7
+    fraction = 0.004964539007092199
+    estimated_s_per_call = 0.007286224136879433
+
+    [results.stages.message_aggregation]
+    samples = 271
+    fraction = 0.1921985815602837
+    estimated_s_per_call = 0.2820809630134752
+
+    [results.hardware]
+    status = "counter helper not supplied"
+[[results]]
+n = 1
+unprofiled_s = 5.133852118
+atoms = 663
+density_policy = "replay"
+profiled_s = 5.2194455
+sampling_period_s = 0.001
+fixture = "water0000"
+sampled_stacks = 4996
+precision = "Float64"
+boundary = "end_to_end_sampling"
+edges = 50006
+request = "EFV"
+unprofiled_s_per_call = 5.133852118
+projection_layers = [1, 2]
+
+    [results.stages.message_adjoint]
+    samples = 425
+    fraction = 0.08506805444355485
+    estimated_s_per_call = 0.4367268114791834
+
+    [results.stages.reverse_message_recompute]
+    samples = 253
+    fraction = 0.050640512409927944
+    estimated_s_per_call = 0.2599809018923139
+
+    [results.stages.radial_mlp_adjoint]
+    samples = 343
+    fraction = 0.06865492393915132
+    estimated_s_per_call = 0.3524642266761409
+
+    [results.stages.radial_mlp]
+    samples = 389
+    fraction = 0.0778622898318655
+    estimated_s_per_call = 0.3997334815656525
+
+    [results.stages.edge_geometry]
+    samples = 6
+    fraction = 0.0012009607686148918
+    estimated_s_per_call = 0.00616555498558847
+
+    [results.stages.graph]
+    samples = 3
+    fraction = 0.0006004803843074459
+    estimated_s_per_call = 0.003082777492794235
+
+    [results.stages.products_adjoint]
+    samples = 1643
+    fraction = 0.3288630904723779
+    estimated_s_per_call = 1.6883344735536427
+
+    [results.stages.gc]
+    samples = 2
+    fraction = 0.00040032025620496394
+    estimated_s_per_call = 0.0020551849951961567
+
+    [results.stages.reverse_edge_basis]
+    samples = 13
+    fraction = 0.002602081665332266
+    estimated_s_per_call = 0.01335870246877502
+
+    [results.stages.other_force_virial_reverse]
+    samples = 167
+    fraction = 0.03342674139311449
+    estimated_s_per_call = 0.17160794709887908
+
+    [results.stages.reverse_radial_mlp_recompute]
+    samples = 755
+    fraction = 0.1511208967173739
+    estimated_s_per_call = 0.7758323356865492
+
+    [results.stages.products_mix]
+    samples = 758
+    fraction = 0.15172137710168135
+    estimated_s_per_call = 0.7789151131793435
+
+    [results.stages.edge_basis]
+    samples = 2
+    fraction = 0.00040032025620496394
+    estimated_s_per_call = 0.0020551849951961567
+
+    [results.stages.message_aggregation]
+    samples = 237
+    fraction = 0.04743795036028823
+    estimated_s_per_call = 0.2435394219307446
+
+    [results.hardware]
+    status = "counter helper not supplied"
+[[results]]
+n = 1
+unprofiled_s = 0.86145684
+atoms = 663
+density_policy = "replay"
+profiled_s = 0.880467637
+sampling_period_s = 0.001
+fixture = "water0000"
+sampled_stacks = 845
+precision = "Float32"
+boundary = "end_to_end_sampling"
+edges = 50006
+request = "E"
+unprofiled_s_per_call = 0.86145684
+projection_layers = [1, 2]
+
+    [results.stages.graph]
+    samples = 3
+    fraction = 0.0035502958579881655
+    estimated_s_per_call = 0.003058426650887574
+
+    [results.stages.products_mix]
+    samples = 385
+    fraction = 0.4556213017751479
+    estimated_s_per_call = 0.3924980868639053
+
+    [results.stages.radial_mlp]
+    samples = 232
+    fraction = 0.27455621301775146
+    estimated_s_per_call = 0.23651832766863903
+
+    [results.stages.edge_geometry]
+    samples = 4
+    fraction = 0.004733727810650888
+    estimated_s_per_call = 0.004077902201183432
+
+    [results.stages.message_aggregation]
+    samples = 221
+    fraction = 0.26153846153846155
+    estimated_s_per_call = 0.22530409661538464
+
+    [results.hardware]
+    status = "counter helper not supplied"
+[[results]]
+n = 1
+unprofiled_s = 3.196414421
+atoms = 663
+density_policy = "replay"
+profiled_s = 3.251798286
+sampling_period_s = 0.001
+fixture = "water0000"
+sampled_stacks = 3107
+precision = "Float32"
+boundary = "end_to_end_sampling"
+edges = 50006
+request = "EFV"
+unprofiled_s_per_call = 3.196414421
+projection_layers = [1, 2]
+
+    [results.stages.readout_energy]
+    samples = 2
+    fraction = 0.000643707756678468
+    estimated_s_per_call = 0.0020575567563566144
+
+    [results.stages.message_adjoint]
+    samples = 422
+    fraction = 0.13582233665915674
+    estimated_s_per_call = 0.4341444755912456
+
+    [results.stages.reverse_message_recompute]
+    samples = 243
+    fraction = 0.07821049243643385
+    estimated_s_per_call = 0.2499931458973286
+
+    [results.stages.radial_mlp_adjoint]
+    samples = 174
+    fraction = 0.05600257483102671
+    estimated_s_per_call = 0.17900743780302542
+
+    [results.stages.radial_mlp]
+    samples = 213
+    fraction = 0.06855487608625684
+    estimated_s_per_call = 0.2191297945519794
+
+    [results.stages.edge_geometry]
+    samples = 8
+    fraction = 0.002574831026713872
+    estimated_s_per_call = 0.008230227025426457
+
+    [results.stages.graph]
+    samples = 4
+    fraction = 0.001287415513356936
+    estimated_s_per_call = 0.004115113512713229
+
+    [results.stages.products_adjoint]
+    samples = 867
+    fraction = 0.2790473125201159
+    estimated_s_per_call = 0.8919508538805923
+
+    [results.stages.reverse_edge_basis]
+    samples = 19
+    fraction = 0.006115223688445446
+    estimated_s_per_call = 0.019546789185387835
+
+    [results.stages.other_force_virial_reverse]
+    samples = 84
+    fraction = 0.027035725780495654
+    estimated_s_per_call = 0.08641738376697779
+
+    [results.stages.reverse_radial_mlp_recompute]
+    samples = 451
+    fraction = 0.14515609913099453
+    estimated_s_per_call = 0.4639790485584165
+
+    [results.stages.products_mix]
+    samples = 386
+    fraction = 0.12423559703894432
+    estimated_s_per_call = 0.39710845397682654
+
+    [results.stages.message_aggregation]
+    samples = 234
+    fraction = 0.07531380753138076
+    estimated_s_per_call = 0.24073414049372385
+
+    [results.hardware]
+    status = "counter helper not supplied"

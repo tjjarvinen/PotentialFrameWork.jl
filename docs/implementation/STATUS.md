@@ -2404,3 +2404,30 @@ See the [optimization results](../../benchmark/cpu_mace/results/2026-12-13-fp64-
 for timings, memory, ablations, accepted spline domains and unsuccessful
 fits. The [benchmark guide](../../benchmark/cpu_mace/README.md#reproduce-the-measurements)
 gives the reproduction commands.
+
+## CPU MACE model precision — 13 December 2026
+
+`convert_precision(Float32, model)` and the calculator overload copy
+direct-radial models and their numeric coefficients into the requested
+precision. Native FP32 models use the same public and prepared evaluator.
+Checkpoint loading remains FP64. The neighbor graph and full periodic-image
+displacements are built in FP64. Each displacement is converted before
+radial and angular work, and the model type governs the forward and reverse
+buffers and all public reductions. Caller-owned workspaces rebuild typed
+projections and density buffers when needed. Spline construction requires
+an FP64 direct-radial calculator. Wider types are outside the validated
+CPU path.
+
+The 346 MACE assertions passed on Julia 1.13.5 and 1.10.14. The released
+checkpoint regressions and fresh FP64 comparisons against PR #28 passed.
+The FP32 force and interaction-energy gates passed for diamond, water,
+the sparse dimer grid and MP-0b3 compressed Cu. Virial error exceeded the
+declared targets for the dimer grid and compressed Cu on both public and
+fixed topology paths. In a separate prepared benchmark, using an FP64
+virial accumulator with the same FP32 edge products brought both fixtures
+within target. The public calculator uses the model precision for virial.
+
+See the [precision measurements](../../benchmark/cpu_mace/results/2026-12-13-fp32-9950x/results.md)
+and [reproduction commands](../../benchmark/cpu_mace/results/2026-12-13-fp32-9950x/reproduce.md)
+for warm public and prepared E, EF and EFV requests, allocations,
+workspace sizes, stage timing, and the layer projection comparison.

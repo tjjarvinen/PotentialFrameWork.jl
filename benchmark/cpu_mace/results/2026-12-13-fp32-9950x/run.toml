@@ -1,0 +1,35 @@
+date = "2026-12-13"
+starting_revision = "ad74afdd03be1eebdf958dae669bd7073e748498"
+starting_branch = "MACE_fp32"
+starting_status = ["?? docs/implementation/CPU-MACE-FP32-Codex-Instructions.md"]
+cpu = "AMD Ryzen 9 9950X"
+cores = 16
+logical_cpus = 32
+l2_per_core_MiB = 1
+l3_per_ccd_MiB = 32
+kernel = "Linux 7.3.8-300.fc45.x86_64"
+timing_logical_cpu = 2
+timing_smt_sibling = 18
+accuracy_logical_cpu = 10
+virial_experiment_logical_cpu = 10
+water_profile_logical_cpu = 10
+julia = "1.13.5"
+compatibility_test_julia = "1.10.14"
+julia_threads = 1
+blas_threads = 1
+blas = "ILP64 OpenBLAS 0.3.30 through libblastrampoline"
+sample_count = 3
+
+[packages]
+AtomsBase = "0.5.3"
+AtomsCalculators = "0.2.3"
+AtomsSystems = "0.1.2"
+ExtXYZ = "0.4.4"
+HDF5 = "0.17.5"
+StaticArrays = "1.9.25"
+Unitful = "1.29.0"
+
+[fixtures_sha256]
+diamond64 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+cu_compressed = "86083d3ddf2b6f72da0468b97141d097b7c8848e5a225c0aee001e057a7b2136"
+water0000 = "bf16d3758b7712f21f47641af85e58eb77d9ab936652bc9e753d8f3db3cb2780"

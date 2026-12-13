@@ -73,7 +73,7 @@ function checkpoint_layer(f, i, edge, nz, norm)
                          activations[j]) for j in eachindex(activations)]
     require_fixture(load("orders", Int64, ("block",), (1,)) == [3], "contraction order")
     nangular = sum(components, density)
-    orders = SupportedOrder[]
+    orders = SupportedOrder{Float64}[]
     for (degree, npaths) in enumerate((1,4,23))
         axes = ("out_component", ntuple(k -> "angular$k", degree)..., "path")
         shape = (1, ntuple(_ -> nangular, degree)..., npaths)
