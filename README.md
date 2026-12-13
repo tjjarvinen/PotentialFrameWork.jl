@@ -61,10 +61,3 @@ This allows the calculator be used as an [ASE](https://ase-lib.org/) calculator 
 - [ACE interface](docs/ace_interface.md), [neighbour evaluation](docs/neighbour_evaluation.md)
   and [implementation status](docs/implementation/STATUS.md) cover the rest
   of the package.
-
-<details>
-<summary>API reference and advanced examples</summary>
-
-The experimental [CPU site-chunk interface](docs/site_chunks.md) provides
-bounded scatter buffers, named reductions, two-pass site features and opt-in
-threaded scalar ACE evaluation. See [the runnable example](examples/site_chunks.jl).
