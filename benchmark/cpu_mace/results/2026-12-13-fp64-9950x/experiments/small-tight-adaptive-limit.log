@@ -1,0 +1,17 @@
+ERROR: LoadError: ArgumentError: MACE spline refinement exhausted after failing radial checks on grids ((13963,), (11598,)): value errors (7.479883379346575e-11, 1.4570546592179712e-11), derivative errors (1.4102466607823771e-6, 7.710710292485601e-8) (interval limit 32768, byte limit 536870912)
+Stacktrace:
+ [1] spline_calculator(exact::PotentialFrameWork.MACE.MACECalculator{Nothing}; species::Vector{Int64}, distance_domain::Tuple{Float64, Float64}, validation_systems::Vector{Atoms{@NamedTuple{species::Vector{ChemicalSpecies}, atomic_number::Vector{Int64}, position::Vector{SVector{3, Quantity{Float64, 𝐋, Unitful.FreeUnits{(Å,), 𝐋, nothing}}}}, mass::Vector{Quantity{Float64, 𝐌, Unitful.FreeUnits{(u,), 𝐌, nothing}}}, atomic_symbol::Vector{Symbol}, velocity::Vector{SVector{3, Quantity{Float64, 𝐋 𝐓^-1, Unitful.FreeUnits{(u^-1/2, eV^1/2), 𝐋 𝐓^-1, nothing}}}}}, @NamedTuple{periodicity::Tuple{Bool, Bool, Bool}, cell_vectors::Vector{Vector{Quantity{Float64, 𝐋, Unitful.FreeUnits{(Å,), 𝐋, nothing}}}}}}}, radial_atol::Float64, derivative_atol::Float64, structure_tolerances::@NamedTuple{energy::Tuple{Float64, Float64}, interaction::Tuple{Float64, Float64}, force::Tuple{Float64, Float64}, virial::Tuple{Float64, Float64}}, initial_intervals::Int64, max_intervals::Int64, max_bytes::Int64, adaptive::Bool)
+   @ PotentialFrameWork.MACE /mnt/work/Coding/Potentials/dev/PotentialFrameWork/src/submodules/MACE/splines.jl:290
+ [2] macro expansion
+   @ ./timing.jl:699 [inlined]
+ [3] optimize_main()
+   @ Main /mnt/work/Coding/Potentials/dev/PotentialFrameWork/benchmark/cpu_mace/optimize_fp64.jl:110
+ [4] top-level scope
+   @ /mnt/work/Coding/Potentials/dev/PotentialFrameWork/benchmark/cpu_mace/optimize_fp64.jl:130
+ [5] include(mod::Module, _path::String)
+   @ Base ./Base.jl:309
+ [6] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:344
+ [7] _start()
+   @ Base ./client.jl:577
+in expression starting at /mnt/work/Coding/Potentials/dev/PotentialFrameWork/benchmark/cpu_mace/optimize_fp64.jl:130

@@ -1,0 +1,21 @@
+atoms=4094 requested=(1, 2) bytes=67108848 retained=(false, true)
+atoms=4095 requested=(1, 2) bytes=0 retained=(false, false)
+atoms=4094 requested=(1,) bytes=0 retained=(false, false)
+atoms=4094 requested=(2,) bytes=67108848 retained=(false, true)
+energy max_error=0.0
+interaction max_error=0.0
+forces max_error=0.0
+virial max_error=0.0
+public evaluator atoms=2048 bytes=33570816
+energy max_error=0.0
+interaction max_error=0.0
+forces max_error=0.0
+virial max_error=0.0
+public evaluator atoms=2050 bytes=33603600
+energy max_error=0.0
+interaction max_error=0.0
+forces max_error=0.0
+virial max_error=0.0
+public evaluator atoms=2048 bytes=33570816
+Test Summary:               | Pass  Total   Time
+MACE checkpoint density cap |   20     20  33.6s

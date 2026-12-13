@@ -4,19 +4,24 @@ struct DensePullbackScratch
     preactivation::Vector{Float64}
 end
 
-function DensePullbackScratch(stages, activations=[zeros(size(stage.weights, 1)) for stage in stages])
+function DensePullbackScratch(stages, activations=[zeros(size(stage.weights, 1)) for stage in stages];
+                              recompute=true)
     widths = [size(stage.weights, 1) for stage in stages]
+    width = recompute ? maximum((widths[k] for k in eachindex(stages) if !iszero(stages[k].silu_scale)); init=0) : 0
     DensePullbackScratch(activations,
-        [zeros(n) for n in (size(first(stages).weights, 2), widths...)], zeros(maximum(widths)))
+        [zeros(n) for n in (size(first(stages).weights, 2), widths...)], zeros(width))
 end
 
-# Recompute the preactivation of each SiLU stage from the retained stage inputs.
-function dense_pullback!(scratch, stages, input)
+# Readouts use the recomputation path. Radial pullbacks can supply SiLU slopes.
+function dense_pullback!(scratch, stages, input, factors=nothing)
     for k in reverse(eachindex(stages))
         stage = stages[k]
         source = k == 1 ? input : scratch.activations[k-1]
         bar = scratch.bars[k+1]
-        if !iszero(stage.silu_scale)
+        if !isnothing(factors)
+            factor = factors[k]
+            isnothing(factor) || (bar .*= factor)
+        elseif !iszero(stage.silu_scale)
             pre = view(scratch.preactivation, 1:length(bar))
             mul!(pre, stage.weights, source)
             for i in eachindex(bar)
@@ -72,7 +77,7 @@ function update_pullback!(density_bar, contracted_bar, center_bar, update, densi
     end
 end
 
-function interaction_pullback!(scratch, interaction, density_bar, species)
+function interaction_pullback!(scratch, interaction, density_bar, species, cached_density=nothing)
     offset = 0
     denominator_bar = 0.0
     for b in eachindex(interaction.density)
@@ -83,7 +88,9 @@ function interaction_pullback!(scratch, interaction, density_bar, species)
             q = scratch.selected[b]
         end
         if !isnothing(interaction.density_weights)
-            denominator_bar -= dot(p, q) / scratch.denominator
+            normalized = isnothing(cached_density) ? p :
+                         view(cached_density, offset+1:offset+size(p, 1), :)
+            denominator_bar -= dot(normalized, q) / scratch.denominator
         end
         for (m, target) in enumerate(interaction.post_targets)
             target == b || continue
@@ -102,18 +109,21 @@ function cutoff_derivative(cutoff, p, r)
     -p*(p+1)*(p+2)/2 * q^(p-1) * (1-q)^2 / cutoff
 end
 
+@inline function basis_channel_derivative(basis, frequency, distance, distance_derivative,
+                                          envelope, envelope_derivative)
+    s, c = sincos(frequency*distance)
+    value = basis.prefactor * s / distance
+    derivative = (basis.prefactor * frequency * c - value) / distance * distance_derivative
+    basis.envelope_at_basis ? envelope*derivative + envelope_derivative*value : derivative
+end
+
 function radial_pullback(basis, r, envelope, envelope_bar, radial_bar, sender, receiver)
     envelope_derivative = cutoff_derivative(basis, r)
     distance, distance_derivative = transform_distance(basis.transform, r, sender, receiver)
     result = envelope_bar * envelope_derivative
     for k in eachindex(radial_bar)
-        frequency = basis.frequencies[k]
-        s, c = sincos(frequency*distance)
-        value = basis.prefactor * s / distance
-        derivative = (basis.prefactor * frequency * c - value) / distance * distance_derivative
-        if basis.envelope_at_basis
-            derivative = envelope*derivative + envelope_derivative*value
-        end
+        derivative = basis_channel_derivative(basis, basis.frequencies[k], distance, distance_derivative,
+                                              envelope, envelope_derivative)
         result += radial_bar[k] * derivative
     end
     result
@@ -158,7 +168,7 @@ function harmonic_pullback(bar, unit, r)
     (g - unit*dot(unit, g)) / r
 end
 
-struct LayerPullbackScratch
+struct LayerPullbackScratch{F}
     forward::InteractionScratch
     density_bar::Matrix{Float64}
     contracted_bar::Features
@@ -167,24 +177,30 @@ struct LayerPullbackScratch
     radial::DensePullbackScratch
     readout::DensePullbackScratch
     site_bar::Features
+    factors::F
 end
 
-function LayerPullbackScratch(layer, basis, readout)
+activation_factors(stages) = Union{Nothing,Vector{Float64}}[
+    iszero(stage.silu_scale) ? nothing : zeros(size(stage.weights, 1)) for stage in stages
+]
+
+function LayerPullbackScratch(layer, basis, readout, reuse_silu=true, exact=true)
     interaction, update = layer.interaction, layer.update
     forward = InteractionScratch(interaction, basis)
-    radial = DensePullbackScratch(interaction.radial, forward.mlp)
+    radial = DensePullbackScratch(interaction.radial, forward.mlp; recompute=exact && !reuse_silu)
+    factors = exact && reuse_silu ? activation_factors(interaction.radial) : nothing
     LayerPullbackScratch(forward, similar(forward.density), features(update.contracted),
         features(interaction.lifted), similar(forward.harmonic), radial,
-        DensePullbackScratch(readout), features(update.output))
+        DensePullbackScratch(readout), features(update.output), factors)
 end
 
-function tensor_product_pullback!(scratch, interaction, radial, envelope)
+function tensor_product_pullback!(scratch, interaction, lifted, radial, envelope)
     forward = scratch.forward
     harmonic_bar = fill!(scratch.harmonic_bar, 0)
     radial_bar = fill!(last(scratch.radial.bars), 0)
     foreach(x -> fill!(x, 0), scratch.lifted_bar)
     for path in interaction.paths
-        input = forward.lifted[path.input]
+        input = lifted[path.input]
         input_bar = scratch.lifted_bar[path.input]
         message_bar = forward.message[path.output]
         start = interaction.edge[path.harmonic].L^2
@@ -209,22 +225,36 @@ end
 
 """Accumulate a sender feature cotangent and return the e3nn displacement cotangent."""
 function edge_pullback!(scratch, interaction, basis, sender, sender_bar, displacement,
-                        sender_z, receiver_z, denominator_bar)
+                        sender_z, receiver_z, denominator_bar, projected=nothing, mode=nothing)
     forward = scratch.forward
-    r, envelope, radial = edge_intermediates!(forward, interaction, basis, displacement, sender_z, receiver_z)
-    lift_sender!(forward, interaction, sender)
-    radial_bar = tensor_product_pullback!(scratch, interaction, radial, basis.envelope_at_basis ? 1.0 : envelope)
+    r, envelope, radial = edge_intermediates!(forward, interaction, basis, displacement, sender_z, receiver_z, mode, scratch.factors)
+    lifted = sender_projection!(forward, interaction, sender, projected)
+    radial_bar = tensor_product_pullback!(scratch, interaction, lifted, radial, basis.envelope_at_basis ? 1.0 : envelope)
     envelope_bar = 0.0
     if !basis.envelope_at_basis
         envelope_bar = dot(radial_bar, radial)
         radial_bar .*= envelope
     end
     if !isnothing(sender_bar)
-        for b in eachindex(sender)
+        for b in eachindex(sender_bar)
             mul!(sender_bar[b], scratch.lifted_bar[b], interaction.lift[b], 1.0, 1.0)
         end
     end
-    basis_bar = dense_pullback!(scratch.radial, interaction.radial, forward.radial)
+    gradient = radial_network_pullback!(scratch, interaction, basis, r, envelope, envelope_bar,
+                                        radial_bar, sender_z, receiver_z, denominator_bar, mode)
+    unit = displacement / r
+    gradient * unit + harmonic_pullback(scratch.harmonic_bar, unit, r)
+end
+
+function radial_network_pullback!(scratch, interaction, basis, r, envelope, envelope_bar,
+                                  radial_bar, sender, receiver, denominator_bar, ::Nothing)
+    basis_bar = dense_pullback!(scratch.radial, interaction.radial, scratch.forward.radial, scratch.factors)
+    density_radial_pullback!(basis_bar, scratch.forward, interaction, basis, r, envelope,
+                             envelope_bar, sender, receiver, denominator_bar)
+end
+
+function density_radial_pullback!(basis_bar, forward, interaction, basis, r, envelope,
+                                  envelope_bar, sender, receiver, denominator_bar)
     if !isnothing(interaction.density_weights)
         x = dot(interaction.density_weights, forward.radial)
         density = tanh(x*x)
@@ -235,7 +265,5 @@ function edge_pullback!(scratch, interaction, basis, sender, sender_bar, displac
         end
         basis_bar .+= factor .* interaction.density_weights
     end
-    unit = displacement / r
-    radial_pullback(basis, r, envelope, envelope_bar, basis_bar, sender_z, receiver_z) * unit +
-        harmonic_pullback(scratch.harmonic_bar, unit, r)
+    radial_pullback(basis, r, envelope, envelope_bar, basis_bar, sender, receiver)
 end

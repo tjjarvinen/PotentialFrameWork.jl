@@ -210,35 +210,63 @@ function InteractionScratch(interaction, basis)
         zeros(sum(components, ir), first(ir).channels), interaction.average_neighbors)
 end
 
-function edge_intermediates!(scratch, interaction, basis, displacement, sender, receiver)
+function radial_network!(scratch, interaction, basis, r, sender, receiver, factors)
+    envelope = radial_basis!(scratch.radial, basis, r, sender, receiver)
+    input = scratch.radial
+    for (k, stage) in enumerate(interaction.radial)
+        out = scratch.mlp[k]
+        factor = isnothing(factors) ? nothing : factors[k]
+        if isnothing(factor)
+            dense_stage!(out, stage, input)
+        else
+            mul!(out, stage.weights, input)
+            for i in eachindex(out, factor)
+                z = out[i]
+                sigmoid = inv(1 + exp(-z))
+                out[i] = stage.silu_scale * (z * sigmoid)
+                factor[i] = stage.silu_scale * sigmoid * (1 + z*(1-sigmoid))
+            end
+        end
+        input = out
+    end
+    envelope, input
+end
+
+function edge_intermediates!(scratch, interaction, basis, displacement, sender, receiver,
+                             mode=nothing, factors=nothing)
     r = norm(displacement)
     r > 0 || throw(DomainError(r, "MACE requires distinct positions on active edges"))
-    envelope = radial_basis!(scratch.radial, basis, r, sender, receiver)
+    envelope, radial = edge_radial!(scratch, interaction, basis, r, sender, receiver, mode, factors)
     harmonics!(scratch.harmonic, displacement, r)
-    input = scratch.radial
-    for (out, stage) in zip(scratch.mlp, interaction.radial)
-        input = dense_stage!(out, stage, input)
-    end
-    r, envelope, input
+    r, envelope, radial
 end
 
-function lift_sender!(scratch, interaction, sender)
+edge_radial!(scratch, interaction, basis, r, sender, receiver, ::Nothing, factors) =
+    radial_network!(scratch, interaction, basis, r, sender, receiver, factors)
+
+function project_sender!(lifted, interaction, sender)
     for b in eachindex(sender)
-        mul!(scratch.lifted[b], sender[b], transpose(interaction.lift[b]))
+        mul!(lifted[b], sender[b], transpose(interaction.lift[b]))
     end
+    lifted
 end
+
+sender_projection!(scratch, interaction, sender, ::Nothing) =
+    project_sender!(scratch.lifted, interaction, sender)
+sender_projection!(scratch, interaction, sender, projected::Features) = projected
 
 """Accumulate one sender's message into the receiving atom's interaction."""
-function accumulate_edge!(scratch, interaction, basis, sender, displacement, sender_z, receiver_z)
-    _, envelope, radial = edge_intermediates!(scratch, interaction, basis, displacement, sender_z, receiver_z)
+function accumulate_edge!(scratch, interaction, basis, sender, displacement, sender_z, receiver_z,
+                          projected=nothing, mode=nothing)
+    _, envelope, radial = edge_intermediates!(scratch, interaction, basis, displacement, sender_z, receiver_z, mode)
     if !isnothing(interaction.density_weights)
         x = dot(interaction.density_weights, scratch.radial)
         scratch.denominator += tanh(x*x) * (basis.envelope_at_basis ? 1.0 : envelope)
     end
     basis.envelope_at_basis || (radial .*= envelope)
-    lift_sender!(scratch, interaction, sender)
+    lifted = sender_projection!(scratch, interaction, sender, projected)
     for path in interaction.paths
-        input = scratch.lifted[path.input]
+        input = lifted[path.input]
         output = scratch.message[path.output]
         # Harmonics use one channel per L and an L² prefix.
         start = interaction.edge[path.harmonic].L^2

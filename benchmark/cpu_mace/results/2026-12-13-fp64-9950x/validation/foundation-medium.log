@@ -1,0 +1,47 @@
+warm_load_and_construct_s=0.077955153 bytes=89146320
+diamond_2 atoms=2 directed_edges=312
+displacement (Å) max_error=0.0
+energy (eV) max_error=3.552713678800501e-15
+interaction (eV) max_error=4.440892098500626e-15
+force (eV/Å) max_error=2.1316282072803006e-14
+virial (eV) max_error=2.3092638912203256e-14
+diamond_16 atoms=16 directed_edges=2496
+displacement (Å) max_error=0.0
+energy (eV) max_error=2.842170943040401e-14
+interaction (eV) max_error=9.325873406851315e-15
+force (eV/Å) max_error=1.687538997430238e-14
+virial (eV) max_error=1.7408297026122455e-13
+diamond_54 atoms=54 directed_edges=8452
+displacement (Å) max_error=0.0
+energy (eV) max_error=5.684341886080802e-14
+interaction (eV) max_error=0.0
+force (eV/Å) max_error=1.3322676295501878e-14
+virial (eV) max_error=6.394884621840902e-13
+diamond_64 atoms=64 directed_edges=10010
+displacement (Å) max_error=0.0
+energy (eV) max_error=0.0
+interaction (eV) max_error=3.552713678800501e-15
+force (eV/Å) max_error=1.5987211554602254e-14
+virial (eV) max_error=6.394884621840902e-13
+diamond_216 atoms=216 directed_edges=33892
+displacement (Å) max_error=0.0
+energy (eV) max_error=9.549694368615746e-12
+interaction (eV) max_error=2.3092638912203256e-14
+force (eV/Å) max_error=2.4868995751603507e-14
+virial (eV) max_error=3.922195901395753e-12
+diamond_512 atoms=512 directed_edges=80120
+displacement (Å) max_error=0.0
+energy (eV) max_error=1.6370904631912708e-11
+interaction (eV) max_error=2.842170943040401e-14
+force (eV/Å) max_error=7.105427357601002e-14
+virial (eV) max_error=2.034994395216927e-11
+mixed atoms=16 directed_edges=2500
+displacement (Å) max_error=0.0
+energy (eV) max_error=4.263256414560601e-14
+interaction (eV) max_error=1.4210854715202004e-14
+force (eV/Å) max_error=3.197442310920451e-14
+virial (eV) max_error=1.1368683772161603e-13
+position FD (eV) max_error=2.6758382176694795e-9
+strain FD (eV) max_error=1.011414951790357e-9
+Test Summary:                | Pass  Total   Time
+Foundation checkpoint parity |   52     52  20.0s

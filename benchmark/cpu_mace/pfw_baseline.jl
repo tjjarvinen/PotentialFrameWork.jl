@@ -21,7 +21,7 @@ function read_fixture(spec)
     sys
 end
 
-function parity(group, calc, sys, spec)
+function parity(group, calc, sys, spec; ws=M.MACEWorkspace(), kwargs...)
     H = reduce(hcat, map(c -> ustrip.(u"Å", c), AtomsBase.cell_vectors(sys)))
     X = reduce(hcat, [ustrip.(u"Å", AtomsBase.position(sys, i)) for i in 1:length(sys)])
     Z = [AtomsBase.atomic_number(AtomsBase.species(sys, i)) for i in 1:length(sys)]
@@ -30,9 +30,8 @@ function parity(group, calc, sys, spec)
     @assert AtomsBase.periodicity(sys) == Tuple(Bool.(read(group, "pbc")))
     fixture_sha = digest(fixturepath(spec))
     @assert fixture_sha == read_attribute(group, "fixture_sha256")
-    ws = M.MACEWorkspace()
-    result = AC.energy_forces_virial(sys, calc; workspace=ws, reuse_topology=false)
-    model = calc.model
+    result = AC.energy_forces_virial(sys, calc; workspace=ws, reuse_topology=false, kwargs...)
+    model = getfield(calc, :model)
     channels = M.species_channels(sys, model)
     terms = M.energy_terms(model, ws.workgroups, channels)
 
@@ -174,4 +173,4 @@ function baseline_main()
     end
 end
 
-baseline_main()
+abspath(PROGRAM_FILE) == (@__FILE__) && baseline_main()

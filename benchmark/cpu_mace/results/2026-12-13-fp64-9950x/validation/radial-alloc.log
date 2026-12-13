@@ -1,0 +1,4 @@
+layer=1 reuse_silu=false factor_bytes=0 allocated_bytes_per_1000_edges=0
+layer=1 reuse_silu=true factor_bytes=1536 allocated_bytes_per_1000_edges=0
+layer=2 reuse_silu=false factor_bytes=0 allocated_bytes_per_1000_edges=0
+layer=2 reuse_silu=true factor_bytes=1536 allocated_bytes_per_1000_edges=0

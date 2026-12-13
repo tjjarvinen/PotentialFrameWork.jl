@@ -1,0 +1,93 @@
+[metadata]
+configuration = "exact"
+blas_threads = 1
+os = "Linux"
+model_sha256 = "83a9abb43ad93768cdffea9d0fa7b79d391cb254954d3a0c20556cb156538fce"
+compute_dtype = "float64"
+cpu_affinity = "pid 13's current affinity list: 12"
+density_budget = 67108864
+model_id = "mace-mp-0-medium"
+cpu = "znver5"
+julia = "1.13.5"
+julia_threads = 1
+topology = "reuse_topology=false on end-to-end calls; immutable geometry in prepared calls"
+blas = "LBTConfig([ILP64] libopenblas64_.so)"
+requested_layers = []
+checkpoint_sha256 = "01bfe22100139f424713cf921144e5509cbe353d67aa9fa1be9c6e1e0ed35845"
+backend = "PFW"
+arch = "x86_64"
+
+    [metadata.packages]
+    AtomsBase = "0.5.3"
+    PotentialFrameWork = "0.1.0-DEV"
+    ExtXYZ = "0.4.4"
+    AtomsCalculators = "0.2.3"
+    HDF5 = "0.17.5"
+
+    [metadata.thread_env]
+    OMP_NUM_THREADS = "1"
+    MKL_NUM_THREADS = "1"
+    OPENBLAS_NUM_THREADS = "1"
+
+[[results]]
+density_bytes = 0
+n = 3
+force_sum_eV_A = [0.0, 0.0, 0.0]
+median_allocated_bytes = 2.5492528e7
+peak_rss_kib = 1324464
+atoms = 2112
+fixture = "dimers2112"
+energy_eV = -10542.419353947298
+virial_eV = [-11457.000882863718, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+allocations = [97446.0, 97446.0, 97446.0]
+median_gc_s = 0.0
+boundary = "prepared"
+gc_seconds = [0.0, 0.0, 0.017964613]
+median_s = 4.778206095
+min_s = 4.72810543
+bytes = [2.5492528e7, 2.5492528e7, 2.5492528e7]
+median_allocations = 97446.0
+max_s = 4.845151729
+selected = []
+edges = 2112
+request = "EFV"
+first_force_eV_A = [6.999633970469596, 0.0, 0.0]
+projection_bytes = 8741888
+seconds = [4.845151729, 4.72810543, 4.778206095]
+[[results]]
+density_bytes = 0
+n = 3
+force_sum_eV_A = [0.0, 0.0, 0.0]
+median_allocated_bytes = 2.8765144e7
+peak_rss_kib = 1324652
+atoms = 2112
+fixture = "dimers2112"
+energy_eV = -10542.419353947298
+virial_eV = [-11457.000882863718, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+allocations = [133291.0, 133291.0, 133291.0]
+median_gc_s = 0.0
+boundary = "end_to_end"
+gc_seconds = [0.0, 0.014482911, 0.0]
+median_s = 4.882789001
+min_s = 4.759516709
+bytes = [2.8765144e7, 2.8765144e7, 2.8765144e7]
+median_allocations = 133291.0
+max_s = 4.889238574
+selected = []
+edges = 2112
+request = "EFV"
+first_force_eV_A = [6.999633970469596, 0.0, 0.0]
+projection_bytes = 8741888
+seconds = [4.759516709, 4.889238574, 4.882789001]
+[[results]]
+force_sum_eV_A = [0.0, 0.0, 0.0]
+atoms = 2112
+layer_medians_s = [0.028954731, 0.07423354900000001]
+fixture = "dimers2112"
+energy_eV = -10542.419353947298
+virial_eV = [-11457.000882863718, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+times = [[0.029398080000000004, 0.07396680400000001], [0.028046696000000003, 0.07423354900000001], [0.028954731, 0.07632164400000001]]
+boundary = "density_replay"
+edges = 2112
+request = "EFV"
+first_force_eV_A = [6.999633970469596, 0.0, 0.0]

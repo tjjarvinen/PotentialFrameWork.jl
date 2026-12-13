@@ -1,0 +1,12 @@
+energy max_error=0.0
+interaction max_error=0.0
+forces max_error=5.551115123125783e-16
+virial max_error=1.2789769243681803e-13
+Test Summary:                                      | Pass  Total  Time
+mace-mp-0b3-medium tialv against starting checkout |    4      4  0.3s
+energy max_error=0.0
+interaction max_error=0.0
+forces max_error=2.0377579831865056e-15
+virial max_error=4.547473508864641e-13
+Test Summary:                                              | Pass  Total  Time
+mace-mp-0b3-medium cu_compressed against starting checkout |    4      4  0.0s

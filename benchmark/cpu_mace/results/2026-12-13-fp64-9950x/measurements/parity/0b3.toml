@@ -1,0 +1,62 @@
+[metadata]
+blas_threads = 1
+os = "Linux"
+model_sha256 = "8dcf82b43f587f3a8f326f9c0142dc498c0d9822dbdfc0ea1fdd42435818d134"
+compute_dtype = "float64"
+cpu_affinity = "pid 28's current affinity list: 6"
+model_id = "mace-mp-0b3-medium"
+cpu = "znver5"
+julia = "1.13.5"
+julia_threads = 1
+blas = "LBTConfig([ILP64] libopenblas64_.so)"
+topology = "reuse_topology=false on end-to-end calls; immutable geometry in prepared calls"
+checkpoint_sha256 = "2f2be696351ac9e94fbe01cdfb6f017679acdbd2db7645209ef55fec9826b012"
+backend = "PFW"
+arch = "x86_64"
+
+    [metadata.packages]
+    AtomsBase = "0.5.3"
+    PotentialFrameWork = "0.1.0-DEV"
+    ExtXYZ = "0.4.4"
+    AtomsCalculators = "0.2.3"
+    HDF5 = "0.17.5"
+
+    [metadata.thread_env]
+    OMP_NUM_THREADS = "1"
+    MKL_NUM_THREADS = "1"
+    OPENBLAS_NUM_THREADS = "1"
+
+[[results]]
+max_degree = 56
+image_graph_equal = true
+reference_max_force_eV_A = 0.5440944330186352
+mean_degree = 55.96
+energy_error_eV = 3.637978807091713e-12
+volume_A3 = 4408.902854713934
+interaction_error_eV = 9.094947017729282e-13
+atoms = 250
+force_error_eV_A = 1.2601031329495527e-14
+p95_degree = 56.0
+virial_error_eV = 1.4992451724538114e-12
+fixture = "tialv"
+displacement_error_A = 0.0
+cutoff = 6.0
+edges = 13990
+fixture_sha256 = "c22e41f3c3e5733a8d3b043fc915a6308ad9eca35d59062bb12ddaac31794ffb"
+[[results]]
+max_degree = 86
+image_graph_equal = true
+reference_max_force_eV_A = 3.830820486176691e-14
+mean_degree = 86.0
+energy_error_eV = 4.547473508864641e-13
+volume_A3 = 2204.1056467440003
+interaction_error_eV = 6.821210263296962e-13
+atoms = 256
+force_error_eV_A = 2.3614683499818176e-14
+p95_degree = 86.0
+virial_error_eV = 2.007709554163739e-10
+fixture = "cu_compressed"
+displacement_error_A = 0.0
+cutoff = 6.0
+edges = 22016
+fixture_sha256 = "86083d3ddf2b6f72da0468b97141d097b7c8848e5a225c0aee001e057a7b2136"

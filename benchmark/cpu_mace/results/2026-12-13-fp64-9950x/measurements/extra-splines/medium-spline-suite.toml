@@ -1,0 +1,276 @@
+[metadata]
+spline_conversion_allocated_bytes = 10683129128
+compute_dtype = "float64"
+model_sha256 = "83a9abb43ad93768cdffea9d0fa7b79d391cb254954d3a0c20556cb156538fce"
+cpu_affinity = "pid 5's current affinity list: 14"
+density_budget = 67108864
+spline_conversion_peak_rss_kib = 2558948
+cpu = "znver5"
+julia_threads = 1
+julia = "1.13.5"
+blas = "LBTConfig([ILP64] libopenblas64_.so)"
+requested_layers = []
+configuration = "spline"
+density_restore = "scratch_copy"
+os = "Linux"
+blas_threads = 1
+spline_validation_cases = ["diamond64", "diamond216", "diamond512", "water0000", "water0500", "tialv", "cu_expanded", "cu_reference", "cu_compressed"]
+model_id = "mace-mp-0-medium"
+spline_max_intervals = 32768
+topology = "reuse_topology=false on end-to-end calls; immutable geometry in prepared calls"
+spline_max_bytes = 1073741824
+spline_conversion_seconds = 122.548632285
+spline_conversion_compile_seconds = 13.861033933
+checkpoint_sha256 = "01bfe22100139f424713cf921144e5509cbe353d67aa9fa1be9c6e1e0ed35845"
+backend = "PFW"
+arch = "x86_64"
+
+    [metadata.packages]
+    AtomsBase = "0.5.3"
+    PotentialFrameWork = "0.1.0-DEV"
+    ExtXYZ = "0.4.4"
+    AtomsCalculators = "0.2.3"
+    HDF5 = "0.17.5"
+
+    [metadata.spline]
+    derivative_atol = 2.0e-6
+    radial_sha256 = "8dbad628fae950d102cfebcf29768eb5d5b8d8d46738c042f1d29d596236d7db"
+    value_errors = [7.980816008057445e-10, 3.98511446064731e-10]
+    table_representatives = [[1, 1]]
+    radial_atol = 1.0e-9
+    tables_per_layer = 1
+    derivative_errors = [1.9987980977020925e-6, 1.9999089317934704e-6]
+    checkpoint_sha256 = "01bfe22100139f424713cf921144e5509cbe353d67aa9fa1be9c6e1e0ed35845"
+    table_bytes = 1031879480
+    distance_domain = [0.65, 6.0]
+    intervals = [[15306], [19055]]
+    species = [1, 6, 8, 13, 22, 23, 29]
+
+        [[metadata.spline.structure_errors]]
+        force = 2.2311219538551086e-10
+        virial = 9.772378462002962e-10
+        energy = 0.0
+        interaction = 3.375077994860476e-14
+        [[metadata.spline.structure_errors]]
+        force = 2.696856071793263e-10
+        virial = 1.3955308020285884e-9
+        energy = 6.821210263296962e-13
+        interaction = 6.652456363553938e-13
+        [[metadata.spline.structure_errors]]
+        force = 3.545528315385127e-10
+        virial = 2.082487071675132e-9
+        energy = 2.2737367544323206e-12
+        interaction = 2.5295321393059567e-12
+        [[metadata.spline.structure_errors]]
+        force = 6.335154623116068e-11
+        virial = 1.0751080026238924e-9
+        energy = 1.3642420526593924e-12
+        interaction = 1.3287149158713873e-12
+        [[metadata.spline.structure_errors]]
+        force = 6.80332457037025e-11
+        virial = 8.475353752146475e-10
+        energy = 1.3642420526593924e-12
+        interaction = 1.3002932064409833e-12
+        [[metadata.spline.structure_errors]]
+        force = 8.780107890737909e-11
+        virial = 2.284807010255463e-9
+        energy = 2.9558577807620168e-12
+        interaction = 2.8421709430404007e-12
+        [[metadata.spline.structure_errors]]
+        force = 9.271748075876053e-16
+        virial = 7.671019375266042e-10
+        energy = 3.410605131648481e-13
+        interaction = 3.126388037344441e-13
+        [[metadata.spline.structure_errors]]
+        force = 1.6967763999398144e-15
+        virial = 1.2584884245825378e-9
+        energy = 2.2737367544323206e-13
+        interaction = 3.979039320256561e-13
+        [[metadata.spline.structure_errors]]
+        force = 3.752853277352703e-15
+        virial = 7.1236172516364604e-9
+        energy = 2.2737367544323206e-13
+        interaction = 2.4513724383723456e-13
+
+        [metadata.spline.structure_tolerances]
+        force = [3.0e-9, 2.0e-11]
+        virial = [3.0e-9, 2.0e-11]
+        energy = [2.0e-8, 0.0]
+        interaction = [3.0e-9, 2.0e-11]
+
+    [metadata.thread_env]
+    OMP_NUM_THREADS = "1"
+    MKL_NUM_THREADS = "1"
+    OPENBLAS_NUM_THREADS = "1"
+
+[[results]]
+max_degree = 159
+image_graph_equal = true
+reference_max_force_eV_A = 13.052906577099046
+mean_degree = 156.40625
+energy_error_eV = 0.0
+volume_A3 = 363.99434399999996
+interaction_error_eV = 3.019806626980426e-14
+atoms = 64
+force_error_eV_A = 2.2311308356393056e-10
+p95_degree = 158.85
+virial_error_eV = 9.76598357738112e-10
+fixture = "diamond64"
+displacement_error_A = 0.0
+cutoff = 6.0
+boundary = "parity"
+edges = 10010
+request = "EFV"
+fixture_sha256 = "01292464026b7f99eb8df904c4b94b9bbe907659e24bab1eb9d6a65035e09171"
+[[results]]
+max_degree = 161
+image_graph_equal = true
+reference_max_force_eV_A = 26.920443676095623
+mean_degree = 156.90740740740742
+energy_error_eV = 8.86757334228605e-12
+volume_A3 = 1228.4809110000003
+interaction_error_eV = 6.421529974431905e-13
+atoms = 216
+force_error_eV_A = 2.696820544656475e-10
+p95_degree = 159.0
+virial_error_eV = 1.395591198161128e-9
+fixture = "diamond216"
+displacement_error_A = 0.0
+cutoff = 6.0
+boundary = "parity"
+edges = 33892
+request = "EFV"
+fixture_sha256 = "d7a2840939334a9c11c3f802b66a9a2f1a41cf098f54ce7abd669f017a61d895"
+[[results]]
+max_degree = 162
+image_graph_equal = true
+reference_max_force_eV_A = 81.2229222988685
+mean_degree = 156.484375
+energy_error_eV = 1.864464138634503e-11
+volume_A3 = 2911.9547519999996
+interaction_error_eV = 2.5011104298755527e-12
+atoms = 512
+force_error_eV_A = 3.54551943360093e-10
+p95_degree = 159.0
+virial_error_eV = 2.0823023305638344e-9
+fixture = "diamond512"
+displacement_error_A = 0.0
+cutoff = 6.0
+boundary = "parity"
+edges = 80120
+request = "EFV"
+fixture_sha256 = "0535edf7101186c2ce7ca05e6dc44ca94b78fd5f5a8fac9fe1cf83d62bd772c9"
+[[results]]
+max_degree = 94
+image_graph_equal = true
+reference_max_force_eV_A = 2.315782753595637
+mean_degree = 75.42383107088989
+energy_error_eV = 1.3642420526593924e-12
+volume_A3 = 8000.0
+interaction_error_eV = 1.2860823517257813e-12
+atoms = 663
+force_error_eV_A = 6.335243440958038e-11
+p95_degree = 86.0
+virial_error_eV = 1.0741132427938282e-9
+fixture = "water0000"
+displacement_error_A = 0.0
+cutoff = 6.0
+boundary = "parity"
+edges = 50006
+request = "EFV"
+fixture_sha256 = "bf16d3758b7712f21f47641af85e58eb77d9ab936652bc9e753d8f3db3cb2780"
+[[results]]
+max_degree = 94
+image_graph_equal = true
+reference_max_force_eV_A = 2.2770783955845406
+mean_degree = 75.33031674208145
+energy_error_eV = 9.094947017729282e-13
+volume_A3 = 8000.0
+interaction_error_eV = 1.2576606422953773e-12
+atoms = 663
+force_error_eV_A = 6.803724250659116e-11
+p95_degree = 86.0
+virial_error_eV = 8.447500476904679e-10
+fixture = "water0500"
+displacement_error_A = 0.0
+cutoff = 6.0
+boundary = "parity"
+edges = 49944
+request = "EFV"
+fixture_sha256 = "445a37805e154e0b06bb4e22c69dfbcaf565c00a929df195b0c289846d3c391f"
+[[results]]
+max_degree = 56
+image_graph_equal = true
+reference_max_force_eV_A = 0.3752881075866122
+mean_degree = 55.96
+energy_error_eV = 2.2737367544323206e-12
+volume_A3 = 4408.902854713934
+interaction_error_eV = 2.9558577807620168e-12
+atoms = 250
+force_error_eV_A = 8.780012134002035e-11
+p95_degree = 56.0
+virial_error_eV = 2.284856748246966e-9
+fixture = "tialv"
+displacement_error_A = 0.0
+cutoff = 6.0
+boundary = "parity"
+edges = 13990
+request = "EFV"
+fixture_sha256 = "c22e41f3c3e5733a8d3b043fc915a6308ad9eca35d59062bb12ddaac31794ffb"
+[[results]]
+max_degree = 54
+image_graph_equal = true
+reference_max_force_eV_A = 1.7348047911397435e-15
+mean_degree = 54.0
+energy_error_eV = 3.865352482534945e-12
+volume_A3 = 4024.231297416002
+interaction_error_eV = 2.5579538487363607e-13
+atoms = 256
+force_error_eV_A = 1.083781197110719e-15
+p95_degree = 54.0
+virial_error_eV = 8.486722435918637e-10
+fixture = "cu_expanded"
+displacement_error_A = 0.0
+cutoff = 6.0
+boundary = "parity"
+edges = 13824
+request = "EFV"
+fixture_sha256 = "80262928a4d063fab466675ad3783375fcfff072346e205748ef8e7972e8b72e"
+[[results]]
+max_degree = 78
+image_graph_equal = true
+reference_max_force_eV_A = 5.765543207789103e-15
+mean_degree = 78.0
+energy_error_eV = 4.774847184307873e-12
+volume_A3 = 3023.4645360000004
+interaction_error_eV = 1.0800249583553523e-12
+atoms = 256
+force_error_eV_A = 1.6912388747325245e-15
+p95_degree = 78.0
+virial_error_eV = 1.2596572673828632e-9
+fixture = "cu_reference"
+displacement_error_A = 0.0
+cutoff = 6.0
+boundary = "parity"
+edges = 19968
+request = "EFV"
+fixture_sha256 = "46dbedf61b3cc5f1e768ddf37255130609ed53517ea273ef5214c802a4717d0b"
+[[results]]
+max_degree = 86
+image_graph_equal = true
+reference_max_force_eV_A = 1.9647803349565063e-14
+mean_degree = 86.0
+energy_error_eV = 3.183231456205249e-12
+volume_A3 = 2204.1056467440003
+interaction_error_eV = 4.298783551348606e-13
+atoms = 256
+force_error_eV_A = 8.60254792747761e-15
+p95_degree = 86.0
+virial_error_eV = 7.105427357601002e-9
+fixture = "cu_compressed"
+displacement_error_A = 0.0
+cutoff = 6.0
+boundary = "parity"
+edges = 22016
+request = "EFV"
+fixture_sha256 = "86083d3ddf2b6f72da0468b97141d097b7c8848e5a225c0aee001e057a7b2136"

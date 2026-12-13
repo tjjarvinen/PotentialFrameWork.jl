@@ -18,20 +18,14 @@ MACEModel(species, basis, layers, embedding, readouts, atomic, scale, shift) =
 Periodic axes use the complete directed image graph from the system cell.
 Energy and configurational virial are in eV, and forces are in eV/Å.
 """
-struct MACECalculator
+struct MACECalculator{R}
     model::MACEModel
+    radial_mode::R
+    checkpoint_sha256::Union{Nothing,String}
 end
 
-"""Exclusive caller-owned geometry and chunk state for repeated MACE evaluation.
-
-By default each evaluation rebuilds the graph using the current system.
-Topology reuse is supported only between nonperiodic evaluations.
-"""
-mutable struct MACEWorkspace
-    workgroups::Union{Nothing,NL.ChunkWorkgroups}
-    guard::ReentrantLock
-end
-MACEWorkspace() = MACEWorkspace(nothing, ReentrantLock())
+MACECalculator(model::MACEModel) = MACECalculator(model, nothing, nothing)
+mace_model(calc::MACECalculator) = getfield(calc, :model)
 
 function species_channels(sys, model)
     map(1:length(sys)) do i
@@ -73,11 +67,10 @@ function prepare_mace!(workspace, sys, model, channels, reuse_topology)
     workspace.workgroups
 end
 
-function publish_embedding!(workgroups, model)
+function species_embeddings(model)
     ir = model.layers[1].interaction.input
-    # Embed each chemical element once per forward pass. Published inputs are
-    # read-only throughout the pass, so all atoms of one element can share them.
-    embedding = map(eachindex(model.species)) do z
+    # Published inputs are read-only, so all atoms of one element can share them.
+    map(eachindex(model.species)) do z
         blocks = features(ir)
         offset = 0
         for block in blocks
@@ -86,12 +79,36 @@ function publish_embedding!(workgroups, model)
         end
         blocks
     end
+end
+
+function publish_embedding!(workgroups, embedding)
     NL.foreach_worker!(workgroups, 1; per_site=(embedding=Features,)) do worker
         field = NL.get_buffers(worker).per_site.embedding
         for site in worker
             field[NL.site_ordinal(site)] = embedding[NI.central_species(site)]
         end
     end
+end
+
+function project_species!(ws, layer, embedding)
+    interaction = layer.interaction
+    buffer = resize_projections!(ws.species_projections, interaction.lifted, length(embedding))
+    for z in eachindex(buffer, embedding)
+        project_sender!(buffer[z], interaction, embedding[z])
+    end
+    SpeciesProjections(buffer)
+end
+
+function project_atoms!(ws, workgroups, layer)
+    interaction = layer.interaction
+    n = length(workgroups.neighbours.p)
+    buffer = resize_projections!(ws.atom_projections, interaction.lifted, n)
+    NL.foreach_worker!(workgroups, 1; site_inputs=(:layer1,)) do worker
+        for site in worker
+            project_sender!(buffer[NL.central_sorted_index(site)], interaction, NL.central_feature(site, Val(:layer1)))
+        end
+    end
+    AtomProjections(buffer)
 end
 
 struct EdgeTrace
@@ -114,7 +131,8 @@ function record_edge!(edges, site, k, displacement, scratch)
                           copy(scratch.harmonic), copy(scratch.radial), copy(last(scratch.mlp))))
 end
 
-function run_layer!(workgroups, layer, basis, input::Val{I}, ::Val{O}, ::Val{D}, diagnostics::Bool) where {I,O,D}
+function run_layer!(workgroups, layer, basis, input::Val{I}, ::Val{O}, ::Val{D}, diagnostics::Bool,
+                    projections=nothing, cache=nothing, mode=nothing) where {I,O,D}
     interaction = layer.interaction
     update = layer.update
     buffers = diagnostics ? NamedTuple{(O,D)}((Features, SiteTrace)) : NamedTuple{(O,)}((Features,))
@@ -123,16 +141,17 @@ function run_layer!(workgroups, layer, basis, input::Val{I}, ::Val{O}, ::Val{D},
         scratch, contracted = NL.get_scratch(worker)
         fields = NL.get_buffers(worker).per_site
         run_layer_sites!(worker, fields, scratch, contracted, interaction, update, basis, input,
-                         Val(O), Val(D), Val(diagnostics))
+                         Val(O), Val(D), Val(diagnostics), projections, cache, mode)
     end
 end
 
 function run_layer_sites!(worker, fields, scratch, contracted, interaction, update, basis,
-                          input, ::Val{O}, ::Val{D}, ::Val{Trace}) where {O,D,Trace}
+                          input, ::Val{O}, ::Val{D}, ::Val{Trace}, projections, cache, mode) where {O,D,Trace}
     for site in worker
         edges = Trace ? EdgeTrace[] : nothing
         z = NI.central_species(site)
-        density = site_density!(scratch, interaction, basis, site, input, edges)
+        density = site_density!(scratch, interaction, basis, site, input, edges, projections, mode)
+        retain_density!(cache, scratch, NL.central_sorted_index(site))
         center = NL.central_feature(site, input)
         out = features(update.output)
         update_features!(out, contracted, update, density, center, z)
@@ -142,7 +161,7 @@ function run_layer_sites!(worker, fields, scratch, contracted, interaction, upda
     end
 end
 
-function site_density!(scratch, interaction, basis, site, input, edges=nothing)
+function site_density!(scratch, interaction, basis, site, input, edges=nothing, projections=nothing, mode=nothing)
     scratch.denominator = isnothing(interaction.density_weights) ? interaction.average_neighbors : 1.0
     z = NI.central_species(site)
     foreach(x -> fill!(x, 0), scratch.message)
@@ -150,8 +169,10 @@ function site_density!(scratch, interaction, basis, site, input, edges=nothing)
         NI.active(site, k) || continue
         # PFW stores sender - receiver. e3nn sees receiver - sender.
         d = -NI.displacement(site, k)
-        accumulate_edge!(scratch, interaction, basis, NL.neighbor_feature(site, k, input), d,
-                         NI.neighbour_species(site, k), z)
+        sender = NI.neighbour_species(site, k)
+        projected = edge_projection(projections, site, k, sender)
+        sender_input = isnothing(projected) ? NL.neighbor_feature(site, k, input) : nothing
+        accumulate_edge!(scratch, interaction, basis, sender_input, d, sender, z, projected, mode)
         isnothing(edges) || record_edge!(edges, site, k, d, scratch)
     end
     interaction_density!(scratch, interaction, z)
@@ -168,12 +189,21 @@ end
 
 scalar_block(layer) = only(findall(ir -> ir.L == 0 && ir.parity == 1, layer.update.output))
 
-function forward_layers!(model, workgroups, diagnostics)
-    publish_embedding!(workgroups, model)
-    run_layer!(workgroups, model.layers[1], model.basis, Val(:embedding), Val(:layer1), Val(:trace1), diagnostics)
-    run_layer!(workgroups, model.layers[2], model.basis, Val(:layer1), Val(:layer2), Val(:trace2), diagnostics)
+function forward_layers!(model, workgroups, diagnostics; workspace=MACEWorkspace(), radial_mode=nothing)
+    first, second = model.layers
+    embedding = species_embeddings(model)
+    publish_embedding!(workgroups, embedding)
+    p1 = workspace.reuse_projections[1] ? project_species!(workspace, first, embedding) : nothing
+    run_layer!(workgroups, first, model.basis, Val(:embedding), Val(:layer1), Val(:trace1), diagnostics,
+               p1, workspace.densities[1], layer_radial_mode(radial_mode, 1))
+    p2 = workspace.reuse_projections[2] ? project_atoms!(workspace, workgroups, second) : nothing
+    run_layer!(workgroups, second, model.basis, Val(:layer1), Val(:layer2), Val(:trace2), diagnostics,
+               p2, workspace.densities[2], layer_radial_mode(radial_mode, 2))
     nothing
 end
+
+layer_radial_mode(::Nothing, layer) = nothing
+check_radial_domain(::Nothing, workgroups, channels) = nothing
 
 function repulsion_energy!(workgroups, repulsion)
     NL.foreach_worker!(workgroups, 1; per_site=(repulsion=Float64,)) do worker
@@ -207,8 +237,8 @@ function energy_terms(model, workgroups, channels)
     (; energy, interaction_energy, node_reference, node_interaction, readouts=(raw1, raw2))
 end
 
-function evaluate_mace(model, workgroups, channels, diagnostics)
-    forward_layers!(model, workgroups, diagnostics)
+function evaluate_mace(model, workgroups, channels, diagnostics; kwargs...)
+    forward_layers!(model, workgroups, diagnostics; kwargs...)
     terms = energy_terms(model, workgroups, channels)
     diagnostics || return terms.energy
     layer1 = NL.export_field(workgroups, :layer1)
@@ -220,40 +250,53 @@ function evaluate_mace(model, workgroups, channels, diagnostics)
        traces=deepcopy((NL.export_field(workgroups, :trace1), NL.export_field(workgroups, :trace2))))
 end
 
-function with_mace_workspace(f, sys, calc; workspace=MACEWorkspace(), reuse_topology=false,
-                             parameters=nothing, kwargs...)
+function with_mace_execution(f, sys, calc; workspace=MACEWorkspace(), reuse_topology=false,
+                             parameters=nothing, derivatives=false, diagnostics=false,
+                             density_layers=(), density_budget=64*1024^2, kwargs...)
     (isnothing(parameters) || parameters === NamedTuple()) ||
         throw(ArgumentError("MACE uses the parameters supplied by its model"))
     (!islocked(workspace.guard) && trylock(workspace.guard)) ||
         throw(ArgumentError("MACE workspace is active"))
     try
-        channels = species_channels(sys, calc.model)
-        workgroups = prepare_mace!(workspace, sys, calc.model, channels, reuse_topology)
-        f(calc.model, workgroups, channels)
+        model = mace_model(calc)
+        plan_density_cache!(workspace, model, length(sys), derivatives ? density_layers : (), density_budget)
+        channels = species_channels(sys, model)
+        workgroups = prepare_mace!(workspace, sys, model, channels, reuse_topology)
+        radial_mode = diagnostics ? nothing : calc.radial_mode
+        check_radial_domain(radial_mode, workgroups, channels)
+        f(model, workgroups, channels, workspace, radial_mode)
     finally
         unlock(workspace.guard)
     end
 end
 
+function with_mace_workspace(f, sys, calc; kwargs...)
+    with_mace_execution(sys, calc; kwargs...) do model, workgroups, channels, _, _
+        f(model, workgroups, channels)
+    end
+end
+
 function mace_forward(sys, calc, diagnostics; kwargs...)
-    with_mace_workspace(sys, calc; kwargs...) do model, workgroups, channels
-        evaluate_mace(model, workgroups, channels, diagnostics)
+    with_mace_execution(sys, calc; diagnostics, kwargs...) do model, workgroups, channels, workspace, radial_mode
+        evaluate_mace(model, workgroups, channels, diagnostics; workspace, radial_mode)
     end
 end
 
 function reverse_layer!(workgroups, layer, basis, readout, input::Val{I}, output::Val{O},
-                        in_bars, out_bars, seeds, forces, virial, repulsion=nothing, scale=0.0) where {I,O}
+                        in_bars, out_bars, seeds, forces, virial, repulsion=nothing, scale=0.0;
+                        projections=nothing, cache=nothing, mode=nothing,
+                        reuse_silu=true, replay_ns=nothing) where {I,O}
     scalar = scalar_block(layer)
-    init_scratch() = LayerPullbackScratch(layer, basis, readout)
+    init_scratch() = LayerPullbackScratch(layer, basis, readout, reuse_silu, isnothing(mode))
     NL.foreach_worker!(workgroups, 1; site_inputs=(I,O), init_scratch) do worker
         scratch = NL.get_scratch(worker)
         reverse_layer_sites!(worker, layer, basis, readout, input, output, scalar, scratch,
-                             in_bars, out_bars, seeds, forces, virial, repulsion, scale)
+                             in_bars, out_bars, seeds, forces, virial, repulsion, scale, projections, cache, mode, replay_ns)
     end
 end
 
 function reverse_layer_sites!(worker, layer, basis, readout, input, output, scalar, scratch,
-                              in_bars, out_bars, seeds, forces, virial, repulsion, scale)
+                              in_bars, out_bars, seeds, forces, virial, repulsion, scale, projections, cache, mode, replay_ns)
     interaction, update = layer.interaction, layer.update
     for site in worker
         receiver = NL.central_sorted_index(site)
@@ -266,19 +309,28 @@ function reverse_layer_sites!(worker, layer, basis, readout, input, output, scal
         seed = seeds isa Real ? seeds : seeds[NI.central_index(site)]
         seed_readout!(out_bar[scalar], scratch.readout, readout,
                       NL.central_feature(site, output)[scalar], seed)
-        density = site_density!(scratch.forward, interaction, basis, site, input)
+        density = if isnothing(cache)
+            start = isnothing(replay_ns) ? UInt64(0) : time_ns()
+            values = site_density!(scratch.forward, interaction, basis, site, input, nothing, projections, mode)
+            isnothing(replay_ns) || (replay_ns[] += time_ns() - start)
+            values
+        else
+            restore_density!(cache, scratch.forward, interaction, receiver)
+        end
         species = NI.central_species(site)
         center_bar = isnothing(in_bars) ? nothing : in_bars[receiver]
         update_pullback!(scratch.density_bar, scratch.contracted_bar, center_bar, update, density, species, out_bar)
-        denominator_bar = interaction_pullback!(scratch.forward, interaction, scratch.density_bar, species)
+        denominator_bar = interaction_pullback!(scratch.forward, interaction, scratch.density_bar, species, isnothing(cache) ? nothing : density)
         for k in 1:NI.neighbour_count(site)
             NI.active(site, k) || continue
             sender = NL.neighbor_sorted_index(site, k)
             sender_bar = isnothing(in_bars) ? nothing : in_bars[sender]
             d = NI.displacement(site, k)
             sender_z = NI.neighbour_species(site, k)
-            g = -edge_pullback!(scratch, interaction, basis, NL.neighbor_feature(site, k, input),
-                                sender_bar, -d, sender_z, species, denominator_bar)
+            projected = edge_projection(projections, site, k, sender_z)
+            sender_input = isnothing(projected) ? NL.neighbor_feature(site, k, input) : nothing
+            g = -edge_pullback!(scratch, interaction, basis, sender_input, sender_bar, -d,
+                                sender_z, species, denominator_bar, projected, mode)
             if !isnothing(repulsion)
                 r = norm(d)
                 g += (scale * last(repulsion_edge(repulsion, r, sender_z, species)) / r) * d
@@ -295,16 +347,30 @@ end
 
 # Readout seed arrays, when supplied, are in original atom order. The
 # production seeds are the scalar checkpoint energy scale for both layers.
-function reverse_mace!(model, workgroups; force=true, strain=true, seeds=(model.scale, model.scale))
+# forward_ready requires the workspace used by the immediately preceding forward pass.
+function reverse_mace!(model, workgroups; force=true, strain=true, seeds=(model.scale, model.scale),
+                       workspace=MACEWorkspace(), radial_mode=nothing, forward_ready=false,
+                       replay_ns=(nothing, nothing))
     n = length(workgroups.neighbours.p)
     first, second = model.layers
     layer1_bars = [features(first.update.output) for _ in 1:n]
     forces = force ? zeros(SVector{3,Float64}, n) : nothing
     virial = strain ? Ref(zero(SMatrix{3,3,Float64,9})) : nothing
+    p2 = if workspace.reuse_projections[2]
+        forward_ready ? AtomProjections(workspace.atom_projections) : project_atoms!(workspace, workgroups, second)
+    end
+    p1 = if workspace.reuse_projections[1]
+        forward_ready ? SpeciesProjections(workspace.species_projections) :
+                        project_species!(workspace, first, species_embeddings(model))
+    end
+    caches = forward_ready ? workspace.densities : (nothing, nothing)
     reverse_layer!(workgroups, second, model.basis, model.readouts[2], Val(:layer1), Val(:layer2),
-                   layer1_bars, nothing, seeds[2], forces, virial)
+                   layer1_bars, nothing, seeds[2], forces, virial; projections=p2, cache=caches[2],
+                   mode=layer_radial_mode(radial_mode, 2), workspace.reuse_silu, replay_ns=replay_ns[2])
     reverse_layer!(workgroups, first, model.basis, model.readouts[1], Val(:embedding), Val(:layer1),
-                   nothing, layer1_bars, seeds[1], forces, virial, model.repulsion, model.scale)
+                   nothing, layer1_bars, seeds[1], forces, virial, model.repulsion, model.scale;
+                   projections=p1, cache=caches[1], mode=layer_radial_mode(radial_mode, 1),
+                   workspace.reuse_silu, replay_ns=replay_ns[1])
     (; forces=force ? forces[workgroups.neighbours.inverse] : nothing, virial=strain ? virial[] : nothing)
 end
 
@@ -319,7 +385,8 @@ The default rebuild uses the current positions, cell vectors and periodicity.
 Each active image has its own trace and shares the features of its underlying atom.
 Topology reuse requires a nonperiodic system and prepared graph. The caller
 guarantees the same atom identities, cell-list mapping and active cutoff edges.
-Both layers are recomputed from refreshed positions.
+Both layers are recomputed from refreshed positions. Spline calculators trace
+the exact radial network of their frozen checkpoint for diagnostics.
 """
 mace_diagnostics(sys, calc::MACECalculator; kwargs...) = mace_forward(sys, calc, true; kwargs...)
 
@@ -340,13 +407,13 @@ function mace_properties(sys, calc, properties; kwargs...)
     if !force && !strain
         return (; energy=mace_forward(sys, calc, false; kwargs...) * AC.energy_unit(calc))
     end
-    with_mace_workspace(sys, calc; kwargs...) do model, workgroups, channels
+    with_mace_execution(sys, calc; derivatives=true, kwargs...) do model, workgroups, channels, workspace, radial_mode
         e = if energy
-            evaluate_mace(model, workgroups, channels, false)
+            evaluate_mace(model, workgroups, channels, false; workspace, radial_mode)
         else
-            forward_layers!(model, workgroups, false)
+            forward_layers!(model, workgroups, false; workspace, radial_mode)
         end
-        result = reverse_mace!(model, workgroups; force, strain)
+        result = reverse_mace!(model, workgroups; force, strain, workspace, radial_mode, forward_ready=true)
         merge(energy ? (; energy=e * AC.energy_unit(calc)) : (;),
               force ? (; forces=result.forces .* AC.force_unit(calc)) : (;),
               strain ? (; virial=result.virial * AC.energy_unit(calc)) : (;))
