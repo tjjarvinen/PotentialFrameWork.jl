@@ -1,0 +1,308 @@
+{
+  "baseline/0b3": {
+    "exit_status": 0,
+    "peak_rss_kib": 1173348,
+    "command": "taskset -c 10 julia --threads=1 /tmp/pfw-opt/start/benchmark/cpu_mace/pfw_baseline.jl timing mace-mp-0b3-medium /tmp/pfw-opt/released/0b3.h5 /tmp/pfw-opt/out/ref-0b3.h5 /tmp/pfw-opt/out/baseline/0b3.toml 3",
+    "elapsed": "1:30.81"
+  },
+  "baseline/medium": {
+    "exit_status": 0,
+    "peak_rss_kib": 1209868,
+    "command": "taskset -c 10 julia --threads=1 /tmp/pfw-opt/start/benchmark/cpu_mace/pfw_baseline.jl timing mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/baseline/medium.toml 3",
+    "elapsed": "10:53.37"
+  },
+  "baseline/small": {
+    "exit_status": 0,
+    "peak_rss_kib": 1151500,
+    "command": "taskset -c 10 julia --threads=1 /tmp/pfw-opt/start/benchmark/cpu_mace/pfw_baseline.jl timing mace-mp-0-small /tmp/pfw-opt/released/small.h5 /tmp/pfw-opt/ref/small.h5 /tmp/pfw-opt/out/baseline/small.toml 3",
+    "elapsed": "1:35.31"
+  },
+  "focused/spline-cache-12": {
+    "exit_status": 1,
+    "peak_rss_kib": 1867136,
+    "command": "taskset -c 2 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl spline/12 mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/focused/spline-cache-12.toml 3 diamond64",
+    "elapsed": "0:30.05"
+  },
+  "focused/spline-cache-": {
+    "exit_status": 1,
+    "peak_rss_kib": 1859952,
+    "command": "taskset -c 2 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl spline/ mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/focused/spline-cache-.toml 3 diamond64",
+    "elapsed": "0:29.21"
+  },
+  "focused/cache-12": {
+    "exit_status": 0,
+    "peak_rss_kib": 1285228,
+    "command": "taskset -c 2 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl exact/12 mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/focused/cache-12.toml 3 diamond64",
+    "elapsed": "0:32.04"
+  },
+  "focused/cache-2": {
+    "exit_status": 0,
+    "peak_rss_kib": 1349000,
+    "command": "taskset -c 2 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl exact/2 mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/focused/cache-2.toml 3 diamond64",
+    "elapsed": "0:30.40"
+  },
+  "focused/cache-1": {
+    "exit_status": 0,
+    "peak_rss_kib": 1336316,
+    "command": "taskset -c 2 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl exact/1 mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/focused/cache-1.toml 3 diamond64",
+    "elapsed": "0:31.27"
+  },
+  "focused/ablate-exact": {
+    "exit_status": 0,
+    "peak_rss_kib": 1333876,
+    "command": "taskset -c 2 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl exact/ mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/focused/ablate-exact.toml 3 diamond64",
+    "elapsed": "0:30.18"
+  },
+  "focused/ablate-species": {
+    "exit_status": 0,
+    "peak_rss_kib": 1381228,
+    "command": "taskset -c 2 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl species/ mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/focused/ablate-species.toml 3 diamond64",
+    "elapsed": "0:32.84"
+  },
+  "focused/ablate-silu": {
+    "exit_status": 0,
+    "peak_rss_kib": 1261964,
+    "command": "taskset -c 2 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl silu/ mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/focused/ablate-silu.toml 3 diamond64",
+    "elapsed": "0:33.00"
+  },
+  "focused/ablate-legacy": {
+    "exit_status": 0,
+    "peak_rss_kib": 1259108,
+    "command": "taskset -c 2 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl legacy/ mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/focused/ablate-legacy.toml 3 diamond64",
+    "elapsed": "0:32.86"
+  },
+  "focused/spline-focus": {
+    "exit_status": 1,
+    "peak_rss_kib": 1867244,
+    "command": "taskset -c 2 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl spline/ mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/focused/spline-focus.toml 3 diamond64 water0000 cu_compressed",
+    "elapsed": "0:39.08"
+  },
+  "focused/exact-focus": {
+    "exit_status": 0,
+    "peak_rss_kib": 1338532,
+    "command": "taskset -c 2 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl exact/ mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/focused/exact-focus.toml 3 diamond64 water0000 cu_compressed",
+    "elapsed": "2:50.31"
+  },
+  "focused/start-focus": {
+    "exit_status": 0,
+    "peak_rss_kib": 1040768,
+    "command": "taskset -c 2 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl start/ mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/focused/start-focus.toml 3 diamond64 water0000 cu_compressed",
+    "elapsed": "3:07.60"
+  },
+  "matrix/exact-0b3": {
+    "exit_status": 0,
+    "peak_rss_kib": 1372832,
+    "command": "taskset -c 10 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl exact/ mace-mp-0b3-medium /tmp/pfw-opt/released/0b3.h5 /tmp/pfw-opt/out/ref-0b3.h5 /tmp/pfw-opt/out/matrix/exact-0b3.toml 3",
+    "elapsed": "1:18.34"
+  },
+  "matrix/exact-small": {
+    "exit_status": 0,
+    "peak_rss_kib": 1378100,
+    "command": "taskset -c 10 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl exact/ mace-mp-0-small /tmp/pfw-opt/released/small.h5 /tmp/pfw-opt/ref/small.h5 /tmp/pfw-opt/out/matrix/exact-small.toml 3",
+    "elapsed": "0:45.92"
+  },
+  "matrix/exact-medium": {
+    "exit_status": 0,
+    "peak_rss_kib": 1325268,
+    "command": "taskset -c 10 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl exact/ mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/matrix/exact-medium.toml 3",
+    "elapsed": "8:35.29"
+  },
+  "matrix/splines-12": {
+    "exit_status": 1,
+    "peak_rss_kib": 1922768,
+    "command": "taskset -c 10 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl spline/12 mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/matrix/splines-12.toml 3 diamond64 water0000 cu_compressed",
+    "elapsed": "0:45.99"
+  },
+  "matrix/splines-": {
+    "exit_status": 1,
+    "peak_rss_kib": 1824828,
+    "command": "taskset -c 10 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl spline/ mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/matrix/splines-.toml 3 diamond64 water0000 cu_compressed",
+    "elapsed": "0:46.32"
+  },
+  "matrix/cache-12": {
+    "exit_status": 0,
+    "peak_rss_kib": 1345916,
+    "command": "taskset -c 10 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl exact/12 mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/matrix/cache-12.toml 3 diamond64",
+    "elapsed": "0:33.46"
+  },
+  "matrix/cache-2": {
+    "exit_status": 0,
+    "peak_rss_kib": 1393720,
+    "command": "taskset -c 10 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl exact/2 mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/matrix/cache-2.toml 3 diamond64",
+    "elapsed": "0:33.36"
+  },
+  "matrix/cache-1": {
+    "exit_status": 0,
+    "peak_rss_kib": 1260436,
+    "command": "taskset -c 10 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl exact/1 mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/matrix/cache-1.toml 3 diamond64",
+    "elapsed": "0:38.36"
+  },
+  "matrix/ablate-exact": {
+    "exit_status": 0,
+    "peak_rss_kib": 1340912,
+    "command": "taskset -c 10 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl exact/ mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/matrix/ablate-exact.toml 3 diamond64",
+    "elapsed": "0:33.07"
+  },
+  "matrix/ablate-species": {
+    "exit_status": 0,
+    "peak_rss_kib": 1342556,
+    "command": "taskset -c 10 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl species/ mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/matrix/ablate-species.toml 3 diamond64",
+    "elapsed": "0:34.98"
+  },
+  "matrix/ablate-silu": {
+    "exit_status": 0,
+    "peak_rss_kib": 1307760,
+    "command": "taskset -c 10 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl silu/ mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/matrix/ablate-silu.toml 3 diamond64",
+    "elapsed": "0:36.97"
+  },
+  "matrix/ablate-legacy": {
+    "exit_status": 0,
+    "peak_rss_kib": 1292452,
+    "command": "taskset -c 10 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl legacy/ mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/matrix/ablate-legacy.toml 3 diamond64",
+    "elapsed": "0:37.54"
+  },
+  "quick/large-project-exact": {
+    "exit_status": 0,
+    "peak_rss_kib": 1297164,
+    "command": "taskset -c 12 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl exact/ mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/quick/large-project-exact.toml 3 dimers2112",
+    "elapsed": "1:42.60"
+  },
+  "quick/large-project-species": {
+    "exit_status": 0,
+    "peak_rss_kib": 1315684,
+    "command": "taskset -c 12 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl species/ mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/quick/large-project-species.toml 3 dimers2112",
+    "elapsed": "1:37.15"
+  },
+  "quick/large-cached-copy": {
+    "exit_status": 0,
+    "peak_rss_kib": 1407200,
+    "command": "taskset -c 12 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl exact/12 mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/quick/large-cached-copy.toml 3 dimers2112",
+    "elapsed": "1:45.18"
+  },
+  "quick/large-cached": {
+    "exit_status": 0,
+    "peak_rss_kib": 1339076,
+    "command": "taskset -c 12 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl exact/12 mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/quick/large-cached.toml 3 dimers2112",
+    "elapsed": "1:58.83"
+  },
+  "quick/spline-0b3-12": {
+    "exit_status": 0,
+    "peak_rss_kib": 1590840,
+    "command": "taskset -c 8 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl spline/12 mace-mp-0b3-medium /tmp/pfw-opt/released/0b3.h5 /tmp/pfw-opt/out/ref-0b3.h5 /tmp/pfw-opt/out/quick/spline-0b3-12.toml 3 cu_compressed",
+    "elapsed": "0:53.51"
+  },
+  "quick/spline-0b3-": {
+    "exit_status": 0,
+    "peak_rss_kib": 1575972,
+    "command": "taskset -c 8 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl spline/ mace-mp-0b3-medium /tmp/pfw-opt/released/0b3.h5 /tmp/pfw-opt/out/ref-0b3.h5 /tmp/pfw-opt/out/quick/spline-0b3-.toml 3 cu_compressed",
+    "elapsed": "0:59.58"
+  },
+  "quick/large-exact": {
+    "exit_status": 0,
+    "peak_rss_kib": 1329408,
+    "command": "taskset -c 12 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl exact/ mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/quick/large-exact.toml 3 dimers2112",
+    "elapsed": "1:30.34"
+  },
+  "quick/exact-0b3-12": {
+    "exit_status": 0,
+    "peak_rss_kib": 1348180,
+    "command": "taskset -c 8 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl exact/12 mace-mp-0b3-medium /tmp/pfw-opt/released/0b3.h5 /tmp/pfw-opt/out/ref-0b3.h5 /tmp/pfw-opt/out/quick/exact-0b3-12.toml 3 cu_compressed",
+    "elapsed": "0:45.91"
+  },
+  "quick/exact-0b3-": {
+    "exit_status": 0,
+    "peak_rss_kib": 1321328,
+    "command": "taskset -c 8 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl exact/ mace-mp-0b3-medium /tmp/pfw-opt/released/0b3.h5 /tmp/pfw-opt/out/ref-0b3.h5 /tmp/pfw-opt/out/quick/exact-0b3-.toml 3 cu_compressed",
+    "elapsed": "0:46.78"
+  },
+  "quick/large-start": {
+    "exit_status": 0,
+    "peak_rss_kib": 1080760,
+    "command": "taskset -c 12 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl start/ mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/quick/large-start.toml 3 dimers2112",
+    "elapsed": "1:13.80"
+  },
+  "spline-retry/exact-focus": {
+    "exit_status": 0,
+    "peak_rss_kib": 1317488,
+    "command": "taskset -c 8 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl exact/ mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/spline-retry/exact-focus.toml 3 diamond64 water0000 cu_compressed",
+    "elapsed": "3:03.25"
+  },
+  "spline-retry/spline-focus-cached": {
+    "exit_status": 0,
+    "peak_rss_kib": 2325708,
+    "command": "taskset -c 8 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl spline/12 mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/spline-retry/spline-focus-cached.toml 3 diamond64 water0000 cu_compressed",
+    "elapsed": "3:28.79"
+  },
+  "spline-retry/spline-focus": {
+    "exit_status": 0,
+    "peak_rss_kib": 2285692,
+    "command": "taskset -c 8 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl spline/ mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/spline-retry/spline-focus.toml 3 diamond64 water0000 cu_compressed",
+    "elapsed": "2:45.77"
+  },
+  "final-cache/spline-cache-12": {
+    "exit_status": 0,
+    "peak_rss_kib": 1809848,
+    "command": "taskset -c 2 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl spline/12 mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/final-cache/spline-cache-12.toml 3 diamond64",
+    "elapsed": "0:40.13"
+  },
+  "final-cache/spline-cache-": {
+    "exit_status": 0,
+    "peak_rss_kib": 1813928,
+    "command": "taskset -c 2 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl spline/ mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/final-cache/spline-cache-.toml 3 diamond64",
+    "elapsed": "0:43.33"
+  },
+  "final-cache/cache-2": {
+    "exit_status": 0,
+    "peak_rss_kib": 1387908,
+    "command": "taskset -c 2 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl exact/2 mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/final-cache/cache-2.toml 3 diamond64",
+    "elapsed": "0:31.81"
+  },
+  "final-cache/cache-1": {
+    "exit_status": 0,
+    "peak_rss_kib": 1368660,
+    "command": "taskset -c 2 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl exact/1 mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/final-cache/cache-1.toml 3 diamond64",
+    "elapsed": "0:36.01"
+  },
+  "final-cache/ablate-atom": {
+    "exit_status": 0,
+    "peak_rss_kib": 1381136,
+    "command": "taskset -c 2 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl atom/ mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/final-cache/ablate-atom.toml 3 diamond64",
+    "elapsed": "0:32.54"
+  },
+  "extra-splines/medium-spline-suite": {
+    "exit_status": 0,
+    "peak_rss_kib": 2562716,
+    "command": "taskset -c 14 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl spline/ mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/extra-splines/medium-spline-suite.toml 3",
+    "elapsed": "2:34.76"
+  },
+  "extra-splines/0b3-spline-metal": {
+    "exit_status": 0,
+    "peak_rss_kib": 2719432,
+    "command": "taskset -c 14 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl spline/ mace-mp-0b3-medium /tmp/pfw-opt/released/0b3.h5 /tmp/pfw-opt/out/ref-0b3.h5 /tmp/pfw-opt/out/extra-splines/0b3-spline-metal.toml 3",
+    "elapsed": "1:08.85"
+  },
+  "extra-splines/0b3-spline": {
+    "exit_status": 1,
+    "peak_rss_kib": 3278236,
+    "command": "taskset -c 14 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl spline/ mace-mp-0b3-medium /tmp/pfw-opt/released/0b3.h5 /tmp/pfw-opt/out/ref-0b3.h5 /tmp/pfw-opt/out/extra-splines/0b3-spline.toml 3",
+    "elapsed": "0:47.13"
+  },
+  "extra-splines/small-spline": {
+    "exit_status": 0,
+    "peak_rss_kib": 1553220,
+    "command": "taskset -c 4 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl spline/ mace-mp-0-small /tmp/pfw-opt/released/small.h5 /tmp/pfw-opt/ref/small.h5 /tmp/pfw-opt/out/extra-splines/small-spline.toml 3",
+    "elapsed": "0:44.38"
+  },
+  "extra-splines/0b3-exact": {
+    "exit_status": 0,
+    "peak_rss_kib": 1377060,
+    "command": "taskset -c 14 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl exact/ mace-mp-0b3-medium /tmp/pfw-opt/released/0b3.h5 /tmp/pfw-opt/out/ref-0b3.h5 /tmp/pfw-opt/out/extra-splines/0b3-exact.toml 3",
+    "elapsed": "0:51.74"
+  },
+  "extra-splines/small-exact": {
+    "exit_status": 0,
+    "peak_rss_kib": 1355948,
+    "command": "taskset -c 4 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl exact/ mace-mp-0-small /tmp/pfw-opt/released/small.h5 /tmp/pfw-opt/ref/small.h5 /tmp/pfw-opt/out/extra-splines/small-exact.toml 3",
+    "elapsed": "0:41.16"
+  }
+}

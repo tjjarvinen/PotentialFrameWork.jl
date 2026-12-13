@@ -8,7 +8,7 @@ function profile_stage(frames)
     elseif has(:prepare_mace!, :prepare_neighbors!, :form_numa_workers!)
         "graph"
     elseif has(:edge_intermediates!, :radial_basis!, :harmonics!, :radial_pullback, :harmonic_pullback)
-        if has(:dense_stage!) && has(:edge_intermediates!)
+        if has(:dense_stage!, :radial_network!) && has(:edge_intermediates!)
             reverse ? "reverse_radial_mlp_recompute" : "radial_mlp"
         else
             reverse ? "reverse_edge_basis" : "edge_basis"
@@ -23,7 +23,7 @@ function profile_stage(frames)
         "products_adjoint"
     elseif has(:contract!, :add_term!, :update_features!)
         reverse ? "reverse_products" : "products_mix"
-    elseif has(:lift_sender!, :accumulate_edge!, :interaction_density!, :interaction_pullback!)
+    elseif has(:lift_sender!, :project_sender!, :accumulate_edge!, :interaction_density!, :interaction_pullback!)
         reverse ? "reverse_message_recompute" : "message_aggregation"
     elseif has(:reverse_layer_sites!, :edge_pullback!)
         "other_force_virial_reverse"

@@ -1,0 +1,41 @@
+ERROR: LoadError: ArgumentError: MACE spline refinement exhausted after failing structure checks on grids ((8152,), (9716,)): [(energy = 3.524291969370097e-11, interaction = 3.5290881328364776e-11, force = 1.5156144783645686e-8, virial = 4.335998937676777e-8), (energy = 3.269633452873677e-10, interaction = 3.270734794114105e-10, force = 4.607346615337349e-9, virial = 4.5878039145463845e-8), (energy = 5.188780960452277e-9, interaction = 5.188791618593314e-9, force = 5.438623180414886e-15, virial = 2.0148684143350692e-6)] (interval limit 32768, byte limit 536870912, refinement limit 20)
+Stacktrace:
+ [1] spline_calculator(exact::PotentialFrameWork.MACE.MACECalculator{Nothing}; species::Vector{Int64}, distance_domain::Tuple{Float64, Float64}, validation_systems::Vector{Atoms{@NamedTuple{species::Vector{ChemicalSpecies}, atomic_number::Vector{Int64}, position::Vector{SVector{3, Quantity{Float64, 𝐋, Unitful.FreeUnits{(Å,), 𝐋, nothing}}}}, mass::Vector{Quantity{Float64, 𝐌, Unitful.FreeUnits{(u,), 𝐌, nothing}}}, atomic_symbol::Vector{Symbol}, velocity::Vector{SVector{3, Quantity{Float64, 𝐋 𝐓^-1, Unitful.FreeUnits{(u^-1/2, eV^1/2), 𝐋 𝐓^-1, nothing}}}}}}}, radial_atol::Float64, derivative_atol::Float64, structure_tolerances::@NamedTuple{energy::Tuple{Float64, Float64}, interaction::Tuple{Float64, Float64}, force::Tuple{Float64, Float64}, virial::Tuple{Float64, Float64}}, initial_intervals::Int64, max_intervals::Int64, max_bytes::Int64, adaptive::Bool, max_refinements::Int64)
+   @ PotentialFrameWork.MACE /mnt/work/Coding/Potentials/dev/PotentialFrameWork/src/submodules/MACE/splines.jl:317
+ [2] macro expansion
+   @ ./timing.jl:699 [inlined]
+ [3] optimize_main()
+   @ Main /mnt/work/Coding/Potentials/dev/PotentialFrameWork/benchmark/cpu_mace/optimize_fp64.jl:118
+ [4] top-level scope
+   @ /mnt/work/Coding/Potentials/dev/PotentialFrameWork/benchmark/cpu_mace/optimize_fp64.jl:139
+ [5] include(mod::Module, _path::String)
+   @ Base ./Base.jl:309
+ [6] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:344
+ [7] _start()
+   @ Base ./client.jl:577
+in expression starting at /mnt/work/Coding/Potentials/dev/PotentialFrameWork/benchmark/cpu_mace/optimize_fp64.jl:139
+Command exited with non-zero status 1
+	Command being timed: "taskset -c 10 julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl spline/12 mace-mp-0-medium /tmp/pfw-opt/released/medium.h5 /tmp/pfw-opt/out/ref-medium.h5 /tmp/pfw-opt/out/matrix/splines-12.toml 3 diamond64 water0000 cu_compressed"
+	User time (seconds): 45.04
+	System time (seconds): 0.80
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:45.99
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1922768
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1092412
+	Voluntary context switches: 7
+	Involuntary context switches: 77
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

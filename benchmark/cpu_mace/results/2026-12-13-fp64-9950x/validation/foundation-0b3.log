@@ -1,0 +1,59 @@
+warm_load_and_construct_s=0.134958712 bytes=159288672
+diamond_2 atoms=2 directed_edges=312
+displacement (Å) max_error=0.0
+energy (eV) max_error=1.9539925233402755e-14
+interaction (eV) max_error=1.9539925233402755e-14
+force (eV/Å) max_error=2.19824158875781e-14
+virial (eV) max_error=6.128431095930864e-14
+diamond_16 atoms=16 directed_edges=2496
+displacement (Å) max_error=0.0
+energy (eV) max_error=2.842170943040401e-14
+interaction (eV) max_error=1.4210854715202004e-14
+force (eV/Å) max_error=1.7819079545233762e-14
+virial (eV) max_error=1.3944401189291966e-13
+diamond_54 atoms=54 directed_edges=8452
+displacement (Å) max_error=0.0
+energy (eV) max_error=1.1368683772161603e-13
+interaction (eV) max_error=1.1368683772161603e-13
+force (eV/Å) max_error=2.4868995751603507e-14
+virial (eV) max_error=4.121147867408581e-13
+diamond_64 atoms=64 directed_edges=10010
+displacement (Å) max_error=0.0
+energy (eV) max_error=1.1368683772161603e-13
+interaction (eV) max_error=5.684341886080802e-14
+force (eV/Å) max_error=3.419486915845482e-14
+virial (eV) max_error=4.121147867408581e-13
+diamond_216 atoms=216 directed_edges=33892
+displacement (Å) max_error=0.0
+energy (eV) max_error=2.0463630789890885e-12
+interaction (eV) max_error=4.547473508864641e-13
+force (eV/Å) max_error=6.750155989720952e-14
+virial (eV) max_error=1.9326762412674725e-12
+diamond_512 atoms=512 directed_edges=80120
+displacement (Å) max_error=0.0
+energy (eV) max_error=5.4569682106375694e-12
+interaction (eV) max_error=4.547473508864641e-13
+force (eV/Å) max_error=8.881784197001252e-14
+virial (eV) max_error=1.000444171950221e-11
+mixed atoms=16 directed_edges=2500
+displacement (Å) max_error=0.0
+energy (eV) max_error=0.0
+interaction (eV) max_error=1.4210854715202004e-14
+force (eV/Å) max_error=7.460698725481052e-14
+virial (eV) max_error=4.689582056016661e-13
+position FD (eV) max_error=1.219868650537137e-8
+strain FD (eV) max_error=1.9004744444828248e-9
+unscaled node repulsion (eV) max_error=7.320533068622126e-16
+Agnesi transform max_error=1.1102230246251565e-16
+compressed atoms=16 directed_edges=7778
+displacement (Å) max_error=0.0
+energy (eV) max_error=6.252776074688882e-13
+interaction (eV) max_error=6.252776074688882e-13
+force (eV/Å) max_error=8.704148513061227e-13
+virial (eV) max_error=4.092726157978177e-12
+position FD (eV) max_error=4.477229254007398e-9
+strain FD (eV) max_error=1.7076118297154608e-7
+unscaled node repulsion (eV) max_error=1.7763568394002505e-15
+Agnesi transform max_error=1.1102230246251565e-16
+Test Summary:                | Pass  Total   Time
+Foundation checkpoint parity |   71     71  20.6s

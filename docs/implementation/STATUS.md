@@ -2368,3 +2368,39 @@ for reproduction commands, fixture and checkpoint hashes, matched timings
 and sample-level results. The MACE and checkpoint regressions passed 1,191
 assertions on Julia 1.13.5. Both optional replay commands passed a one-frame
 smoke test, and no consecutive multi-frame water trajectory was supplied.
+
+## CPU MACE FP64 optimization — 13 December 2026
+
+Exact FP64 evaluation remains the default. Radial edge reverse reuses
+worker-local SiLU slopes. The first interaction projects the embedding by
+species and the second projects its inputs by sorted atom. Both projections
+are refreshed each evaluation and shared with reverse. An isolated
+MP-0 Medium edge pullback allocated zero bytes across 1,000 calls after
+warmup and used 1,536 bytes of SiLU factors per layer.
+
+Force and virial requests can retain selected site densities under a shared
+workspace cap. The default 64 MiB enabled cap held both constant-normalized
+MP-0 Medium layers at 2,048 atoms and one at 4,096 atoms. MP-0b3 layer 2
+also stores its normalization scalar. Layer 1 replays because the selector
+adjoint needs the pre-selector density. With spline mode, the original
+Bessel and radial network serve as the FP64 conversion reference. Independent
+off-knot checks and end-to-end gates govern acceptance. Unsupported active
+distances and uncovered species fail before evaluation.
+
+The 291 MACE assertions passed on Julia 1.13.5 and 1.10.14. The
+OFF23 validators passed 631 ethanol and 142 periodic checks. The foundation
+validators passed 52, 52 and 71 checks for Small, Medium and MP-0b3.
+The exact calculator passed Torch parity on all 13 model/fixture
+configurations in the benchmark suite. Spline conversion and Torch parity
+also passed all 13 configurations using checkpoint-specific domains. The
+full Medium suite used 984 MiB of table payload under an explicit 1 GiB
+limit. Its spline position and strain finite differences on diamond64
+agreed to 2.73e-9 and 4.11e-9 eV.
+
+On the matched core-2 run, optimized exact FP64 reduced combined request
+latency by 14–15% on diamond64, water0000 and compressed Cu. Density
+cache gains varied by workload, and replay remains the default.
+See the [optimization results](../../benchmark/cpu_mace/results/2026-12-13-fp64-9950x/results.md)
+for timings, memory, ablations, accepted spline domains and unsuccessful
+fits. The [benchmark guide](../../benchmark/cpu_mace/README.md#reproduce-the-measurements)
+gives the reproduction commands.

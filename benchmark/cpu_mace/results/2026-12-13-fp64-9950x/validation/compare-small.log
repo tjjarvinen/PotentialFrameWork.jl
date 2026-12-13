@@ -1,0 +1,12 @@
+energy max_error=0.0
+interaction max_error=0.0
+forces max_error=5.329070518200751e-15
+virial max_error=4.263256414560601e-14
+Test Summary:                                       | Pass  Total  Time
+mace-mp-0-small diamond64 against starting checkout |    4      4  0.3s
+energy max_error=0.0
+interaction max_error=0.0
+forces max_error=3.0097452308197603e-16
+virial max_error=1.687538997430238e-14
+Test Summary:                                          | Pass  Total  Time
+mace-mp-0-small cu_reference against starting checkout |    4      4  0.0s

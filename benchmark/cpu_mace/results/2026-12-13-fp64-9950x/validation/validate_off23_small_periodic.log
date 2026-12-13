@@ -1,0 +1,53 @@
+Julia 1.13.5, torch-MACE 0.3.14 / PyTorch 2.8.0+rocm6.4 / e3nn 0.4.4 / ASE 3.26.0
+
+diamond-noncubic1.xyz maximum absolute errors
+total energy parity (eV)     0.0
+interaction parity (eV)      8.526512829121202e-14
+force parity (eV/Å)          4.831690603168681e-13
+virial parity (eV)           1.3073986337985843e-12
+image displacements (Å)      0.0
+strain FD h=0.0001 (eV)      0.00027618323106537446
+strain FD h=3.0e-5 (eV)      2.485877055846686e-5
+strain FD h=1.0e-5 (eV)      2.727732820062556e-6
+
+diamond-noncubic2.xyz maximum absolute errors
+total energy parity (eV)     7.275957614183426e-12
+interaction parity (eV)      7.247535904753022e-13
+force parity (eV/Å)          1.2079226507921703e-13
+virial parity (eV)           3.375077994860476e-13
+image displacements (Å)      0.0
+
+diamond-noncubic3.xyz maximum absolute errors
+total energy parity (eV)     3.637978807091713e-11
+interaction parity (eV)      3.069544618483633e-12
+force parity (eV/Å)          2.815525590449397e-13
+virial parity (eV)           9.092726571680032e-13
+strain FD h=0.0001 (eV)      1.1242993604554385e-5
+strain FD h=3.0e-5 (eV)      1.03239975324243e-6
+strain FD h=1.0e-5 (eV)      1.8353803099557808e-7
+rotated energy (eV)          0.0
+rotated forces (eV/Å)        5.542233338928781e-13
+rotated virial (eV)          8.242295734817162e-13
+
+diamond2.xyz maximum absolute errors
+total energy parity (eV)     4.3655745685100555e-11
+interaction parity (eV)      2.8421709430404007e-13
+force parity (eV/Å)          3.019806626980426e-13
+virial parity (eV)           7.602807272633072e-13
+translated energy (eV)       0.0
+translated forces (eV/Å)     3.552713678800501e-14
+translated virial (eV)       1.9184653865522705e-13
+
+diamond3.xyz maximum absolute errors
+total energy parity (eV)     1.0186340659856796e-9
+interaction parity (eV)      2.5011104298755527e-12
+force parity (eV/Å)          1.4130918657428992e-12
+virial parity (eV)           7.645439836778678e-12
+
+diamond4.xyz maximum absolute errors
+total energy parity (eV)     5.122274160385132e-9
+interaction parity (eV)      2.4556356947869062e-11
+force parity (eV/Å)          4.149569576838985e-12
+virial parity (eV)           6.002665031701326e-11
+Test Summary:                  | Pass  Total   Time
+OFF23 Small periodic reference |  142    142  14.8s

@@ -239,3 +239,167 @@ MP-0 Medium and MP-0b3 Medium in the foundation validators. Run the existing
 `test/mace.jl`, `validate_off23_small.jl`, `validate_off23_small_periodic.jl`
 and `validate_foundation.jl` commands from the earlier milestone with the
 original local fixtures.
+
+## FP64 optimization runs
+
+The [optimization results](results/2026-12-13-fp64-9950x/results.md)
+give the hardware, checkout state, validated spline domains and measured
+tradeoffs. The original FP64 baseline above remains a historical reference.
+
+The public calculator uses exact FP64 radial networks and replays site
+densities by default. To retain densities, pass `density_layers=(1, 2)`
+with an optional `density_budget` in bytes. The executor considers the
+layers in the supplied order and caches whole layers that fit. It replays
+the other layers. `density_layers=()` or `density_budget=0` selects replay
+for both layers. The enabled budget defaults to `64*1024^2` bytes per
+workspace. `MACE.density_cache_bytes(workspace)` reports allocated density
+and denominator array payloads. For MP-0b3, layer 1 combines learned
+normalization with a selector. Its adjoint needs the pre-selector density,
+so the executor always replays that layer. Layer 2 retains its density and
+one normalization scalar per site.
+
+The spline builder starts with uniform FP64 cubic Hermite intervals. It
+probes three interior distances per interval against the exact value and
+analytic distance derivative. Adaptive refinement bisects failed radial
+intervals. If the radial checks pass and a structure check fails, it
+refines intervals visited by the validation structures. The validation
+report covers the declared species, sampled distances and tested structures.
+Use `adaptive=false` for uniform refinement. `max_bytes` bounds one
+candidate's interval coefficients, knots, reciprocal step lengths and
+lookup arrays. `max_intervals` applies per table. Process RSS also includes
+the frozen model, the validator and runtime allocations. A converted
+calculator owns a copy of the exact model and its `model` property returns
+an inspection copy. Build a fresh calculator from updated exact weights
+and representative validation structures when the weights change.
+
+### Reproduce the measurements
+
+Set up the Julia and Python environments and hash-verified model/reference
+files as described above. Use the same environment for both source trees
+and use the released HDF5 checkpoints for inference. These commands start
+from the repository root and use a temporary source snapshot. Run timed
+commands sequentially on each logical core.
+
+```sh
+root=$PWD
+start="$run_dir/start-68283c3"
+mkdir -p "$start" "$run_dir/optimization"
+git archive 68283c39856bb11203b3d3b5c6d97fdcf5053707 | tar -x -C "$start"
+# Resolve and instantiate the snapshot in its own project with the same dependencies.
+julia --project="$start" -e 'using Pkg; Pkg.instantiate()'
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+
+# Fresh full starting-checkout suite. The Torch references are generated
+# with the existing run_static.sh reference phase.
+for entry in 'small mace-mp-0-small' 'medium mace-mp-0-medium' '0b3 mace-mp-0b3-medium'; do
+    read -r short id <<< "$entry"
+    JULIA_LOAD_PATH="$start:$bench_project:@stdlib" /usr/bin/time -v \
+      taskset -c 10 julia --threads=1 "$start/benchmark/cpu_mace/pfw_baseline.jl" timing \
+      "$id" "$run_dir/models/$short.h5" "$run_dir/ref-$short.h5" \
+      "$run_dir/optimization/start-$short.toml" 3
+done
+
+run_opt() {
+    local core=$1 source=$2 name=$3 mode=$4 short=$5 suffix=$6
+    shift 6
+    JULIA_LOAD_PATH="$source:$bench_project:@stdlib" /usr/bin/time -v \
+      taskset -c "$core" julia --threads=1 benchmark/cpu_mace/optimize_fp64.jl \
+      "$mode" "mace-mp-$suffix" "$run_dir/models/$short.h5" "$run_dir/ref-$short.h5" \
+      "$run_dir/optimization/$name.toml" 3 "$@" \
+      > "$run_dir/optimization/$name.log" 2>&1
+}
+
+for mode in start exact spline; do
+    source=$root
+    if [[ $mode == start ]]; then source=$start; fi
+    run_opt 2 "$source" "$mode-focus" "$mode/" medium 0-medium diamond64 water0000 cu_compressed
+done
+
+# One change at a time, then the four density policies.
+for mode in legacy silu species exact; do
+    PFW_MACE_REQUESTS=EFV PFW_MACE_REPLAY=1 \
+      run_opt 2 "$root" "ablate-$mode" "$mode/" medium 0-medium diamond64
+done
+for layers in 1 2 12; do
+    PFW_MACE_REQUESTS=EFV PFW_MACE_REPLAY=1 \
+      run_opt 2 "$root" "cache-$layers" "exact/$layers" medium 0-medium diamond64
+done
+PFW_MACE_REQUESTS=EFV PFW_MACE_REPLAY=1 \
+  run_opt 2 "$root" ablate-atom atom/ medium 0-medium diamond64
+for layers in '' 12; do
+    PFW_MACE_REQUESTS=EFV PFW_MACE_REPLAY=1 PFW_MACE_SPLINE_MIN=1.2 \
+      run_opt 2 "$root" "spline-cache-$layers" "spline/$layers" medium 0-medium diamond64
+done
+
+# Broad Medium spline coverage used an explicit 1 GiB limit for the candidate.
+for layers in '' 12; do
+    PFW_MACE_SPLINE_BUDGET=1073741824 \
+      run_opt 8 "$root" "medium-spline-$layers" "spline/$layers" medium 0-medium diamond64 water0000 cu_compressed
+done
+run_opt 8 "$root" medium-exact exact/ medium 0-medium diamond64 water0000 cu_compressed
+PFW_MACE_REQUESTS=parity PFW_MACE_SPLINE_BUDGET=1073741824 \
+  run_opt 14 "$root" medium-spline-suite spline/ medium 0-medium
+
+# Final exact timings use every fixture configured for each checkpoint.
+run_opt 10 "$root" exact-medium exact/ medium 0-medium
+run_opt 10 "$root" exact-small exact/ small 0-small
+run_opt 10 "$root" exact-0b3 exact/ 0b3 0b3-medium
+
+# Reproducible sparse working set with 2,112 atoms and 2,112 directed edges.
+PFW_MACE_REQUESTS=EFV PFW_MACE_REPLAY=1 \
+  run_opt 12 "$start" large-start start/ medium 0-medium dimers2112
+PFW_MACE_REQUESTS=EFV PFW_MACE_REPLAY=1 \
+  run_opt 12 "$root" large-exact exact/ medium 0-medium dimers2112
+PFW_MACE_REQUESTS=EFV PFW_MACE_REPLAY=1 \
+  run_opt 12 "$root" large-cached exact/12 medium 0-medium dimers2112
+for mode in species exact; do
+    PFW_MACE_REQUESTS=EFV PFW_MACE_REPLAY=1 \
+      run_opt 12 "$root" "large-project-$mode" "$mode/" medium 0-medium dimers2112
+done
+
+# Small and MP-0b3 checkpoint-specific spline comparisons.
+for mode in exact spline; do
+    run_opt 4 "$root" "small-$mode" "$mode/" small 0-small
+    PFW_MACE_REQUESTS=EFV PFW_MACE_REPLAY=1 \
+      run_opt 8 "$root" "0b3-copper-$mode" "$mode/" 0b3 0b3-medium cu_compressed
+    PFW_MACE_REQUESTS=EFV PFW_MACE_REPLAY=1 \
+      run_opt 8 "$root" "0b3-copper-$mode-cached" "$mode/12" 0b3 0b3-medium cu_compressed
+done
+PFW_MACE_REQUESTS=EFV run_opt 14 "$root" 0b3-exact exact/ 0b3 0b3-medium
+PFW_MACE_REQUESTS=EFV PFW_MACE_SPLINE_BUDGET=1073741824 \
+  run_opt 14 "$root" 0b3-spline spline/ 0b3 0b3-medium
+PFW_MACE_REQUESTS=EFV PFW_MACE_SPLINE_BUDGET=1073741824 PFW_MACE_SPLINE_MIN=1.8 \
+  run_opt 14 "$root" 0b3-spline-metal spline/ 0b3 0b3-medium
+
+```
+
+The suffix after `/` lists cache layers in priority order, so `exact/21`
+tries layer 2 first. `legacy/` disables the new SiLU and projection
+optimizations to check the ablation controls against the starting code.
+`silu/` enables only slope reuse. `species/` adds layer-1 projection
+reuse, `atom/` adds layer-2 projection reuse, and `exact/` enables both
+projection passes. The runner defaults to
+every case for the checkpoint when given no fixture names. Spline conversion
+and Torch parity run outside the warm samples. `PFW_MACE_REPLAY=1` adds a
+separate instrumented pass that records density replay for each layer.
+The runner also saves the process RSS high-water mark from Linux
+`/proc/self/status`. GNU `time -v` records the lifetime process peak.
+
+Run the dedicated comparison and cap checks after the existing validators.
+The snapshot and comparison commands save only local numerical data.
+
+```sh
+export JULIA_LOAD_PATH="$root:$bench_project:@stdlib"
+verify=benchmark/cpu_mace/verify_fp64.jl
+julia --threads=1 test/mace.jl
+for short in medium 0b3; do
+    taskset -c 4 julia --threads=1 "$verify" cap "$run_dir/models/$short.h5"
+done
+taskset -c 6 julia --threads=1 "$verify" fd "$run_dir/models/medium.h5"
+taskset -c 6 julia --threads=1 "$verify" allocation "$run_dir/models/medium.h5"
+JULIA_LOAD_PATH="$start:$bench_project:@stdlib" \
+  taskset -c 4 julia --threads=1 "$verify" snapshot mace-mp-0-medium \
+  "$run_dir/models/medium.h5" "$run_dir/start-medium.h5" diamond64 water0000 cu_compressed dimers2112
+taskset -c 4 julia --threads=1 "$verify" compare mace-mp-0-medium \
+  "$run_dir/models/medium.h5" "$run_dir/start-medium.h5" diamond64 water0000 cu_compressed dimers2112
+```

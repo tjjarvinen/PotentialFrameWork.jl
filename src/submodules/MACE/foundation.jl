@@ -225,7 +225,8 @@ function read_model(f)
     for key in ("checkpoint_url", "license", "mace_torch", "pytorch", "e3nn", "exporter_version")
         check_model(f, !isempty(attr(key, String)), "empty $key")
     end
-    check_model(f, occursin(r"^[0-9a-f]{64}$", attr("checkpoint_sha256", String)), "invalid checkpoint fingerprint")
+    fingerprint = attr("checkpoint_sha256", String)
+    check_model(f, occursin(r"^[0-9a-f]{64}$", fingerprint), "invalid checkpoint fingerprint")
     model_group(f, "layers") do group
         check_model(f, Set(keys(group)) == Set(("1","2")), "expected two layers")
     end
@@ -248,7 +249,7 @@ function read_model(f)
     end
     repulsion = model_repulsion(f, species)
     MACECalculator(MACEModel(Int.(species), basis, layers, embedding, readouts, atomic,
-                             attr("scale", Float64), attr("shift", Float64), repulsion))
+                             attr("scale", Float64), attr("shift", Float64), repulsion), nothing, fingerprint)
 end
 
 """

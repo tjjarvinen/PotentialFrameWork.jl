@@ -455,3 +455,32 @@ as a serial Float64 AtomsCalculators calculator. Use
 `MACE.foundation_model(model_id)` to install the selected model on first use
 and load it from cache on subsequent calls. See the [milestone report](docs/implementation/CPU-MACE-MILESTONE-4.md)
 for model IDs, the conversion workflow and verification results.
+
+Exact FP64 radial evaluation is the default. Force and virial calls can
+optionally retain site densities in a reusable workspace. Pass
+`density_layers=(2, 1)` to try layer 2 first and layer 1 with the remaining
+budget. The default budget for a cache request is 64 MiB per workspace.
+`density_budget=0` selects replay. Energy-only requests release retained
+densities. [CPU MACE benchmark guide](benchmark/cpu_mace/README.md)
+
+For a frozen checkpoint, build an opt-in spline calculator and validate it
+on representative structures before use. For example, with a periodic
+diamond system named `diamond` whose active distances are within
+1.2–6.0 Å:
+
+```julia
+using PotentialFrameWork.MACE
+import AtomsCalculators as AC
+
+exact = foundation_model("mace-mp-0-medium")
+spline = spline_calculator(exact; species=[6], distance_domain=(1.2, 6.0),
+                           validation_systems=[diamond])
+report = spline_report(spline)
+result = AC.energy_forces_virial(diamond, spline; workspace=MACEWorkspace())
+```
+
+The spline calculator checks species coverage and all active edge distances
+before evaluating a structure. An out-of-domain call raises an error. Rebuild
+the calculator and rerun validation after editing the source weights or
+changing the declared domain. `mace_diagnostics` evaluates the exact frozen
+checkpoint for radial and edge traces.

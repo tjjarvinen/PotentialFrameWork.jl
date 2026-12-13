@@ -1,0 +1,8 @@
+Test Summary:                                | Pass  Total   Time
+MACE periodic workspace and mixed boundaries |   83     83  12.7s
+Test Summary:                   | Pass  Total  Time
+MACE two-hop vector propagation |  153    153  5.0s
+Test Summary:             | Pass  Total  Time
+MACE HDF5 file validation |    7      7  2.4s
+Test Summary:                                        | Pass  Total  Time
+MACE FP64 workspace optimizations and radial splines |   48     48  8.5s

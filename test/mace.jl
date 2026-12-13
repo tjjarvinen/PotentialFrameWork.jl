@@ -265,3 +265,87 @@ end
         end
     end
 end
+
+@testset "MACE FP64 workspace optimizations and radial splines" begin
+    M, AC = TestMACE, AtomsCalculators
+    calc = two_hop_mace()
+    ws = M.MACEWorkspace()
+    H = [1.45 0 0; 0 4 0; 0 0 4]
+    X = [0.1 1.24; 0.1 0.3; 0.0 0.1]
+    make_system(P, cell=H, pbc=(true, false, false)) = AtomsBase.atomic_system(
+        [:H => SVector{3}(p)*u"Å" for p in eachcol(P)],
+        ntuple(i -> SVector{3}(cell[:,i])*u"Å", 3), pbc)
+    sys = make_system(X)
+    exact = AC.energy_forces_virial(sys, calc)
+    for (silu, projections) in ((false, (false, false)), (true, (true, false)), (true, (false, true)))
+        workspace = M.MACEWorkspace(; reuse_silu=silu, reuse_projections=projections)
+        @test AC.energy_forces_virial(sys, calc; workspace) == exact
+    end
+    for (layers, budget, bytes) in (((1,2), 80, 80), ((2,1), 79, 16), ((1,2), 79, 64),
+                                    ((1,), 100, 64), ((2,), 100, 16), ((1,2), 0, 0))
+        @test AC.energy_forces_virial(sys, calc; workspace=ws, density_layers=layers, density_budget=budget) == exact
+        @test M.density_cache_bytes(ws) == bytes
+    end
+    AC.energy_forces_virial(sys, calc; workspace=ws, density_layers=(1,2), density_budget=80)
+    bigger = make_system(hcat(X, [0.3,1.1,0.2]))
+    @test AC.energy_forces_virial(bigger, calc; workspace=ws, density_layers=(1,2), density_budget=80) ==
+          AC.energy_forces_virial(bigger, calc)
+    @test M.density_cache_bytes(ws) == 24
+    @test AC.potential_energy(sys, calc; workspace=ws, density_layers=(1,2)) == exact.energy
+    @test M.density_cache_bytes(ws) == 0
+
+    changed = two_hop_mace()
+    @test AC.energy_forces_virial(sys, changed; workspace=ws) == exact
+    changed.model.layers[1].interaction.lift[1][1] *= 2
+    changed.model.layers[2].interaction.lift[2][1] *= 3
+    expected_changed = AC.energy_forces_virial(sys, changed)
+    @test expected_changed != exact
+    @test AC.energy_forces_virial(sys, changed; workspace=ws) == expected_changed
+
+    kwargs = (; species=[1], distance_domain=(0.2, 1.65), validation_systems=[sys])
+    spline = M.spline_calculator(calc; kwargs...)
+    report = M.spline_report(spline)
+    @test report.tables_per_layer == 1
+    @test max(report.value_errors...) <= report.radial_atol
+    @test max(report.derivative_errors...) <= report.derivative_atol
+    result = AC.energy_forces_virial(sys, spline; workspace=ws, density_layers=(1,2))
+    @test AC.energy_forces_virial(sys, spline) == result
+    @test AC.potential_energy(sys, spline) == result.energy
+    @test AC.forces(sys, spline) == result.forces
+    @test AC.virial(sys, spline) == result.virial
+    @test result.energy ≈ exact.energy atol=2e-8u"eV" rtol=0
+    @test maximum(abs, Iterators.flatten(result.forces - exact.forces)) <= 3e-9u"eV/Å"
+    @test maximum(abs, result.virial - exact.virial) <= 3e-9u"eV"
+    @test M.mace_diagnostics(sys, spline).energy * u"eV" == exact.energy
+    h = 2e-6
+    direction = [0.4 -0.3; -0.2 0.1; 0.0 0.1]
+    strain = [0.6 -0.2 0.1; 0.3 -0.1 0; 0 0.2 -0.2]
+    energy(P, cell=H) = AC.potential_energy(make_system(P, cell), spline; workspace=ws)
+    force = reduce(hcat, result.forces)
+    @test (energy(X+h*direction) - energy(X-h*direction))/(2h) ≈
+          -sum(direction .* force)*u"Å" atol=3e-8u"eV" rtol=0
+    @test (energy((I+h*strain)*X, (I+h*strain)*H) - energy((I-h*strain)*X, (I-h*strain)*H))/(2h) ≈
+          -sum(strain .* result.virial) atol=3e-8u"eV" rtol=0
+
+    dimer(r) = make_system([0.0 r; 0 0; 0 0], H, (false,false,false))
+    @test isfinite(AC.potential_energy(dimer(0.2), spline))
+    @test isfinite(AC.potential_energy(dimer(prevfloat(1.65)), spline))
+    @test isfinite(AC.potential_energy(dimer(1.65), spline)) # inactive at the cutoff
+    @test_throws DomainError AC.potential_energy(dimer(0.199), spline; workspace=ws)
+    @test AC.potential_energy(sys, spline; workspace=ws) == result.energy
+    bounded = M.spline_calculator(calc; species=[1], distance_domain=(0.5, 1.5),
+                                  validation_systems=[dimer(1.0)])
+    @test isfinite(AC.potential_energy(dimer(1.5), bounded))
+    @test_throws DomainError AC.forces(dimer(1.501), bounded)
+    @test_throws ArgumentError M.spline_calculator(calc; kwargs..., max_bytes=1)
+    @test_throws ArgumentError M.spline_calculator(calc; kwargs..., initial_intervals=2, max_intervals=2,
+                                                   radial_atol=0.0, derivative_atol=0.0)
+    @test AC.energy_forces_virial(sys, calc) == exact
+    # Spline conversion owns a frozen copy of the exact parameters.
+    inspection = spline.model
+    inspection.layers[2].interaction.radial[1].weights[1] *= 2
+    @test AC.energy_forces_virial(sys, spline) == result
+    calc.model.layers[2].interaction.radial[1].weights[1] *= 2
+    @test AC.energy_forces_virial(sys, spline) == result
+    @test AC.energy_forces_virial(sys, calc) != exact
+end
